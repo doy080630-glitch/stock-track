@@ -536,16 +536,6 @@ window.GLOBAL_LEADERBOARD_CONFIG = {
       </div>
       <div class="rank-table" id="home-rank-table"></div>
     </div>
-    <div class="reset-row">
-      <button type="button" class="text-btn" id="btn-ask-reset">기록 초기화</button>
-      <div class="reset-confirm hidden" id="reset-confirm">
-        저장된 클리어·별·점수 기록을 모두 지울까요?
-        <div class="btn-row">
-          <button type="button" class="icon-btn" id="btn-reset-cancel">취소</button>
-          <button type="button" class="primary-btn danger" id="btn-reset-ok">초기화</button>
-        </div>
-      </div>
-    </div>
   </section>
 
   <!-- QUIZ -->
@@ -1026,7 +1016,6 @@ function renderHome() {
   document.getElementById("stat-pts").textContent = totalPts.toLocaleString();
   document.getElementById("overall-bar").style.width = `${(clearedCount / QUIZ_DATA.levels.length) * 100}%`;
   document.getElementById("grand-banner").classList.toggle("hidden", clearedCount < QUIZ_DATA.levels.length);
-  document.getElementById("reset-confirm").classList.add("hidden");
   updateHomeRankCard();
   showView("view-home");
 }
@@ -1204,20 +1193,6 @@ document.getElementById("btn-retry").addEventListener("click", () => startLevel(
 document.getElementById("btn-next-level").addEventListener("click", () => {
   if (curLevelIdx < QUIZ_DATA.levels.length - 1) startLevel(curLevelIdx + 1);
   else renderHome();
-});
-document.getElementById("btn-ask-reset").addEventListener("click", () => {
-  document.getElementById("reset-confirm").classList.remove("hidden");
-});
-document.getElementById("btn-reset-cancel").addEventListener("click", () => {
-  document.getElementById("reset-confirm").classList.add("hidden");
-});
-document.getElementById("btn-reset-ok").addEventListener("click", () => {
-  QUIZ_DATA.levels.forEach(l => {
-    lsDel(`qm_best_${l.id}`); lsDel(`qm_stars_${l.id}`);
-    lsDel(`qm_cleared_${l.id}`); lsDel(`qm_pts_${l.id}`);
-  });
-  lsDel("qm_best_combo");
-  renderHome();
 });
 
 

@@ -970,16 +970,6 @@ window.GLOBAL_LEADERBOARD_CONFIG = {
       </div>
       <div class="rank-table" id="home-rank-table"></div>
     </div>
-    <div style="text-align:center;margin-top:10px;">
-      <button type="button" class="icon-btn" id="btn-ask-reset" style="font-size:13px;min-height:40px;opacity:0.8;">기록 초기화</button>
-    </div>
-    <div id="reset-confirm" class="confirm-bar hidden">
-      <span>모든 레벨 기록을 처음부터 다시 할까요?</span>
-      <div style="display:flex;gap:8px;">
-        <button type="button" class="icon-btn" id="btn-reset-cancel" style="min-height:40px;">취소</button>
-        <button type="button" class="icon-btn" id="btn-reset-ok" style="min-height:40px;background:var(--red);color:#fff;">초기화</button>
-      </div>
-    </div>
   </section>
 
   <!-- QUIZ SCREEN -->
@@ -1529,7 +1519,6 @@ function renderHome() {
   document.getElementById("stat-pts").textContent = totalPts.toLocaleString();
   document.getElementById("overall-bar").style.width = `${(clearedCount / QUIZ_DATA.levels.length) * 100}%`;
   document.getElementById("grand-banner").classList.toggle("hidden", clearedCount < QUIZ_DATA.levels.length);
-  document.getElementById("reset-confirm").classList.add("hidden");
 
   updateHomeRankCard();
   showView("view-home");
@@ -1745,22 +1734,6 @@ document.getElementById("btn-retry").addEventListener("click", () => startLevel(
 document.getElementById("btn-next-level").addEventListener("click", () => {
   if (curLevelIdx < QUIZ_DATA.levels.length - 1) startLevel(curLevelIdx + 1);
   else renderHome();
-});
-document.getElementById("btn-ask-reset").addEventListener("click", () => {
-  document.getElementById("reset-confirm").classList.remove("hidden");
-});
-document.getElementById("btn-reset-cancel").addEventListener("click", () => {
-  document.getElementById("reset-confirm").classList.add("hidden");
-});
-document.getElementById("btn-reset-ok").addEventListener("click", () => {
-  QUIZ_DATA.levels.forEach(l => {
-    lsDel(`q00_best_${l.id}`);
-    lsDel(`q00_stars_${l.id}`);
-    lsDel(`q00_cleared_${l.id}`);
-    lsDel(`q00_pts_${l.id}`);
-  });
-  lsDel("q00_best_combo");
-  renderHome();
 });
 
 
