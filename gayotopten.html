@@ -240,12 +240,11 @@
     <button type="button" class="icon-btn" id="btn-sound" aria-label="소리">🔊</button>
   </div>
 
-  <div class="tabs">
-    <button type="button" class="tab-btn active" id="tab-quiz" style="font-size:19px;">🏆 순위 퀴즈</button>
-    <button type="button" class="tab-btn" id="tab-timemachine" style="font-size:14px;">📻 타임머신</button>
-  </div>
 
   <section id="panel-timemachine" class="hidden">
+    <div style="margin-bottom:10px;">
+      <button type="button" class="secondary-btn" id="btn-back-from-tm" style="width:auto;min-height:40px;padding:8px 14px;font-size:13.5px;">← 퀴즈로 돌아가기</button>
+    </div>
     <div class="card">
       <div class="sel-grid">
         <select id="sel-year" aria-label="연도 선택"></select>
@@ -283,7 +282,7 @@
       <div class="card">
         <div style="font-family:'Jua',sans-serif;font-size:22px;margin-bottom:4px;">🏆 그해 그날, 빈칸의 곡은?</div>
         <div style="font-size:13px;color:var(--muted);font-weight:600;line-height:1.45;">
-          1~10위 차트를 보여드리고, <strong>1~5위 중 하나</strong>를 가려 드립니다.<br>
+          1~5위 차트를 보여드리고, <strong>그중 하나</strong>를 가려 드립니다.<br>
           다른 주차 곡들과 섞인 4지선다 보기에서 정확한 <strong>곡명 + 가수</strong>를 맞혀 보세요! (10문제 · 문항당 20초)
         </div>
         <div class="era-row" id="era-row">
@@ -306,6 +305,9 @@
           <a class="secondary-btn" href="index.html">🏠 전체 퀴즈 허브로 이동</a>
         </div>
       </div>
+      <div class="card" style="text-align:center;">
+        <button type="button" class="secondary-btn" id="btn-open-tm" style="width:100%;font-size:15px;">📻 타임머신 열기 (연·월·주차별 차트)</button>
+      </div>
     </div>
 
     <div id="q-play" class="hidden">
@@ -324,7 +326,7 @@
 
       <div class="card" id="q-card">
         <div id="q-week-banner" style="background:#FEF3C7;border:2px solid #0F172A;border-radius:12px;padding:8px 12px;margin-bottom:8px;text-align:center;font-family:'Jua',sans-serif;font-size:18px;color:#0F172A;">
-          📅 가요탑텐 Top10
+          📅 가요탑텐 Top5
         </div>
         <div style="font-family:'Jua',sans-serif;font-size:16px;color:var(--pink);margin-bottom:8px;text-align:center;" id="q-prompt">
           ? 위 자리에 들어갈 곡 + 가수는?
@@ -463,12 +465,10 @@ function clearTimers() {
 
 function switchTab(tab) {
   const isTM = tab === "tm";
-  document.getElementById("tab-timemachine").classList.toggle("active", isTM);
-  document.getElementById("tab-quiz").classList.toggle("active", !isTM);
   document.getElementById("panel-timemachine").classList.toggle("hidden", !isTM);
   document.getElementById("panel-quiz").classList.toggle("hidden", isTM);
-  if (isTM) { clearTimers(); stopBgm(); }
-  else { fetchLeaderboard(); }
+  if (isTM) { clearTimers(); stopBgm(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+  else { fetchLeaderboard(); window.scrollTo({ top: 0, behavior: "smooth" }); }
 }
 
 const YEARS = Array.from(new Set(CHARTS.map(w => w.y))).sort((a, b) => a - b);
@@ -640,12 +640,12 @@ function renderQuizQ() {
   const item = qList[qIdx];
   document.getElementById("q-progress").textContent = `${qIdx + 1} / ${ROUND_SIZE}`;
   document.getElementById("q-score-pill").textContent = `${score}점`;
-  const weekLabel = `${item.week.y}년 ${item.week.m}월 ${item.week.w}주차 Top10`;
+  const weekLabel = `${item.week.y}년 ${item.week.m}월 ${item.week.w}주차 Top5`;
   document.getElementById("q-date-label").textContent = `${weekLabel} (${item.week.d})`;
   document.getElementById("q-week-banner").textContent = `📅 가요탑텐 ${weekLabel}`;
   document.getElementById("q-prompt").textContent = `❓ ${item.targetRank}위 자리에 들어갈 곡 + 가수는?`;
-  document.getElementById("q-chart-list").innerHTML = item.week.t.map((r, i) => {
-    if (i === item.targetPos) {
+  document.getElementById("q-chart-list").innerHTML = item.week.t.filter(r => r[0] >= 1 && r[0] <= 5).map(r => {
+    if (r[0] === item.targetRank) {
       return `<div class="chart-row blank"><div class="rank-num">${r[0]}</div><div><div class="song-title" style="color:var(--pink);">??? (이 곡을 맞혀 보세요!)</div></div><div class="song-prev">❓</div></div>`;
     }
     return `<div class="chart-row"><div class="rank-num other">${r[0]}</div><div><div class="song-title">${esc(r[1])}</div><div class="song-artist">${esc(r[2])}</div></div><div class="song-prev">${esc(r[3] || "")}</div></div>`;
@@ -798,8 +798,8 @@ document.getElementById("rank-form").addEventListener("submit", async (e) => {
   banner.classList.remove("hidden");
 });
 
-document.getElementById("tab-timemachine").addEventListener("click", () => switchTab("tm"));
-document.getElementById("tab-quiz").addEventListener("click", () => switchTab("quiz"));
+document.getElementById("btn-open-tm").addEventListener("click", () => switchTab("tm"));
+document.getElementById("btn-back-from-tm").addEventListener("click", () => switchTab("quiz"));
 document.getElementById("btn-sound").addEventListener("click", toggleSound);
 document.getElementById("btn-start-quiz").addEventListener("click", startQuiz);
 document.getElementById("btn-retry-quiz").addEventListener("click", startQuiz);
