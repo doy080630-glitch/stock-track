@@ -1311,42 +1311,72 @@ function goNextQuestion() {
   }
 }
 
+let sfxCtx = null;
+let sfxDuckTimer = null;
+// 정답/오답 효과음: 정답은 밝게 올라가는 딩동댕 차임, 오답은 낮게 떨어지는 땡 버저로 구분한다.
 function playBeep(kind) {
   if (!soundOn) return;
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return;
   try {
-    const ctx = new AC();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    const now = ctx.currentTime;
-    if (kind === "ok") {
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(523, now);
-      osc.frequency.setValueAtTime(659, now + 0.07);
-      osc.frequency.setValueAtTime(784, now + 0.14);
-      gain.gain.setValueAtTime(0.12, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
-      osc.start(now); osc.stop(now + 0.33);
-    } else if (kind === "no") {
-      osc.type = "sawtooth";
-      osc.frequency.setValueAtTime(220, now);
-      osc.frequency.setValueAtTime(165, now + 0.09);
-      gain.gain.setValueAtTime(0.09, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-      osc.start(now); osc.stop(now + 0.26);
-    } else if (kind === "clear") {
-      osc.type = "square";
-      [523, 659, 784, 1046].forEach((f, i) => osc.frequency.setValueAtTime(f, now + i * 0.09));
-      gain.gain.setValueAtTime(0.08, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
-      osc.start(now); osc.stop(now + 0.52);
+    if (!sfxCtx) sfxCtx = new AC();
+    const ctx = sfxCtx;
+    if (ctx.state === "suspended") ctx.resume();
+    // 효과음이 BGM에 묻히지 않도록 잠깐 BGM 볼륨을 낮춘다.
+    const bgm = bgmAudioEl;
+    if (bgm && !bgm.paused) {
+      bgm.volume = Math.min(bgm.volume, 0.1);
+      if (sfxDuckTimer) clearTimeout(sfxDuckTimer);
+      sfxDuckTimer = setTimeout(() => {
+        try { if (soundOn) bgm.volume = 0.42; } catch {}
+      }, kind === "clear" ? 750 : 520);
     }
-    setTimeout(() => { try { ctx.close(); } catch(e){} }, 600);
-  } catch (e) {}
+    const now = ctx.currentTime + 0.01;
+    const master = ctx.createGain();
+    master.gain.setValueAtTime(0.9, now);
+    master.connect(ctx.destination);
+    const tone = (type, freq, start, dur, vol, glideTo) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(freq, now + start);
+      if (glideTo) o.frequency.exponentialRampToValueAtTime(glideTo, now + start + dur);
+      g.gain.setValueAtTime(0.0001, now + start);
+      g.gain.exponentialRampToValueAtTime(vol, now + start + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
+      o.connect(g); g.connect(master);
+      o.start(now + start); o.stop(now + start + dur + 0.03);
+    };
+    if (kind === "ok") {
+      // 정답: B5 -> E6 -> G6, 밝게 올라가는 차임
+      tone("sine", 987.77, 0, 0.22, 0.22);
+      tone("sine", 1318.51, 0.09, 0.26, 0.24);
+      tone("sine", 1567.98, 0.18, 0.38, 0.26);
+      tone("triangle", 3135.96, 0.18, 0.22, 0.06);
+    } else if (kind === "no") {
+      // 오답: 낮게 떨어지는 버저
+      tone("sawtooth", 220, 0, 0.16, 0.16, 196);
+      tone("sawtooth", 174.61, 0.13, 0.28, 0.18, 116.54);
+      tone("square", 110, 0.13, 0.28, 0.08, 87.31);
+    } else if (kind === "clear") {
+      [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach((f, i) => tone("triangle", f, i * 0.09, 0.32, 0.2));
+      tone("sine", 1567.98, 0.45, 0.45, 0.22);
+    }
+  } catch {}
 }
+// 첫 터치/클릭에서 오디오를 미리 깨워 둔다(시간 초과처럼 클릭 없이 울릴 때도 소리가 나도록).
+(function unlockSfx() {
+  const unlock = () => {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try {
+      if (!sfxCtx) sfxCtx = new AC();
+      if (sfxCtx.state === "suspended") sfxCtx.resume();
+    } catch {}
+  };
+  document.addEventListener("pointerdown", unlock, { passive: true });
+  document.addEventListener("keydown", unlock);
+})();
 
 
 function triggerCorrectFX(btnEl, curCombo) {

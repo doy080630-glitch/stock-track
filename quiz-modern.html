@@ -729,35 +729,72 @@ function clearQuizTimers() {
   if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
 }
 
+let sfxCtx = null;
+let sfxDuckTimer = null;
+// 정답/오답 효과음: 정답은 밝게 올라가는 딩동댕 차임, 오답은 낮게 떨어지는 땡 버저로 구분한다.
 function playBeep(kind) {
   if (!soundOn) return;
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return;
   try {
-    const ctx = new AC();
-    const now = ctx.currentTime;
-    const tone = (type, freq, start, dur, vol) => {
+    if (!sfxCtx) sfxCtx = new AC();
+    const ctx = sfxCtx;
+    if (ctx.state === "suspended") ctx.resume();
+    // 효과음이 BGM에 묻히지 않도록 잠깐 BGM 볼륨을 낮춘다.
+    const bgm = bgmAudioEl;
+    if (bgm && !bgm.paused) {
+      bgm.volume = Math.min(bgm.volume, 0.1);
+      if (sfxDuckTimer) clearTimeout(sfxDuckTimer);
+      sfxDuckTimer = setTimeout(() => {
+        try { if (soundOn) bgm.volume = 0.42; } catch {}
+      }, kind === "clear" ? 750 : 520);
+    }
+    const now = ctx.currentTime + 0.01;
+    const master = ctx.createGain();
+    master.gain.setValueAtTime(0.9, now);
+    master.connect(ctx.destination);
+    const tone = (type, freq, start, dur, vol, glideTo) => {
       const o = ctx.createOscillator();
       const g = ctx.createGain();
-      o.type = type; o.frequency.setValueAtTime(freq, start);
-      g.gain.setValueAtTime(vol, start);
-      g.gain.exponentialRampToValueAtTime(0.001, start + dur);
-      o.connect(g); g.connect(ctx.destination);
-      o.start(start); o.stop(start + dur);
+      o.type = type;
+      o.frequency.setValueAtTime(freq, now + start);
+      if (glideTo) o.frequency.exponentialRampToValueAtTime(glideTo, now + start + dur);
+      g.gain.setValueAtTime(0.0001, now + start);
+      g.gain.exponentialRampToValueAtTime(vol, now + start + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
+      o.connect(g); g.connect(master);
+      o.start(now + start); o.stop(now + start + dur + 0.03);
     };
     if (kind === "ok") {
-      tone("triangle", 523.25, now, 0.11, 0.14);
-      tone("triangle", 659.25, now + 0.08, 0.12, 0.15);
-      tone("triangle", 783.99, now + 0.16, 0.22, 0.16);
+      // 정답: B5 -> E6 -> G6, 밝게 올라가는 차임
+      tone("sine", 987.77, 0, 0.22, 0.22);
+      tone("sine", 1318.51, 0.09, 0.26, 0.24);
+      tone("sine", 1567.98, 0.18, 0.38, 0.26);
+      tone("triangle", 3135.96, 0.18, 0.22, 0.06);
     } else if (kind === "no") {
-      tone("sawtooth", 210, now, 0.14, 0.11);
-      tone("sawtooth", 145, now + 0.12, 0.24, 0.12);
+      // 오답: 낮게 떨어지는 버저
+      tone("sawtooth", 220, 0, 0.16, 0.16, 196);
+      tone("sawtooth", 174.61, 0.13, 0.28, 0.18, 116.54);
+      tone("square", 110, 0.13, 0.28, 0.08, 87.31);
     } else if (kind === "clear") {
-      [523, 659, 784, 1046].forEach((f, idx) => tone("triangle", f, now + idx * 0.09, 0.24, 0.13));
+      [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach((f, i) => tone("triangle", f, i * 0.09, 0.32, 0.2));
+      tone("sine", 1567.98, 0.45, 0.45, 0.22);
     }
-    setTimeout(() => { try { ctx.close(); } catch (e) {} }, 750);
-  } catch (e) {}
+  } catch {}
 }
+// 첫 터치/클릭에서 오디오를 미리 깨워 둔다(시간 초과처럼 클릭 없이 울릴 때도 소리가 나도록).
+(function unlockSfx() {
+  const unlock = () => {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try {
+      if (!sfxCtx) sfxCtx = new AC();
+      if (sfxCtx.state === "suspended") sfxCtx.resume();
+    } catch {}
+  };
+  document.addEventListener("pointerdown", unlock, { passive: true });
+  document.addEventListener("keydown", unlock);
+})();
 
 function triggerCorrectFX(btnEl, gained, curCombo) {
   const rect = btnEl ? btnEl.getBoundingClientRect() : null;
