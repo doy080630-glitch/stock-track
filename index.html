@@ -14,20 +14,66 @@
   .wrap { width: 100%; max-width: 720px; margin: 0 auto; padding: 16px 16px calc(32px + env(safe-area-inset-bottom)); }
   h1 { margin: 0 0 8px; font-size: 32px; letter-spacing: -0.02em; }
   p.sub { margin: 0 0 22px; color: #475569; font-weight: 600; }
-  .grid { display: grid; gap: 14px; }
-  @media (min-width: 560px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  /* 퀴즈 선택 목록: 세로 목록 */
+  .grid { display: grid; gap: 10px; grid-template-columns: 1fr; }
   a.card {
-    display: block; text-decoration: none; color: inherit;
-    background: #fff; border: 1px solid #0F172A; border-radius: 22px;
-    padding: 18px; box-shadow: 0 3px 0 #CBD5E1, 0 6px 14px rgba(148,163,184,0.2);
+    display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit;
+    background: #fff; border: 1px solid #0F172A; border-radius: 18px;
+    padding: 14px 18px; box-shadow: 0 3px 0 #CBD5E1, 0 6px 14px rgba(148,163,184,0.2);
   }
   a.card:active { transform: translateY(3px); box-shadow: none; }
-  .emoji { font-size: 32px; }
-  .name { font-size: 19px; font-weight: 800; margin: 8px 0 4px; }
+  .emoji { font-size: 30px; flex: none; }
+  .name { font-size: 18px; font-weight: 800; margin: 0 0 2px; }
   .desc { font-size: 13px; color: #475569; font-weight: 600; line-height: 1.45; }
+  .card-arrow { margin-left: auto; font-weight: 800; color: #94A3B8; flex: none; }
+  /* 명예의 전당: 이름·순위만 표시, 누르면 팝업 상세 */
+  .hof { margin-top: 26px; }
+  .hof h2 { margin: 0 0 4px; font-size: 22px; }
+  .hof .hof-sub { margin: 0 0 12px; color: #475569; font-weight: 600; font-size: 13px; }
+  .hof-list { display: grid; gap: 10px; }
+  button.hof-item {
+    display: block; width: 100%; text-align: left; cursor: pointer; font: inherit; color: inherit;
+    background: #fff; border: 1px solid #0F172A; border-radius: 18px; padding: 14px 18px;
+    box-shadow: 0 3px 0 #CBD5E1, 0 6px 14px rgba(148,163,184,0.2);
+  }
+  button.hof-item:active { transform: translateY(3px); box-shadow: none; }
+  .hof-quiz { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+  .hof-quiz .more { float: right; font-size: 12px; color: #94A3B8; font-weight: 700; }
+  .hof-names { font-size: 14px; font-weight: 600; color: #334155; line-height: 1.6; word-break: keep-all; }
+  .hof-empty { font-size: 13px; font-weight: 600; color: #94A3B8; }
   .note {
     margin-top: 22px; padding: 14px 16px; background: #FFF8D6;
     border: 1px solid #0F172A; border-radius: 16px; font-size: 13px; font-weight: 600;
+  }
+  /* 랭크 상세 팝업 */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+    display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff; border: 1px solid #0F172A; border-radius: 20px;
+    width: 100%; max-width: 688px; max-height: calc(100vh - 32px); overflow-y: auto; padding: 18px;
+  }
+  .modal-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .modal-title { font-size: 19px; font-weight: 800; }
+  .modal-close {
+    margin-left: auto; flex: none; cursor: pointer; font: inherit; font-weight: 800;
+    background: #F1F5F9; border: 1px solid #0F172A; border-radius: 999px; padding: 6px 14px;
+  }
+  .rank-columns { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  .rank-col { border: 1px solid #CBD5E1; border-radius: 12px; padding: 8px 6px; min-width: 0; }
+  .rank-col-title { font-size: 12px; font-weight: 800; text-align: center; margin-bottom: 6px; word-break: keep-all; }
+  .rank-row { font-size: 11px; font-weight: 600; line-height: 1.5; padding: 3px 2px; border-top: 1px solid #E2E8F0; }
+  .rank-row:first-of-type { border-top: none; }
+  .rank-row .rname { display: block; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rank-row .rmeta { color: #64748B; white-space: nowrap; }
+  .rank-empty { font-size: 11px; color: #94A3B8; font-weight: 600; text-align: center; padding: 6px 0; }
+  @media (min-width: 600px) {
+    .rank-columns { gap: 10px; }
+    .rank-col { padding: 10px 8px; }
+    .rank-col-title { font-size: 13px; }
+    .rank-row { font-size: 12px; }
   }
 </style>
 </head>
@@ -38,33 +84,169 @@
   <div class="grid">
     <a class="card" href="quiz-1990s.html">
       <div class="emoji">🕹️</div>
-      <div class="name">90년대 넌센스 퀴즈</div>
-      <div class="desc">국민 말장난·최불암·사오정</div>
+      <div>
+        <div class="name">90년대 넌센스 퀴즈</div>
+        <div class="desc">국민 말장난·최불암·사오정</div>
+      </div>
+      <div class="card-arrow">→</div>
     </a>
     <a class="card" href="quiz-2000s.html">
       <div class="emoji">💿</div>
-      <div class="name">뉴밀레니엄 넌센스 퀴즈</div>
-      <div class="desc">싸이월드·허무개그·아재개그</div>
+      <div>
+        <div class="name">뉴밀레니엄 넌센스 퀴즈</div>
+        <div class="desc">싸이월드·허무개그·아재개그</div>
+      </div>
+      <div class="card-arrow">→</div>
     </a>
     <a class="card" href="quiz-modern.html">
       <div class="emoji">📱</div>
-      <div class="name">MZ 넌센스 퀴즈</div>
-      <div class="desc">최신 말장난·밈·신조어·방송 드립</div>
+      <div>
+        <div class="name">MZ 넌센스 퀴즈</div>
+        <div class="desc">최신 말장난·밈·신조어·방송 드립</div>
+      </div>
+      <div class="card-arrow">→</div>
     </a>
     <a class="card" href="quiz-choseong.html">
       <div class="emoji">🔤</div>
-      <div class="name">초성 퀴즈</div>
-      <div class="desc">두 글자부터 여섯 글자+까지 · 주관식 3번 기회</div>
+      <div>
+        <div class="name">초성 퀴즈</div>
+        <div class="desc">두 글자부터 여섯 글자+까지 · 주관식 3번 기회</div>
+      </div>
+      <div class="card-arrow">→</div>
     </a>
     <a class="card" href="gayotopten.html">
       <div class="emoji">📻</div>
-      <div class="name">가요탑텐 퀴즈</div>
-      <div class="desc">1981~1998 888주 차트 · 1~10위 빈칸 맞히기</div>
+      <div>
+        <div class="name">가요탑텐 퀴즈</div>
+        <div class="desc">1981~1998 888주 차트 · 1~10위 빈칸 맞히기</div>
+      </div>
+      <div class="card-arrow">→</div>
     </a>
   </div>
+
+  <section class="hof">
+    <h2>🏆 실시간 전 세계 명예의 전당</h2>
+    <p class="hof-sub">퀴즈를 누르면 랭크를 자세히 볼 수 있어요.</p>
+    <div class="hof-list" id="hof-list"></div>
+  </section>
+
   <div class="note">
     🌐 <strong>실시간 전 세계 통합 랭킹 ON!</strong> Supabase에 연결되어 누구나 기록을 등록하고 전체 순위를 함께 겨룰 수 있습니다.
   </div>
 </div>
+
+<div class="modal-backdrop" id="rank-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rank-modal-title">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="rank-modal-title"></div>
+      <button type="button" class="modal-close" id="rank-modal-close">닫기 ✕</button>
+    </div>
+    <div id="rank-modal-body"></div>
+  </div>
+</div>
+
+<script>
+const SUPABASE_URL = "https://goodjozlcaatoeferuna.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Uiqe0cnmZiH6hkCgIduuZw_EBeCefO9";
+
+const QUIZZES = [
+  { gameId: "1990s", emoji: "🕹️", name: "90년대 넌센스 퀴즈", boards: ["Lv.1", "Lv.2", "Lv.3", "Lv.4", "Lv.5"] },
+  { gameId: "2000s", emoji: "💿", name: "뉴밀레니엄 넌센스 퀴즈", boards: ["Lv.1", "Lv.2", "Lv.3", "Lv.4", "Lv.5"] },
+  { gameId: "modern", emoji: "📱", name: "MZ 넌센스 퀴즈", boards: ["Lv.1", "Lv.2", "Lv.3", "Lv.4", "Lv.5"] },
+  { gameId: "choseong", emoji: "🔤", name: "초성 퀴즈", boards: ["Lv.1", "Lv.2", "Lv.3", "Lv.4", "Lv.5"] },
+  { gameId: "gayotopten", emoji: "📻", name: "가요탑텐 퀴즈", boards: ["1981~1987", "1988~1992", "1993~1994", "1995~1996", "1997~1998"] }
+];
+
+let rowsByGame = {};
+
+function escHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+// 각 퀴즈 홈과 같은 보드 매핑: 옛 누적 기록(level_id=0 또는 total>10)은 첫 보드로 이동 표시
+function rowBoard(r) {
+  const lv = Number(r && r.level_id), tot = Number(r && r.total);
+  if (lv >= 1 && lv <= 5 && tot > 0 && tot <= 10) return lv;
+  return 1;
+}
+
+function sortedRows(rows) {
+  return (rows || []).slice().sort((a, b) =>
+    (b.score - a.score) || ((a.avg_time ?? 99.99) - (b.avg_time ?? 99.99)) || ((a.id || 0) - (b.id || 0)));
+}
+
+function boardRows(rows, board, limit) {
+  return sortedRows(rows).filter(r => rowBoard(r) === board).slice(0, limit);
+}
+
+const MEDALS = ["🥇", "🥈", "🥉", "4위", "5위"];
+
+// 초기 화면 명예의 전당: 순위·이름만 (점수·시간 숨김)
+function renderHof() {
+  const list = document.getElementById("hof-list");
+  list.innerHTML = QUIZZES.map((q, qi) => {
+    const top = boardRows(rowsByGame[q.gameId], 1, 5);
+    const names = top.length
+      ? `<div class="hof-names">${top.map((r, i) => `${MEDALS[i]} ${escHtml(r.name)}`).join(" · ")}</div>`
+      : `<div class="hof-empty">아직 기록이 없어요</div>`;
+    return `<button type="button" class="hof-item" data-quiz="${qi}">
+      <div class="hof-quiz">${q.emoji} ${escHtml(q.name)}<span class="more">랭크 자세히 보기 →</span></div>
+      ${names}
+    </button>`;
+  }).join("");
+  list.querySelectorAll(".hof-item").forEach(btn => {
+    btn.addEventListener("click", () => openRankModal(Number(btn.dataset.quiz)));
+  });
+}
+
+// 팝업 상세: 레벨/시대별 칼럼에 점수·시간 포함
+function openRankModal(qi) {
+  const q = QUIZZES[qi];
+  if (!q) return;
+  document.getElementById("rank-modal-title").textContent = `${q.emoji} ${q.name} 랭크`;
+  const cols = q.boards.map((label, bi) => {
+    const top = boardRows(rowsByGame[q.gameId], bi + 1, 5);
+    const body = top.length
+      ? top.map((r, i) => `<div class="rank-row">
+          <span class="rname">${MEDALS[i]} ${escHtml(r.name)}</span>
+          <span class="rmeta">${r.score}점 · ${Number(r.avg_time ?? 99.99).toFixed(1)}s</span>
+        </div>`).join("")
+      : `<div class="rank-empty">기록 없음</div>`;
+    return `<div class="rank-col"><div class="rank-col-title">${escHtml(label)} 랭크</div>${body}</div>`;
+  }).join("");
+  document.getElementById("rank-modal-body").innerHTML = `<div class="rank-columns">${cols}</div>`;
+  document.getElementById("rank-modal-backdrop").classList.add("open");
+}
+
+function closeRankModal() {
+  document.getElementById("rank-modal-backdrop").classList.remove("open");
+}
+
+document.getElementById("rank-modal-close").addEventListener("click", closeRankModal);
+document.getElementById("rank-modal-backdrop").addEventListener("click", e => {
+  if (e.target === e.currentTarget) closeRankModal(); // 바깥 클릭 닫기
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeRankModal(); });
+
+async function loadHof() {
+  renderHof(); // 로딩 전에도 목록 틀 표시
+  try {
+    const ids = QUIZZES.map(q => q.gameId).join(",");
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/quiz_scores?game_id=in.(${ids})&select=id,game_id,name,level_id,score,total,avg_time&order=score.desc,avg_time.asc,id.asc&limit=500`,
+      { headers: { apikey: SUPABASE_KEY } }
+    );
+    if (!res.ok) throw new Error("supa_" + res.status);
+    const rows = await res.json();
+    rowsByGame = {};
+    for (const r of rows) (rowsByGame[r.game_id] = rowsByGame[r.game_id] || []).push(r);
+  } catch {
+    rowsByGame = {};
+  }
+  renderHof();
+}
+
+loadHof();
+</script>
 </body>
 </html>
