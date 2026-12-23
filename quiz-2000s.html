@@ -959,6 +959,13 @@ window.GLOBAL_LEADERBOARD_CONFIG = {
 
     <p class="note-line">한 레벨에서 <strong>6문제 이상(정답률 50%)</strong> 맞히면 다음 레벨이 열려요! (10개 이상 ★★★)</p>
 
+        <div class="rank-home-card">
+      <div class="rank-title">
+        <span>🏆 실시간 전 세계 명예의 전당 TOP 5</span>
+        <span class="rank-count-badge" id="home-rank-count">누적 0명</span>
+      </div>
+      <div class="rank-table" id="home-rank-table"></div>
+    </div>
     <div style="text-align:center;margin-top:10px;">
       <button type="button" class="icon-btn" id="btn-ask-reset" style="font-size:13px;min-height:40px;opacity:0.8;">기록 초기화</button>
     </div>
@@ -1031,10 +1038,19 @@ window.GLOBAL_LEADERBOARD_CONFIG = {
       </div>
     </div>
 
-    <div id="wrong-list" class="wrong-list hidden">
-      <h3>😅 헷갈렸던 문제 다시 보기</h3>
-      <div id="wrong-items"></div>
-    </div>
+          <div class="rank-box">
+        <div class="rank-title">
+          <span>🏆 오락실 랭킹 등록</span>
+          <span class="rank-count-badge" id="res-rank-count">누적 0명</span>
+        </div>
+        <div class="rank-form" id="rank-form">
+          <input type="text" class="rank-input" id="rank-name-input" maxlength="12" placeholder="이름 입력 (예: YK)" autocomplete="off">
+          <button type="button" class="primary-btn" id="btn-submit-rank" style="min-height:44px;padding:8px 14px;font-size:14px;">등록</button>
+        </div>
+        <div class="rank-my-banner hidden" id="rank-my-banner"></div>
+        <div class="rank-table" id="res-rank-table"></div>
+        <p class="rank-note">동점 시 정답 평균 소요 시간이 더 짧은 사람이 상위 랭크!</p>
+      </div>
   </section>
 </div>
 

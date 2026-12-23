@@ -525,6 +525,13 @@ window.GLOBAL_LEADERBOARD_CONFIG = {
 
     <div class="stage-grid" id="stage-grid"></div>
 
+        <div class="rank-home-card">
+      <div class="rank-title">
+        <span>🏆 실시간 전 세계 명예의 전당 TOP 5</span>
+        <span class="rank-count-badge" id="home-rank-count">누적 0명</span>
+      </div>
+      <div class="rank-table" id="home-rank-table"></div>
+    </div>
     <div class="reset-row">
       <button type="button" class="text-btn" id="btn-ask-reset">기록 초기화</button>
       <div class="reset-confirm hidden" id="reset-confirm">
@@ -579,7 +586,19 @@ window.GLOBAL_LEADERBOARD_CONFIG = {
         <div><div class="stat-val" id="res-pts">1,150</div><div class="stat-lbl">정답 평균 시간</div></div>
         <div><div class="stat-val" id="res-combo">5</div><div class="stat-lbl">최대 콤보</div></div>
       </div>
-      <div class="wrong-list hidden" id="wrong-list"></div>
+            <div class="rank-box">
+        <div class="rank-title">
+          <span>🏆 오락실 랭킹 등록</span>
+          <span class="rank-count-badge" id="res-rank-count">누적 0명</span>
+        </div>
+        <div class="rank-form" id="rank-form">
+          <input type="text" class="rank-input" id="rank-name-input" maxlength="12" placeholder="이름 입력 (예: YK)" autocomplete="off">
+          <button type="button" class="primary-btn" id="btn-submit-rank" style="min-height:44px;padding:8px 14px;font-size:14px;">등록</button>
+        </div>
+        <div class="rank-my-banner hidden" id="rank-my-banner"></div>
+        <div class="rank-table" id="res-rank-table"></div>
+        <p class="rank-note">동점 시 정답 평균 소요 시간이 더 짧은 사람이 상위 랭크!</p>
+      </div>
       <div class="btn-row">
         <button type="button" class="icon-btn" id="btn-result-home">목록</button>
         <button type="button" class="primary-btn" id="btn-retry">다시 도전</button>
