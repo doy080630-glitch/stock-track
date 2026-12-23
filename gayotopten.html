@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>가요톱텐 타임머신 & 퀴즈</title>
+<title>가요탑텐 퀴즈</title>
 <style>
   :root {
     --bg1: #12122A;
@@ -53,7 +53,7 @@
     display: inline-flex; align-items: center; justify-content: center;
   }
   .icon-btn:active { transform: translateY(2px); box-shadow: none; }
-  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .tabs { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; margin-bottom: 14px; align-items: stretch; }
   .tab-btn {
     min-height: 48px; border-radius: 14px; border: 2.5px solid var(--line);
     background: var(--card); color: var(--muted);
@@ -230,17 +230,17 @@
   <div class="topbar">
     <div class="brand">
       <div class="brand-badge">TOP 10</div>
-      <div class="brand-title">가요톱텐 타임머신</div>
+      <div class="brand-title">가요탑텐 퀴즈</div>
     </div>
     <button type="button" class="icon-btn" id="btn-sound" aria-label="소리">🔊</button>
   </div>
 
   <div class="tabs">
-    <button type="button" class="tab-btn active" id="tab-timemachine">📻 타임머신</button>
-    <button type="button" class="tab-btn" id="tab-quiz">🏆 순위 퀴즈</button>
+    <button type="button" class="tab-btn active" id="tab-quiz" style="font-size:19px;">🏆 순위 퀴즈</button>
+    <button type="button" class="tab-btn" id="tab-timemachine" style="font-size:14px;">📻 타임머신</button>
   </div>
 
-  <section id="panel-timemachine">
+  <section id="panel-timemachine" class="hidden">
     <div class="card">
       <div class="sel-grid">
         <select id="sel-year" aria-label="연도 선택"></select>
@@ -273,7 +273,7 @@
     </div>
   </section>
 
-  <section id="panel-quiz" class="hidden">
+  <section id="panel-quiz">
     <div id="q-home">
       <div class="card">
         <div style="font-family:'Jua',sans-serif;font-size:22px;margin-bottom:4px;">🏆 그해 그날, 빈칸의 곡은?</div>
