@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>넌센스 퀴즈 통합 랭킹 허브</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: "Pretendard", -apple-system, sans-serif;
+    background: linear-gradient(155deg, #EEF5FF, #F2FFF8); color: #0F172A;
+    min-height: 100vh; padding: 28px 16px 48px;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  h1 { margin: 0 0 8px; font-size: 32px; letter-spacing: -0.02em; }
+  p.sub { margin: 0 0 22px; color: #475569; font-weight: 600; }
+  .grid { display: grid; gap: 14px; }
+  @media (min-width: 560px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  a.card {
+    display: block; text-decoration: none; color: inherit;
+    background: #fff; border: 3px solid #0F172A; border-radius: 22px;
+    padding: 18px; box-shadow: 0 6px 0 #0F172A;
+  }
+  a.card:active { transform: translateY(3px); box-shadow: none; }
+  .emoji { font-size: 32px; }
+  .name { font-size: 19px; font-weight: 800; margin: 8px 0 4px; }
+  .desc { font-size: 13px; color: #475569; font-weight: 600; line-height: 1.45; }
+  .note {
+    margin-top: 22px; padding: 14px 16px; background: #FFF8D6;
+    border: 2px solid #0F172A; border-radius: 16px; font-size: 13px; font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🏆 넌센스 퀴즈 통합 랭킹전</h1>
+  <p class="sub">세 시리즈 총 540문제! 정답률 50% 통과 · 1점/문제 · 동점 시 정답 평균 소요 시간으로 순위를 가려요.</p>
+  <div class="grid">
+    <a class="card" href="quiz-1990s.html">
+      <div class="emoji">🕹️</div>
+      <div class="name">90년대 넌센스 퀴즈</div>
+      <div class="desc">국민 말장난·최불암·사오정 180문제 문제은행</div>
+    </a>
+    <a class="card" href="quiz-2000s.html">
+      <div class="emoji">💿</div>
+      <div class="name">뉴밀레니엄 넌센스 퀴즈</div>
+      <div class="desc">싸이월드·허무개그·아재개그 180문제 문제은행</div>
+    </a>
+    <a class="card" href="quiz-modern.html">
+      <div class="emoji">📱</div>
+      <div class="name">MZ 넌센스 퀴즈</div>
+      <div class="desc">최신 말장난·밈·신조어·방송 드립 180문제 문제은행</div>
+    </a>
+  </div>
+  <div class="note">
+    현재 로컬 테스트 모드입니다. <strong>Supabase URL · anon key</strong>를 각 페이지 상단 <code>GLOBAL_LEADERBOARD_CONFIG</code>에 넣으면 전 세계 모든 플레이어의 기록이 하나의 통합 보드에 실시간으로 모입니다.
+  </div>
+</div>
+</body>
+</html>
