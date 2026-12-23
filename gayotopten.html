@@ -126,9 +126,9 @@
     background: #FFF1F2; border: 2px solid #E11D48; color: #881337;
     font-size: 12px; font-weight: 600; line-height: 1.45;
   }
-  .era-row { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 14px 0 4px; }
+  .era-row { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 14px 0 4px; }
   .era-chip {
-    width: 100%; min-height: 52px; padding: 0 18px; border-radius: 14px;
+    width: 100%; min-height: 48px; padding: 0 18px; border-radius: 14px;
     border: 2px solid var(--line); background: var(--card2); color: var(--ink);
     display: flex; align-items: center; justify-content: space-between;
     font-size: 16px; font-weight: 800; cursor: pointer;
@@ -290,10 +290,11 @@
           다른 주차 곡들과 섞인 4지선다 보기에서 정확한 <strong>곡명 + 가수</strong>를 맞혀 보세요! (10문제 · 문항당 20초)
         </div>
         <div class="era-row" id="era-row">
-          <button type="button" class="era-chip active" data-era="all"><span>🎵 전체 시대 (1~5위 출제)</span><span>→</span></button>
-          <button type="button" class="era-chip" data-era="93_95"><span>📼 1993~1995년</span><span>→</span></button>
-          <button type="button" class="era-chip" data-era="96_98"><span>💿 1996~1998년</span><span>→</span></button>
-          <button type="button" class="era-chip" data-era="81_92"><span>📻 1981~1992년</span><span>→</span></button>
+          <button type="button" class="era-chip active" data-era="81_87"><span>📻 1981~1987년</span><span>→</span></button>
+          <button type="button" class="era-chip" data-era="88_92"><span>🎙️ 1988~1992년</span><span>→</span></button>
+          <button type="button" class="era-chip" data-era="93_94"><span>📼 1993~1994년</span><span>→</span></button>
+          <button type="button" class="era-chip" data-era="95_96"><span>🎧 1995~1996년</span><span>→</span></button>
+          <button type="button" class="era-chip" data-era="97_98"><span>💿 1997~1998년</span><span>→</span></button>
         </div>
       </div>
 
@@ -407,7 +408,7 @@ const BGM_FILES = ["bgm_1.mp3", "bgm_2.mp3", "bgm_3.mp3", "bgm_4.mp3", "bgm_5.mp
 let curIdx = CHARTS.findIndex(w => w.d === "1994-05-04");
 if (curIdx < 0) curIdx = 0;
 
-let selectedEra = "all";
+let selectedEra = "81_87";
 let soundOn = true;
 let bgmAudio = null;
 let bgmIdx = 0;
@@ -585,11 +586,16 @@ document.getElementById("era-row").querySelectorAll(".era-chip").forEach(chip =>
   });
 });
 
+const ERA_RANGES = {
+  "81_87": [1981, 1987],
+  "88_92": [1988, 1992],
+  "93_94": [1993, 1994],
+  "95_96": [1995, 1996],
+  "97_98": [1997, 1998]
+};
 function getEraWeeks() {
-  if (selectedEra === "93_95") return FULL_WEEKS.filter(w => w.y >= 1993 && w.y <= 1995);
-  if (selectedEra === "96_98") return FULL_WEEKS.filter(w => w.y >= 1996 && w.y <= 1998);
-  if (selectedEra === "81_92") return FULL_WEEKS.filter(w => w.y >= 1981 && w.y <= 1992);
-  return FULL_WEEKS;
+  const range = ERA_RANGES[selectedEra] || ERA_RANGES["81_87"];
+  return FULL_WEEKS.filter(w => w.y >= range[0] && w.y <= range[1]);
 }
 
 function buildQuizRound() {
