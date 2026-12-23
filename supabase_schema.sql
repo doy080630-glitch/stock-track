@@ -23,3 +23,6 @@ create policy "Anyone can read quiz scores"
 create policy "Anyone can submit quiz scores"
   on public.quiz_scores for insert
   with check (char_length(name) <= 12 and score >= 0 and score <= total);
+
+grant select, insert on public.quiz_scores to anon;
+grant usage, select on all sequences in schema public to anon;
