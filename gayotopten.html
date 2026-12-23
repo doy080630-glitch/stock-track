@@ -318,7 +318,10 @@
       </div>
 
       <div class="card" id="q-card">
-        <div style="font-family:'Jua',sans-serif;font-size:16px;color:var(--pink);margin-bottom:8px;" id="q-prompt">
+        <div id="q-week-banner" style="background:#FEF3C7;border:2px solid #0F172A;border-radius:12px;padding:8px 12px;margin-bottom:8px;text-align:center;font-family:'Jua',sans-serif;font-size:18px;color:#0F172A;">
+          📅 가요탑텐 Top10
+        </div>
+        <div style="font-family:'Jua',sans-serif;font-size:16px;color:var(--pink);margin-bottom:8px;text-align:center;" id="q-prompt">
           ? 위 자리에 들어갈 곡 + 가수는?
         </div>
         <div class="chart-list quiz-chart-compact" id="q-chart-list"></div>
@@ -631,7 +634,9 @@ function renderQuizQ() {
   const item = qList[qIdx];
   document.getElementById("q-progress").textContent = `${qIdx + 1} / ${ROUND_SIZE}`;
   document.getElementById("q-score-pill").textContent = `${score}점`;
-  document.getElementById("q-date-label").textContent = `${item.week.d} 차트`;
+  const weekLabel = `${item.week.y}년 ${item.week.m}월 ${item.week.w}주차 Top10`;
+  document.getElementById("q-date-label").textContent = `${weekLabel} (${item.week.d})`;
+  document.getElementById("q-week-banner").textContent = `📅 가요탑텐 ${weekLabel}`;
   document.getElementById("q-prompt").textContent = `❓ ${item.targetRank}위 자리에 들어갈 곡 + 가수는?`;
   document.getElementById("q-chart-list").innerHTML = item.week.t.map((r, i) => {
     if (i === item.targetPos) {
