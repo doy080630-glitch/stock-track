@@ -716,7 +716,8 @@ function escHtml(s) {
 
 
 // 레벨별 랭킹 보드 분리: 1~5=개별 레벨 보드 (옛 누적 기록 level_id=0은 레벨1 보드로 이동 표시)
-let rankFilterBoard = 1;
+let rankFilterBoard = 1; // 홈 명예의 전당 탭 선택
+let resRankBoard = 1; // 결과(등록) 화면은 방금 클리어한 해당 레벨 랭킹만 표시 (탭 없음)
 function rowBoardLevel(r) {
   const lv = Number(r && r.level_id), tot = Number(r && r.total);
   if (lv === 0) return 1; // 옛 누적 총점 기록은 레벨1 보드로 이동
@@ -724,14 +725,14 @@ function rowBoardLevel(r) {
   if (lv >= 1 && lv <= 5 && tot > 0 && tot <= 10) return lv;
   return 1; // 옛 누적/단일 기록은 레벨1 보드로 이동 표시
 }
-function filteredBoard(rows) {
+function filteredBoard(rows, board) {
   const all = (rows || []).slice().sort((a, b) => (b.score - a.score) || ((a.avg_time ?? 99.99) - (b.avg_time ?? 99.99)) || ((a.id || 0) - (b.id || 0)));
-  const sel = all.filter(r => rowBoardLevel(r) === rankFilterBoard);
+  const sel = all.filter(r => rowBoardLevel(r) === (board || rankFilterBoard));
   return sel.map((r, i) => ({ ...r, rank: i + 1 }));
 }
 function boardLabel(v) { return "레벨" + (v >= 1 && v <= 5 ? v : 1); }
 function renderRankTabs() {
-  ["home-rank-table", "res-rank-table"].forEach(cid => {
+  ["home-rank-table"].forEach(cid => { // 레벨 탭은 홈 명예의 전당에만
     const table = document.getElementById(cid);
     if (!table || !table.parentNode) return;
     let tabs = document.getElementById(cid + "-tabs");
@@ -758,7 +759,7 @@ function renderRankRows(containerId, rows, limit, highlightId) {
   const el = document.getElementById(containerId);
   if (!el) return;
   renderRankTabs();
-  const shown = filteredBoard(rows).slice(0, limit);
+  const shown = filteredBoard(rows, containerId === "res-rank-table" ? resRankBoard : rankFilterBoard).slice(0, limit);
   if (shown.length === 0) {
     el.innerHTML = `<div class="rank-empty">아직 등록된 기록이 없어요. 첫 1등의 주인공이 되어 보세요!</div>`;
     return;
@@ -1286,7 +1287,7 @@ function finishLevel() {
   if (nameInput) nameInput.value = savedName;
   const resRankBox = document.getElementById("res-rank-box");
   if (resRankBox) resRankBox.classList.remove("hidden"); // 레벨 완료마다 해당 레벨 보드에 등록할 수 있게 항상 표시
-  rankFilterBoard = lv.id;
+  resRankBoard = lv.id;
   if (rankForm) rankForm.classList.remove("hidden");
   if (myBanner) myBanner.classList.add("hidden");
   if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "등록"; }
@@ -1393,8 +1394,8 @@ document.getElementById("btn-submit-rank").addEventListener("click", async () =>
     leaderboardData = boardRows || leaderboardData;
     totalPlayersCount = leaderboardData.length;
     lastSubmittedEntryId = myLevelEntryId;
-    rankFilterBoard = lv.id;
-    const levelBoard = filteredBoard(leaderboardData);
+    resRankBoard = lv.id;
+    const levelBoard = filteredBoard(leaderboardData, resRankBoard);
     const found = levelBoard.find(r => r.id === myLevelEntryId);
     document.getElementById("res-rank-count").textContent = `누적 ${totalPlayersCount}명`;
     banner.textContent = `🎉 ${playerName}님: 레벨${lv.id} 보드 ${levelBoard.length}명 중 ${found ? found.rank : levelBoard.length}등! (레벨 ${score}점 · 누적 ${cumScore}점)`;
