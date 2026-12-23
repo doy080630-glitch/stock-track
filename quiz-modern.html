@@ -504,7 +504,9 @@ html, body {
 .stage-grid { grid-template-columns: 1fr !important; gap: 10px; }
 .stage-card { flex-direction: row; align-items: center; justify-content: space-between; text-align: left; padding: 14px 16px; gap: 12px; min-height: 0; border-radius: 18px; }
 .stage-card:last-child { grid-column: auto !important; }
-.stage-num { width: 48px; height: 48px; min-width: 48px; font-size: 13px; border-radius: 14px; flex-shrink: 0; }
+.stage-num { width: 48px; height: 48px; min-width: 48px; font-size: 13px; border-radius: 14px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; white-space: nowrap; padding: 0; }
+.stage-card.cleared { background: #D1FAE5; }
+.stage-card.cleared .stage-num { background: #10B981; color: #FFFFFF; }
 .stage-meta { flex: 1; min-width: 0; text-align: left; }
 .stage-title, .stage-name { font-size: 17px; line-height: 1.25; word-break: keep-all; }
 .stage-desc { font-size: 12.5px; line-height: 1.35; word-break: keep-all; }
@@ -1185,22 +1187,19 @@ function renderHome() {
 
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "stage-card" + (unlocked ? "" : " locked");
+    btn.className = "stage-card" + (!unlocked ? " locked" : cleared ? " cleared" : "");
     btn.disabled = !unlocked;
-    const starText = "★".repeat(stars) + "☆".repeat(3 - stars);
-    const rightSub = unlocked ? (best > 0 ? `최고 ${best}/${ROUND_SIZE}` : `랜덤 ${ROUND_SIZE}문제`) : "잠김";
+    const starText = unlocked ? ("★".repeat(stars) + "☆".repeat(3 - stars)) : "🔒";
+    const rightSub = unlocked ? (best > 0 ? `최고 ${best}/${ROUND_SIZE}` : `랜덤 ${ROUND_SIZE}문제`) : `LV.${idx} 클리어 시`;
     btn.innerHTML = `
-      <div>
-        <div class="stage-top">
-          <span class="stage-num">LEVEL ${lv.id}</span>
-          <span>${unlocked ? (cleared ? "클리어" : "도전") : "🔒"}</span>
-        </div>
-        <h3 class="stage-title">${lv.title}</h3>
-        <p class="stage-desc">${lv.desc || ""}</p>
+      <div class="stage-num">${unlocked ? `LV.${lv.id}` : "LOCK"}</div>
+      <div class="stage-meta">
+        <div class="stage-title">${lv.title}</div>
+        <div class="stage-desc">${lv.desc || ""}</div>
       </div>
-      <div class="stage-bottom">
-        <span class="stage-stars">${starText}</span>
-        <span>${rightSub}</span>
+      <div class="stage-right">
+        <div class="stars">${starText}</div>
+        <div class="stage-score">${rightSub}</div>
       </div>`;
     if (unlocked) btn.addEventListener("click", () => startLevel(idx));
     grid.appendChild(btn);
