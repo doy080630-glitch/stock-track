@@ -1775,7 +1775,7 @@ function finishLevel() {
   const submitBtn = document.getElementById("btn-submit-rank");
   if (nameInput) nameInput.value = savedName;
   const resRankBox = document.getElementById("res-rank-box");
-  if (resRankBox) resRankBox.classList.toggle("hidden", !(passed && isLast));
+  if (resRankBox) resRankBox.classList.toggle("hidden", passed && !isLast);
   if (rankForm) rankForm.classList.remove("hidden");
   if (myBanner) myBanner.classList.add("hidden");
   if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "등록"; }
