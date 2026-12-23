@@ -70,7 +70,7 @@
   .sel-grid { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 8px; margin-bottom: 10px; }
   select, input[type="text"] {
     width: 100%; min-height: 44px; padding: 8px 10px;
-    border-radius: 12px; border: 2px solid var(--line);
+    border-radius: 12px; border: 1px solid var(--line);
     background: var(--card2); color: var(--ink);
     font-size: 14px; font-weight: 700; outline: none;
   }
@@ -86,30 +86,30 @@
   .search-results { margin-top: 8px; max-height: 220px; overflow-y: auto; display: grid; gap: 6px; }
   .sr-item {
     display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    background: var(--card2); border: 1.5px solid var(--line); border-radius: 10px;
+    background: var(--card2); border: 1px solid var(--line); border-radius: 10px;
     padding: 8px 10px; font-size: 13px; font-weight: 700; cursor: pointer;
     text-align: left; color: var(--ink); width: 100%;
   }
   .chart-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
   .chart-date { font-family: "Jua", sans-serif; font-size: 22px; color: var(--gold); }
-  .status-pill { font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card2); }
+  .status-pill { font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--card2); }
   .status-pill.full { background: #D1FAE5; border-color: #059669; color: #065F46; }
   .status-pill.partial { background: #E0F2FE; border-color: #0284C7; color: #075985; }
   .status-pill.r1 { background: #FEF3C7; border-color: #D97706; color: #92400E; }
   .status-pill.none { background: #FFE4E6; border-color: #E11D48; color: #9F1239; }
   .golden-banner {
     background: linear-gradient(90deg, #FEF3C7, #FFFBEB);
-    border: 2px solid #0F172A; border-radius: 12px;
+    border: 1px solid #0F172A; border-radius: 12px;
     padding: 8px 12px; margin-bottom: 10px; font-weight: 800; font-size: 13px; color: #92400E;
   }
   .chart-list { display: grid; gap: 7px; }
   .chart-row {
     display: grid; grid-template-columns: 36px 1fr auto; gap: 10px; align-items: center;
-    background: var(--card2); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px;
+    background: var(--card2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
   }
   .chart-row.r1 { border-color: #D97706; background: #FEF3C7; }
   .chart-row.blank {
-    border: 2.5px dashed #E11D48; background: #FFE4E6;
+    border: 1.5px dashed #E11D48; background: #FFE4E6;
     animation: glow 1.2s ease-in-out infinite alternate;
   }
   @keyframes glow { from { box-shadow: 0 0 0 rgba(244,114,182,0); } to { box-shadow: 0 0 12px rgba(244,114,182,0.45); } }
@@ -123,13 +123,13 @@
   .song-note { font-size: 11px; color: var(--gold); font-weight: 700; margin-top: 2px; }
   .conflict-box {
     margin-top: 10px; padding: 10px 12px; border-radius: 12px;
-    background: #FFF1F2; border: 2px solid #E11D48; color: #881337;
+    background: #FFF1F2; border: 1px solid #E11D48; color: #881337;
     font-size: 12px; font-weight: 600; line-height: 1.45;
   }
   .era-row { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 14px 0 4px; }
   .era-chip {
     width: 100%; min-height: 48px; padding: 0 18px; border-radius: 14px;
-    border: 2px solid var(--line); background: var(--card2); color: var(--ink);
+    border: 1px solid var(--line); background: var(--card2); color: var(--ink);
     display: flex; align-items: center; justify-content: space-between;
     font-size: 16px; font-weight: 800; cursor: pointer;
     box-shadow: 0 2px 0 var(--shadow);
@@ -158,13 +158,13 @@
   .secondary-btn:active { transform: translateY(2px); box-shadow: none; }
   .btn-stack { display: grid; gap: 8px; margin-top: 10px; }
   .hud { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-  .hud-pill { background: var(--card2); border: 2px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 800; }
+  .hud-pill { background: var(--card2); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 800; }
   .timer-wrap { margin-bottom: 12px; }
   .timer-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; margin-bottom: 4px; }
   .timer-badge { padding: 2px 8px; border-radius: 999px; background: #059669; color: #FFFFFF; font-variant-numeric: tabular-nums; }
   .timer-badge.warn { background: #FBBF24; color: #0F172A; }
   .timer-badge.danger { background: var(--rose); color: #fff; }
-  .timer-track { width: 100%; height: 9px; background: #E2E8F0; border-radius: 999px; overflow: hidden; border: 1.5px solid var(--line); }
+  .timer-track { width: 100%; height: 9px; background: #E2E8F0; border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
   .timer-fill { height: 100%; width: 100%; background: var(--mint); transition: width .08s linear; }
   .timer-fill.warn { background: var(--gold); }
   .timer-fill.danger { background: var(--rose); }
@@ -178,7 +178,7 @@
   }
   .choice-btn {
     width: 100%; min-height: 50px; padding: 10px 14px; text-align: left;
-    border-radius: 14px; border: 2px solid #0284C7;
+    border-radius: 14px; border: 1px solid #0284C7;
     background: #E0F2FE; color: #0C4A6E;
     font-size: 14px; font-weight: 800; cursor: pointer;
     box-shadow: 0 3px 0 #0369A1;
@@ -189,21 +189,29 @@
   .choice-btn.wrong { background: #FFE4E6; border-color: #E11D48; color: #881337; box-shadow: 0 3px 0 #BE123C; }
   .choice-btn.correct .choice-artist, .choice-btn.wrong .choice-artist { color: inherit; }
   .choice-btn:disabled { cursor: default; }
-  .rank-box { margin-top: 12px; padding: 14px; background: var(--card2); border: 2px solid var(--line); border-radius: 16px; }
+  .rank-box { margin-top: 12px; padding: 14px; background: var(--card2); border: 1px solid var(--line); border-radius: 16px; }
   .rank-title { font-family: "Jua", sans-serif; font-size: 17px; display: flex; justify-content: space-between; align-items: center; }
   .rank-sub { font-size: 12px; color: var(--muted); font-weight: 600; margin: 2px 0 10px; }
   .rank-form { display: flex; align-items: stretch; gap: 8px; margin-bottom: 10px; }
   .rank-input { flex: 1 1 auto; width: 0; min-width: 0; min-height: 48px; font-size: 16px; }
   #btn-submit-rank { width: auto !important; flex: 0 0 auto; white-space: nowrap; min-height: 48px !important; padding: 0 20px !important; font-size: 15px !important; }
   .rank-table { display: grid; gap: 6px; }
+  .rank-columns { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+  .rank-col { min-width: 0; border: 1px solid var(--line); border-radius: 12px; padding: 7px 5px; background: var(--card); }
+  .rank-col-title { font-size: 10.5px; font-weight: 900; text-align: center; margin-bottom: 6px; line-height: 1.25; overflow: hidden; }
+  .rank-col-row { padding: 4px 2px; border-top: 1px dashed var(--line); font-size: 11px; font-weight: 700; }
+  .rank-col-row:first-of-type { border-top: none; }
+  .rank-col-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rank-col-stat { font-size: 10px; font-weight: 800; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+  .rank-col-empty { text-align: center; font-size: 10.5px; font-weight: 700; color: var(--muted); padding: 10px 0; }
   .rank-row {
     display: grid; grid-template-columns: 34px 1fr auto; gap: 8px; align-items: center;
-    background: var(--card); border: 1.5px solid var(--line); border-radius: 10px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
     padding: 8px 10px; font-size: 13px; font-weight: 700;
   }
   .my-banner {
     margin-bottom: 10px; padding: 10px; border-radius: 10px;
-    background: #D1FAE5; border: 2px solid #059669;
+    background: #D1FAE5; border: 1px solid #059669;
     color: #065F46; font-size: 13px; font-weight: 800; text-align: center;
   }
   .attribution { margin-top: 16px; text-align: center; font-size: 11px; color: var(--muted); line-height: 1.5; opacity: 0.85; }
@@ -326,7 +334,7 @@
       </div>
 
       <div class="card" id="q-card">
-        <div id="q-week-banner" style="background:#FEF3C7;border:2px solid #0F172A;border-radius:12px;padding:8px 12px;margin-bottom:8px;text-align:center;font-family:'Jua',sans-serif;font-size:18px;color:#0F172A;">
+        <div id="q-week-banner" style="background:#FEF3C7;border:1px solid #0F172A;border-radius:12px;padding:8px 12px;margin-bottom:8px;text-align:center;font-family:'Jua',sans-serif;font-size:18px;color:#0F172A;">
           📅 가요탑텐 Top5
         </div>
         <div style="font-family:'Jua',sans-serif;font-size:16px;color:var(--pink);margin-bottom:8px;text-align:center;" id="q-prompt">
@@ -351,10 +359,10 @@
 
         <div class="rank-box">
           <div class="rank-title">
-            <span>🏆 오락실 랭킹 등록</span>
+            <span id="res-rank-title">🏆 오락실 랭킹 등록</span>
             <span style="font-size:12px;color:var(--muted);" id="res-rank-count">누적 0명</span>
           </div>
-          <div class="rank-sub">이름을 남기고 순위를 확인해 보세요!</div>
+          <div class="rank-sub" id="res-rank-sub">이름을 남기고 순위를 확인해 보세요!</div>
           <div class="my-banner hidden" id="rank-my-banner"></div>
           <form class="rank-form" id="rank-form" autocomplete="off">
             <input type="text" class="rank-input" id="rank-name-input" maxlength="12" placeholder="닉네임 (최대 12자)" />
@@ -409,6 +417,7 @@ let curIdx = CHARTS.findIndex(w => w.d === "1994-05-04");
 if (curIdx < 0) curIdx = 0;
 
 let selectedEra = "81_87";
+let playedEra = selectedEra;
 let soundOn = true;
 let bgmAudio = null;
 let bgmIdx = 0;
@@ -593,6 +602,17 @@ const ERA_RANGES = {
   "95_96": [1995, 1996],
   "97_98": [1997, 1998]
 };
+// 랭킹 보드는 시대 군별로 분리한다. quiz_scores.level_id에 시대 군 번호(1~5)를 저장한다.
+// 기존 기록(level_id=1 또는 없음)은 첫 시대 군(1981~1987)으로 표시된다.
+const ERA_BOARDS = [
+  { era: "81_87", level: 1, label: "1981~1987" },
+  { era: "88_92", level: 2, label: "1988~1992" },
+  { era: "93_94", level: 3, label: "1993~1994" },
+  { era: "95_96", level: 4, label: "1995~1996" },
+  { era: "97_98", level: 5, label: "1997~1998" }
+];
+function eraBoard(era) { return ERA_BOARDS.find(b => b.era === era) || ERA_BOARDS[0]; }
+function rowEraLevel(r) { const lv = Number(r && r.level_id); return lv >= 1 && lv <= 5 ? lv : 1; }
 function getEraWeeks() {
   const range = ERA_RANGES[selectedEra] || ERA_RANGES["81_87"];
   return FULL_WEEKS.filter(w => w.y >= range[0] && w.y <= range[1]);
@@ -705,6 +725,7 @@ function triggerFx(ok, text) {
 }
 
 function startQuiz() {
+  playedEra = selectedEra;
   qList = buildQuizRound(); qIdx = 0; score = 0; correctTimeSum = 0;
   bgmIdx = Math.floor(Math.random() * BGM_FILES.length);
   document.getElementById("q-home").classList.add("hidden");
@@ -775,6 +796,9 @@ function finishQuiz() {
   sc.textContent = `${score} / ${ROUND_SIZE}`; sc.className = "score-big" + (score >= 5 ? "" : " fail");
   document.getElementById("res-headline").textContent = score >= 8 ? "🎉 가요톱텐 마니아!" : score >= 5 ? "👏 추억 기억력 굿!" : "😅 다시 들어볼까요?";
   document.getElementById("res-meta").textContent = `정답 평균 소요 시간: ${score > 0 ? (correctTimeSum / score).toFixed(2) + "초" : "-"}`;
+  const board = eraBoard(playedEra);
+  document.getElementById("res-rank-title").textContent = `🏆 오락실 랭킹 등록 · ${board.label}`;
+  document.getElementById("res-rank-sub").textContent = `${board.label}년 랭크에 이름을 남기고 순위를 확인해 보세요!`;
   document.getElementById("rank-name-input").value = lsGet("gtt_player_name", "");
   document.getElementById("rank-form").classList.remove("hidden");
   document.getElementById("rank-my-banner").classList.add("hidden");
@@ -782,10 +806,23 @@ function finishQuiz() {
   fetchLeaderboard();
 }
 
+function renderHomeRankColumns(el, rows, limit = 5) {
+  el.innerHTML = `<div class="rank-columns">` + ERA_BOARDS.map(b => {
+    const list = (rows || []).filter(r => rowEraLevel(r) === b.level).slice(0, limit);
+    const body = list.length ? list.map((r, i) => {
+      const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `${i + 1}`;
+      const t = (r.score > 0 && r.avg_time !== null && r.avg_time !== undefined) ? `${Number(r.avg_time).toFixed(2)}s` : "-";
+      return `<div class="rank-col-row"><div class="rank-col-name">${medal} ${esc(r.name || "AAA")}</div><div class="rank-col-stat">${r.score}점 · ${t}</div></div>`;
+    }).join("") : `<div class="rank-col-empty">기록 없음</div>`;
+    return `<div class="rank-col"><div class="rank-col-title">${b.label}<br>랭크</div>${body}</div>`;
+  }).join("") + `</div>`;
+}
+
 function renderRankRows(id, rows, limit = 5) {
   const el = document.getElementById(id); if (!el) return;
-  const list = (rows || []).slice(0, limit);
-  if (!list.length) { el.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:12px;padding:8px 0;">아직 기록이 없어요. 첫 1등에 도전해 보세요!</div>`; return; }
+  if (id === "home-rank-table") { renderHomeRankColumns(el, rows, limit); return; }
+  const list = (rows || []).filter(r => rowEraLevel(r) === eraBoard(playedEra).level).slice(0, limit);
+  if (!list.length) { el.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:12px;padding:8px 0;">이 시대 기록이 아직 없어요. 첫 1등에 도전해 보세요!</div>`; return; }
   el.innerHTML = list.map((r, i) => {
     const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `${i + 1}`;
     const t = (r.score > 0 && r.avg_time !== null && r.avg_time !== undefined) ? `${Number(r.avg_time).toFixed(2)}s` : "-";
@@ -793,38 +830,38 @@ function renderRankRows(id, rows, limit = 5) {
   }).join("");
 }
 
-function setRankCount(n) {
-  const t = `누적 ${n || 0}명`;
-  document.getElementById("home-rank-count").textContent = t;
-  document.getElementById("res-rank-count").textContent = t;
+function setRankCount(n, rows) {
+  document.getElementById("home-rank-count").textContent = `누적 ${n || 0}명`;
+  const eraN = Array.isArray(rows) ? rows.filter(r => rowEraLevel(r) === eraBoard(playedEra).level).length : n;
+  document.getElementById("res-rank-count").textContent = `누적 ${eraN || 0}명`;
 }
 
 async function fetchLeaderboard() {
   if (GLOBAL_LEADERBOARD_CONFIG.enabled) {
     try {
       const { supabaseUrl: base, supabaseKey: key, gameId: gid } = GLOBAL_LEADERBOARD_CONFIG;
-      const res = await fetch(`${base}/rest/v1/quiz_scores?game_id=eq.${gid}&select=id,name,score,total,avg_time&order=score.desc,avg_time.asc,id.asc&limit=50`, {
+      const res = await fetch(`${base}/rest/v1/quiz_scores?game_id=eq.${gid}&select=id,name,score,total,avg_time,level_id&order=score.desc,avg_time.asc,id.asc&limit=250`, {
         headers: { apikey: key, Prefer: "count=exact" }
       });
       if (!res.ok) throw new Error("supa_" + res.status);
       const rows = await res.json();
       const cr = res.headers.get("content-range") || "";
       const total = cr.includes("/") ? parseInt(cr.split("/")[1], 10) || rows.length : rows.length;
-      renderRankRows("home-rank-table", rows, 5); renderRankRows("res-rank-table", rows, 10); setRankCount(total);
+      renderRankRows("home-rank-table", rows, 5); renderRankRows("res-rank-table", rows, 10); setRankCount(total, rows);
       return { total_players: total, leaderboard: rows };
     } catch {
       const local = JSON.parse(lsGet("gtt_local_board", "[]"));
-      renderRankRows("home-rank-table", local, 5); renderRankRows("res-rank-table", local, 10); setRankCount(local.length);
+      renderRankRows("home-rank-table", local, 5); renderRankRows("res-rank-table", local, 10); setRankCount(local.length, local);
       return { total_players: local.length, leaderboard: local };
     }
   }
   try {
     const data = await (await fetch("api/load")).json();
-    renderRankRows("home-rank-table", data.leaderboard, 5); renderRankRows("res-rank-table", data.leaderboard, 10); setRankCount(data.total_players);
+    renderRankRows("home-rank-table", data.leaderboard, 5); renderRankRows("res-rank-table", data.leaderboard, 10); setRankCount(data.total_players, data.leaderboard);
     return data;
   } catch {
     const init = window.initialData || { total_players: 0, leaderboard: [] };
-    renderRankRows("home-rank-table", init.leaderboard, 5); renderRankRows("res-rank-table", init.leaderboard, 10); setRankCount(init.total_players);
+    renderRankRows("home-rank-table", init.leaderboard, 5); renderRankRows("res-rank-table", init.leaderboard, 10); setRankCount(init.total_players, init.leaderboard);
     return init;
   }
 }
@@ -852,19 +889,19 @@ async function submitScore(name, sc, total, timeSum) {
     const res = await fetch(`${base}/rest/v1/quiz_scores`, {
       method: "POST",
       headers: { apikey: key, "Content-Type": "application/json", Prefer: "return=representation" },
-      body: JSON.stringify({ game_id: gid, name, level_id: 1, score: sc, total, correct_time_sum: Number(timeSum.toFixed(3)), avg_time: Number(avg.toFixed(3)) })
+      body: JSON.stringify({ game_id: gid, name, level_id: eraBoard(playedEra).level, score: sc, total, correct_time_sum: Number(timeSum.toFixed(3)), avg_time: Number(avg.toFixed(3)) })
     });
     if (!res.ok) throw new Error("post_" + res.status);
     const inserted = (await res.json())[0];
     await fetchLeaderboard();
-    const mine = await fetchMyRank(base, key, `game_id=eq.${gid}`, { score: sc, avg_time: Number(avg.toFixed(3)), id: inserted && inserted.id });
+    const mine = await fetchMyRank(base, key, `game_id=eq.${gid}&level_id=eq.${eraBoard(playedEra).level}`, { score: sc, avg_time: Number(avg.toFixed(3)), id: inserted && inserted.id });
     return { ok: true, rank: mine && mine.rank, total_players: mine && mine.total };
   }
   const data = await (await fetch("api/score", {
     method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name, level_id: 1, score: sc, total, correct_time_sum: Number(timeSum.toFixed(3)) })
+    body: JSON.stringify({ name, level_id: eraBoard(playedEra).level, score: sc, total, correct_time_sum: Number(timeSum.toFixed(3)) })
   })).json();
-  renderRankRows("home-rank-table", data.leaderboard, 5); renderRankRows("res-rank-table", data.leaderboard, 10); setRankCount(data.total_players);
+  renderRankRows("home-rank-table", data.leaderboard, 5); renderRankRows("res-rank-table", data.leaderboard, 10); setRankCount(data.total_players, data.leaderboard);
   return data;
 }
 
@@ -879,7 +916,7 @@ document.getElementById("rank-form").addEventListener("submit", async (e) => {
   try {
     const res = await submitScore(name, score, ROUND_SIZE, correctTimeSum);
     document.getElementById("rank-form").classList.add("hidden");
-    banner.textContent = res.rank ? `🎉 ${name}님, 누적 ${res.total_players}명 중 ${res.rank}등!` : `🎉 ${name}님, 기록이 등록됐어요!`;
+    banner.textContent = res.rank ? `🎉 ${name}님, ${eraBoard(playedEra).label}년 누적 ${res.total_players}명 중 ${res.rank}등!` : `🎉 ${name}님, 기록이 등록됐어요!`;
   } catch {
     banner.textContent = "⚠️ 랭킹 서버에 등록하지 못했어요. 잠시 후 다시 시도해 주세요.";
     btn.disabled = false; btn.textContent = "다시 시도";
