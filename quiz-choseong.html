@@ -20,7 +20,7 @@
     --sky: #0EA5E9;
     --tile-bg: #FEF3C7;
     --tile-ink: #0F172A;
-    --shadow: #0F172A;
+    --shadow: #CBD5E1;
     --soft: #F1F5F9;
   }
   @media (prefers-color-scheme: dark) {
@@ -33,7 +33,7 @@
       --line: #334155;
       --tile-bg: #1E293B;
       --tile-ink: #FDE68A;
-      --shadow: #020617;
+      --shadow: #334155;
       --soft: #1E293B;
     }
   }
@@ -324,8 +324,8 @@
     white-space: nowrap; opacity: 0; pointer-events: none; z-index: 1000;
     animation: stampDrop .65s cubic-bezier(.15,.9,.25,1.2) forwards;
   }
-  .fx-stamp.ok { background: #A7F3D0; color: #064E3B; box-shadow: 0 8px 0 #0F172A; }
-  .fx-stamp.bad { background: #FECDD3; color: #881337; box-shadow: 0 8px 0 #0F172A; }
+  .fx-stamp.ok { background: #A7F3D0; color: #064E3B; box-shadow: 0 4px 0 #CBD5E1; }
+  .fx-stamp.bad { background: #FECDD3; color: #881337; box-shadow: 0 4px 0 #CBD5E1; }
   @keyframes stampDrop {
     0% { opacity: 0; transform: translate(-50%, -50%) scale(2.2) rotate(-14deg); }
     25% { opacity: 1; transform: translate(-50%, -50%) scale(0.95) rotate(-5deg); }
@@ -365,7 +365,7 @@
 
   <!-- HOME VIEW -->
   <section id="view-home">
-    <div class="hub-nav-row" style="display:flex;margin-bottom:10px;"><a href="./" style="display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:#FFFFFF;color:#0F172A;border:1.5px solid #0F172A;font-size:12.5px;font-weight:800;text-decoration:none;box-shadow:0 2px 0 rgba(15,23,42,0.12);">← 퀴즈 통합 랭킹전 허브</a></div>
+    <div class="hub-nav-row" style="display:flex;margin-bottom:10px;"><a href="./" style="display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:#FFFFFF;color:#0F172A;border:1.5px solid #CBD5E1;font-size:12.5px;font-weight:800;text-decoration:none;box-shadow:0 2px 0 #E2E8F0;">← 퀴즈 통합 랭킹전(web)</a></div>
     <div class="topbar">
       <div class="brand-pill">🔤 한글 초성 챌린지</div>
       <button type="button" class="icon-btn" id="btn-sound" aria-label="소리 켜기/끄기">🔊</button>
