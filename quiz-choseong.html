@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>초성 퀴즈</title>
+<style>
+  :root {
+    --bg1: #FFFBEB;
+    --bg2: #ECFDF5;
+    --card: #FFFFFF;
+    --ink: #0F172A;
+    --muted: #475569;
+    --line: #0F172A;
+    --mint: #10B981;
+    --mint-dark: #059669;
+    --teal: #0D9488;
+    --amber: #F59E0B;
+    --rose: #F43F5E;
+    --sky: #0EA5E9;
+    --tile-bg: #FEF3C7;
+    --tile-ink: #0F172A;
+    --shadow: #0F172A;
+    --soft: #F1F5F9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg1: #0B1220;
+      --bg2: #0F2320;
+      --card: #162033;
+      --ink: #F8FAFC;
+      --muted: #CBD5E1;
+      --line: #334155;
+      --tile-bg: #1E293B;
+      --tile-ink: #FDE68A;
+      --shadow: #020617;
+      --soft: #1E293B;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; overflow-x: hidden;
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(155deg, var(--bg1), var(--bg2));
+    min-height: 100vh;
+  }
+  .app {
+    max-width: 560px; margin: 0 auto;
+    padding: 14px 14px calc(28px + env(safe-area-inset-bottom));
+    min-height: 100vh;
+  }
+  .hidden { display: none !important; }
+
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 12px;
+  }
+  .brand-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--card); border: 2.5px solid var(--line);
+    border-radius: 999px; padding: 6px 12px;
+    font-family: "Jua", "Pretendard", sans-serif; font-size: 14px;
+    box-shadow: 0 3px 0 var(--shadow);
+  }
+  .icon-btn {
+    min-width: 44px; min-height: 44px; padding: 0 12px;
+    border-radius: 14px; border: 2.5px solid var(--line);
+    background: var(--card); color: var(--ink);
+    font-weight: 800; font-size: 15px; cursor: pointer;
+    box-shadow: 0 3px 0 var(--shadow);
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .icon-btn:active { transform: translateY(2px); box-shadow: none; }
+
+  .card {
+    background: var(--card); border: 3px solid var(--line);
+    border-radius: 24px; padding: 18px;
+    box-shadow: 0 6px 0 var(--shadow);
+    margin-bottom: 14px;
+  }
+  .hero-title {
+    margin: 0 0 6px;
+    font-family: "Black Han Sans", "Jua", sans-serif;
+    font-size: 36px; line-height: 1.08; letter-spacing: -0.02em;
+  }
+  .hero-title span { color: var(--mint); }
+  .hero-sub {
+    margin: 0; color: var(--muted); font-size: 14px; font-weight: 600; line-height: 1.45;
+  }
+  .rule-chips {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px;
+  }
+  .chip {
+    background: var(--soft); border: 2px solid var(--line);
+    border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 800;
+  }
+
+  .stage-grid { display: grid; gap: 10px; margin-top: 12px; }
+  .stage-card {
+    width: 100%; text-align: left; cursor: pointer;
+    background: var(--card); color: var(--ink);
+    border: 2.5px solid var(--line); border-radius: 20px;
+    padding: 14px 16px; box-shadow: 0 5px 0 var(--shadow);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    transition: transform .1s ease;
+  }
+  .stage-card:active { transform: translateY(3px); box-shadow: none; }
+  .stage-card.locked { opacity: 0.55; cursor: not-allowed; }
+  .stage-num {
+    min-width: 48px; height: 48px; border-radius: 14px;
+    border: 2.5px solid var(--line);
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Jua", sans-serif; font-size: 20px; color: #0F172A;
+    flex: 0 0 auto;
+  }
+  .lv1 { background: #A7F3D0; }
+  .lv2 { background: #BAE6FD; }
+  .lv3 { background: #FDE68A; }
+  .lv4 { background: #FBCFE8; }
+  .lv5 { background: #DDD6FE; }
+  .stage-meta { flex: 1; min-width: 0; }
+  .stage-name { font-family: "Jua", sans-serif; font-size: 18px; margin-bottom: 2px; }
+  .stage-desc { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .stage-badge {
+    font-size: 13px; font-weight: 800; text-align: right; white-space: nowrap;
+  }
+
+  /* Quiz HUD */
+  .hud {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 10px;
+  }
+  .hud-pill {
+    background: var(--card); border: 2.5px solid var(--line);
+    border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 800;
+    box-shadow: 0 3px 0 var(--shadow);
+  }
+  .hearts { font-size: 16px; letter-spacing: 2px; }
+  .timer-wrap {
+    background: var(--card); border: 2.5px solid var(--line);
+    border-radius: 16px; padding: 8px 12px; margin-bottom: 12px;
+    box-shadow: 0 4px 0 var(--shadow);
+  }
+  .timer-top {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 13px; font-weight: 800; margin-bottom: 6px;
+  }
+  .timer-badge {
+    padding: 2px 10px; border-radius: 999px;
+    background: var(--mint); color: #fff; font-variant-numeric: tabular-nums;
+  }
+  .timer-badge.warn { background: var(--amber); color: #0F172A; }
+  .timer-badge.danger { background: var(--rose); color: #fff; animation: pulse 0.5s infinite alternate; }
+  @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.08); } }
+  .timer-track {
+    width: 100%; height: 10px; background: var(--soft);
+    border-radius: 999px; overflow: hidden; border: 1.5px solid var(--line);
+  }
+  .timer-fill {
+    height: 100%; width: 100%; background: var(--mint);
+    transition: width 0.08s linear, background 0.2s ease;
+  }
+  .timer-fill.warn { background: var(--amber); }
+  .timer-fill.danger { background: var(--rose); }
+
+  /* Chosung Tiles */
+  .cat-row {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    flex-wrap: wrap; margin-bottom: 14px;
+  }
+  .cat-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #0F172A; color: #FDE68A;
+    padding: 6px 14px; border-radius: 999px;
+    font-family: "Jua", sans-serif; font-size: 16px;
+  }
+  .len-badge {
+    background: var(--soft); border: 2px solid var(--line);
+    padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 800;
+  }
+  .tile-row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+    gap: 8px; margin: 12px 0 16px;
+  }
+  .cho-tile {
+    min-width: 50px; height: 60px; padding: 0 8px;
+    background: var(--tile-bg); color: var(--tile-ink);
+    border: 3px solid var(--line); border-radius: 16px;
+    box-shadow: 0 5px 0 var(--shadow);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: "Black Han Sans", "Jua", sans-serif;
+    font-size: 34px; line-height: 1;
+    animation: popIn .28s cubic-bezier(.2,.9,.3,1.2) backwards;
+  }
+  .cho-tile.compact { min-width: 40px; height: 50px; font-size: 26px; border-radius: 13px; }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.55) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .hint-box {
+    background: var(--soft); border: 2px dashed var(--line);
+    border-radius: 14px; padding: 10px 12px;
+    font-size: 14px; font-weight: 700; text-align: center;
+    margin-bottom: 12px; color: var(--ink);
+  }
+  .hint-btn {
+    width: 100%; min-height: 40px; border-radius: 12px;
+    border: 2px solid var(--line); background: var(--soft); color: var(--ink);
+    font-weight: 800; font-size: 13px; cursor: pointer; margin-bottom: 12px;
+  }
+
+  .answer-form {
+    display: flex; align-items: stretch; gap: 8px; width: 100%;
+  }
+  .answer-input {
+    flex: 1 1 auto; width: 0; min-width: 0; min-height: 52px;
+    padding: 12px 14px; font-size: 18px; font-weight: 800;
+    border: 3px solid var(--line); border-radius: 16px;
+    background: var(--card); color: var(--ink); outline: none;
+  }
+  .answer-input:focus { border-color: var(--mint); box-shadow: 0 0 0 3px rgba(16,185,129,0.22); }
+  .submit-btn {
+    flex: 0 0 auto; white-space: nowrap; min-height: 52px; padding: 0 20px;
+    border: 3px solid var(--line); border-radius: 16px;
+    background: var(--mint); color: #fff;
+    font-family: "Jua", sans-serif; font-size: 18px; cursor: pointer;
+    box-shadow: 0 4px 0 var(--shadow);
+  }
+  .submit-btn:active { transform: translateY(2px); box-shadow: none; }
+  .submit-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  .feedback-line {
+    margin-top: 12px; min-height: 26px; text-align: center;
+    font-weight: 800; font-size: 15px; line-height: 1.4;
+  }
+  .feedback-line.ok { color: var(--mint-dark); }
+  .feedback-line.bad { color: var(--rose); }
+  .reveal-answer {
+    margin-top: 10px; padding: 12px; border-radius: 14px;
+    background: #FEF3C7; color: #0F172A; border: 2.5px solid #0F172A;
+    text-align: center; font-weight: 800; font-size: 16px;
+  }
+
+  .primary-btn {
+    width: 100%; min-height: 50px; border-radius: 16px;
+    border: 3px solid var(--line); background: var(--mint); color: #fff;
+    font-family: "Jua", sans-serif; font-size: 18px; cursor: pointer;
+    box-shadow: 0 5px 0 var(--shadow);
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    text-decoration: none;
+  }
+  .primary-btn:active { transform: translateY(3px); box-shadow: none; }
+  .secondary-btn {
+    width: 100%; min-height: 46px; border-radius: 16px;
+    border: 2.5px solid var(--line); background: var(--card); color: var(--ink);
+    font-weight: 800; font-size: 14px; cursor: pointer;
+    box-shadow: 0 4px 0 var(--shadow);
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    text-decoration: none;
+  }
+  .secondary-btn:active { transform: translateY(2px); box-shadow: none; }
+  .btn-stack { display: grid; gap: 10px; margin-top: 12px; }
+
+  /* Ranking */
+  .rank-box {
+    margin-top: 14px; padding: 14px;
+    background: var(--soft); border: 2.5px solid var(--line);
+    border-radius: 18px;
+  }
+  .rank-title {
+    font-family: "Jua", sans-serif; font-size: 18px; margin: 0 0 4px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .rank-sub { font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 10px; }
+  .rank-form { display: flex; align-items: stretch; gap: 8px; width: 100%; margin-bottom: 10px; }
+  .rank-input {
+    flex: 1 1 auto; width: 0; min-width: 0; min-height: 48px;
+    padding: 10px 14px; font-size: 16px; font-weight: 800;
+    border: 2.5px solid var(--line); border-radius: 14px;
+    background: var(--card); color: var(--ink); outline: none;
+  }
+  #btn-submit-rank {
+    width: auto !important; flex: 0 0 auto; white-space: nowrap;
+    min-height: 48px !important; padding: 10px 22px !important; font-size: 15px !important;
+  }
+  .rank-table { display: grid; gap: 6px; }
+  .rank-row {
+    display: grid; grid-template-columns: 38px 1fr auto; gap: 8px; align-items: center;
+    background: var(--card); border: 2px solid var(--line); border-radius: 12px;
+    padding: 8px 10px; font-size: 13px; font-weight: 800;
+  }
+  .rank-pos { text-align: center; font-family: "Jua", sans-serif; font-size: 15px; }
+  .rank-stat { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .my-banner {
+    margin-bottom: 10px; padding: 10px 12px; border-radius: 12px;
+    background: #A7F3D0; color: #0F172A; border: 2px solid #0F172A;
+    font-weight: 800; font-size: 14px; text-align: center;
+  }
+
+  /* Spectacular FX */
+  #fx-layer {
+    position: fixed; inset: 0; pointer-events: none; z-index: 999; overflow: hidden;
+  }
+  .fx-flash {
+    position: fixed; inset: 0; opacity: 0; pointer-events: none; z-index: 998;
+  }
+  .fx-flash.ok {
+    background: radial-gradient(circle, rgba(16,185,129,0.5), rgba(253,224,71,0.28), transparent 72%);
+    animation: flashAnim .48s ease-out forwards;
+  }
+  .fx-flash.bad {
+    background: radial-gradient(circle, rgba(244,63,94,0.48), transparent 72%);
+    animation: flashAnim .42s ease-out forwards;
+  }
+  @keyframes flashAnim {
+    0% { opacity: 1; } 100% { opacity: 0; }
+  }
+  .fx-stamp {
+    position: fixed; top: 38%; left: 50%; transform: translate(-50%, -50%) scale(2.1) rotate(-8deg);
+    font-family: "Black Han Sans", "Jua", sans-serif; font-size: 52px;
+    padding: 8px 22px; border-radius: 20px; border: 5px solid #0F172A;
+    white-space: nowrap; opacity: 0; pointer-events: none; z-index: 1000;
+    animation: stampDrop .65s cubic-bezier(.15,.9,.25,1.2) forwards;
+  }
+  .fx-stamp.ok { background: #A7F3D0; color: #064E3B; box-shadow: 0 8px 0 #0F172A; }
+  .fx-stamp.bad { background: #FECDD3; color: #881337; box-shadow: 0 8px 0 #0F172A; }
+  @keyframes stampDrop {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(2.2) rotate(-14deg); }
+    25% { opacity: 1; transform: translate(-50%, -50%) scale(0.95) rotate(-5deg); }
+    70% { opacity: 1; transform: translate(-50%, -50%) scale(1.02) rotate(-5deg); }
+    100% { opacity: 0; transform: translate(-50%, -58%) scale(1.06) rotate(-5deg); }
+  }
+  .fx-particle {
+    position: fixed; top: 42%; left: 50%; width: 12px; height: 12px;
+    border-radius: 3px; pointer-events: none;
+    animation: burst .8s ease-out forwards;
+  }
+  @keyframes burst {
+    0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(320deg) scale(0.35); }
+  }
+  .shake-hard { animation: shakeHard 0.36s cubic-bezier(.36,.07,.19,.97); }
+  @keyframes shakeHard {
+    10%, 90% { transform: translateX(-6px); }
+    20%, 80% { transform: translateX(8px); }
+    30%, 50%, 70% { transform: translateX(-9px); }
+    40%, 60% { transform: translateX(9px); }
+  }
+  .score-hero {
+    text-align: center; padding: 10px 0 4px;
+  }
+  .score-big {
+    font-family: "Black Han Sans", "Jua", sans-serif; font-size: 56px; line-height: 1;
+    color: var(--mint);
+  }
+  .score-big.fail { color: var(--rose); }
+  .score-meta { font-size: 14px; color: var(--muted); font-weight: 700; margin-top: 6px; }
+</style>
+</head>
+<body>
+<div id="fx-layer"></div>
+<div class="app" id="app-root">
+
+  <!-- HOME VIEW -->
+  <section id="view-home">
+    <div class="topbar">
+      <div class="brand-pill">🔤 한글 초성 챌린지</div>
+      <button type="button" class="icon-btn" id="btn-sound" aria-label="소리 켜기/끄기">🔊</button>
+    </div>
+
+    <div class="card">
+      <h1 class="hero-title"><span>초성</span> 퀴즈</h1>
+      <p class="hero-sub">초성과 카테고리 힌트를 보고 단어를 직접 입력해 보세요!</p>
+      <div class="rule-chips">
+        <span class="chip">📝 주관식 · 기회 3번</span>
+        <span class="chip">⏱️ 문항당 30초</span>
+        <span class="chip">🏁 스테이지당 10문제</span>
+        <span class="chip">✅ 50% 통과</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-family:'Jua',sans-serif;font-size:19px;margin-bottom:2px;">레벨 선택</div>
+      <div style="font-size:12px;color:var(--muted);font-weight:600;">5문제 이상 맞히면 다음 레벨이 열려요!</div>
+      <div class="stage-grid" id="stage-grid"></div>
+    </div>
+
+    <div class="card">
+      <div class="rank-title">
+        <span>🏆 명예의 전당 TOP 5</span>
+        <span style="font-size:12px;color:var(--muted);" id="home-rank-count">누적 0명</span>
+      </div>
+      <div class="rank-sub">맞히면 1점 · 동점 시 정답 평균 소요 시간 순</div>
+      <div class="rank-table" id="home-rank-table"></div>
+      <div class="btn-stack">
+        <a class="secondary-btn" href="index.html">🏠 전체 퀴즈 허브로 이동</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ VIEW -->
+  <section id="view-quiz" class="hidden">
+    <div class="topbar">
+      <button type="button" class="icon-btn" id="btn-back-home">← 목록</button>
+      <div class="hud-pill" id="quiz-progress">1 / 10</div>
+      <button type="button" class="icon-btn" id="btn-quiz-sound" aria-label="소리 켜기/끄기">🔊</button>
+    </div>
+
+    <div class="hud">
+      <div class="hud-pill" id="quiz-stage-label">레벨 1</div>
+      <div class="hud-pill hearts" id="quiz-hearts">❤️❤️❤️</div>
+      <div class="hud-pill" id="quiz-score-pill">0점</div>
+    </div>
+
+    <div class="timer-wrap">
+      <div class="timer-top">
+        <span>남은 시간</span>
+        <span class="timer-badge" id="timer-badge">30.0s</span>
+      </div>
+      <div class="timer-track">
+        <div class="timer-fill" id="timer-fill"></div>
+      </div>
+    </div>
+
+    <div class="card" id="quiz-card">
+      <div class="cat-row">
+        <span class="cat-badge" id="q-category">🏷️ 음식</span>
+        <span class="len-badge" id="q-len">2글자</span>
+      </div>
+
+      <div class="tile-row" id="tile-row"></div>
+
+      <button type="button" class="hint-btn" id="btn-hint">💡 보조 힌트 보기</button>
+      <div class="hint-box hidden" id="hint-box"></div>
+
+      <form class="answer-form" id="answer-form" autocomplete="off">
+        <input type="text" class="answer-input" id="answer-input" placeholder="정답을 입력하세요" autocomplete="off" autocorrect="off" spellcheck="false" />
+        <button type="submit" class="submit-btn" id="btn-submit-answer">확인</button>
+      </form>
+
+      <div class="feedback-line" id="feedback-line"></div>
+      <div class="reveal-answer hidden" id="reveal-answer"></div>
+    </div>
+  </section>
+
+  <!-- RESULT VIEW -->
+  <section id="view-result" class="hidden">
+    <div class="topbar">
+      <button type="button" class="icon-btn" id="btn-res-home">← 목록</button>
+      <div class="brand-pill" id="res-stage-pill">레벨 1 결과</div>
+      <button type="button" class="icon-btn" id="btn-res-sound" aria-label="소리 켜기/끄기">🔊</button>
+    </div>
+
+    <div class="card">
+      <div class="score-hero">
+        <div style="font-family:'Jua',sans-serif;font-size:24px;" id="res-headline">클리어!</div>
+        <div class="score-big" id="res-score">0 / 10</div>
+        <div class="score-meta" id="res-meta">정답 평균 시간: -</div>
+      </div>
+
+      <div class="btn-stack">
+        <button type="button" class="primary-btn hidden" id="btn-next-level">다음 레벨 도전 →</button>
+        <button type="button" class="secondary-btn" id="btn-retry">이 레벨 다시 도전</button>
+      </div>
+
+      <div class="rank-box hidden" id="res-rank-box">
+        <div class="rank-title">
+          <span>🏆 오락실 랭킹 등록</span>
+          <span style="font-size:12px;color:var(--muted);" id="res-rank-count">누적 0명</span>
+        </div>
+        <div class="rank-sub">이름을 남기고 전체 순위를 확인해 보세요!</div>
+        <div class="my-banner hidden" id="rank-my-banner"></div>
+        <form class="rank-form" id="rank-form" autocomplete="off">
+          <input type="text" class="rank-input" id="rank-name-input" maxlength="12" placeholder="닉네임 (최대 12자)" />
+          <button type="submit" class="primary-btn" id="btn-submit-rank">등록</button>
+        </form>
+        <div class="rank-table" id="res-rank-table"></div>
+        <div class="btn-stack">
+          <a class="secondary-btn" href="index.html">🏠 전체 퀴즈 허브로 이동</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const QUIZ_DATA = {"title": "초성 퀴즈", "levels": [{"id": 1, "name": "레벨 1 · 두 글자", "desc": "가볍게 몸풀기 2글자 초성", "words": [{"answer": "김치", "chosung": "ㄱㅊ", "category": "음식", "hint": "매콤한 배추 절임 반찬"}, {"answer": "사과", "chosung": "ㅅㄱ", "category": "음식", "hint": "아삭한 빨간 열매"}, {"answer": "라면", "chosung": "ㄹㅁ", "category": "음식", "hint": "뜨거운 물 붓는 즉석 국수"}, {"answer": "우유", "chosung": "ㅇㅇ", "category": "음식", "hint": "소에서 짜낸 흰 음료"}, {"answer": "수박", "chosung": "ㅅㅂ", "category": "음식", "hint": "여름 빨간 속 큰 열매"}, {"answer": "김밥", "chosung": "ㄱㅂ", "category": "음식", "hint": "해초로 말아 썬 한 끼"}, {"answer": "사자", "chosung": "ㅅㅈ", "category": "동물", "hint": "갈기 멋진 백수의 왕"}, {"answer": "토끼", "chosung": "ㅌㄲ", "category": "동물", "hint": "긴 귀 당근 좋아함"}, {"answer": "기린", "chosung": "ㄱㄹ", "category": "동물", "hint": "목 긴 초식 동물"}, {"answer": "판다", "chosung": "ㅍㄷ", "category": "동물", "hint": "대나무 먹는 흑백 곰"}, {"answer": "낙타", "chosung": "ㄴㅌ", "category": "동물", "hint": "혹 달린 사막 동물"}, {"answer": "바다", "chosung": "ㅂㄷ", "category": "자연", "hint": "끝없이 넓은 짠물"}, {"answer": "하늘", "chosung": "ㅎㄴ", "category": "자연", "hint": "해와 구름 있는 위쪽"}, {"answer": "구름", "chosung": "ㄱㄹ", "category": "자연", "hint": "물방울 뭉친 덩어리"}, {"answer": "태양", "chosung": "ㅌㅇ", "category": "자연", "hint": "지구 비추는 항성"}, {"answer": "파도", "chosung": "ㅍㄷ", "category": "자연", "hint": "밀려와 부서지는 물결"}, {"answer": "서울", "chosung": "ㅅㅇ", "category": "지명", "hint": "대한민국의 수도"}, {"answer": "부산", "chosung": "ㅂㅅ", "category": "지명", "hint": "항구 있는 남쪽 도시"}, {"answer": "제주", "chosung": "ㅈㅈ", "category": "지명", "hint": "감귤 화산섬"}, {"answer": "미국", "chosung": "ㅁㄱ", "category": "나라", "hint": "자유의 여신상 나라"}, {"answer": "중국", "chosung": "ㅈㄱ", "category": "나라", "hint": "만리장성 이웃 나라"}, {"answer": "영국", "chosung": "ㅇㄱ", "category": "나라", "hint": "런던과 빅벤 섬나라"}, {"answer": "축구", "chosung": "ㅊㄱ", "category": "스포츠", "hint": "발로 공 차는 경기"}, {"answer": "야구", "chosung": "ㅇㄱ", "category": "스포츠", "hint": "배트로 공 치는 9명 경기"}, {"answer": "농구", "chosung": "ㄴㄱ", "category": "스포츠", "hint": "손으로 공 던져 넣기"}, {"answer": "노래", "chosung": "ㄴㄹ", "category": "문화", "hint": "목소리로 부르는 음악"}, {"answer": "영화", "chosung": "ㅇㅎ", "category": "문화", "hint": "스크린으로 보는 이야기"}, {"answer": "게임", "chosung": "ㄱㅇ", "category": "문화", "hint": "규칙대로 즐기는 놀이"}, {"answer": "의자", "chosung": "ㅇㅈ", "category": "물건", "hint": "앉을 때 쓰는 가구"}, {"answer": "연필", "chosung": "ㅇㅍ", "category": "물건", "hint": "심 깎아 쓰는 문구"}, {"answer": "우산", "chosung": "ㅇㅅ", "category": "물건", "hint": "비 올 때 펴는 물건"}, {"answer": "안경", "chosung": "ㅇㄱ", "category": "물건", "hint": "시력 돕는 렌즈 테"}, {"answer": "친구", "chosung": "ㅊㄱ", "category": "일상", "hint": "가깝게 지내는 사람"}, {"answer": "선물", "chosung": "ㅅㅁ", "category": "일상", "hint": "마음 담아 주는 것"}, {"answer": "의사", "chosung": "ㅇㅅ", "category": "직업", "hint": "병 고치는 전문직"}, {"answer": "경찰", "chosung": "ㄱㅊ", "category": "직업", "hint": "치안 지키는 공무원"}]}, {"id": 2, "name": "레벨 2 · 세 글자", "desc": "찰떡같이 맞히는 3글자 초성", "words": [{"answer": "불고기", "chosung": "ㅂㄱㄱ", "category": "음식", "hint": "달콤 양념에 재운 소"}, {"answer": "떡볶이", "chosung": "ㄸㅂㅇ", "category": "음식", "hint": "고추장에 쫄깃한 쌀가루"}, {"answer": "비빔밥", "chosung": "ㅂㅂㅂ", "category": "음식", "hint": "나물과 고추장 섞은 한 그릇"}, {"answer": "짜장면", "chosung": "ㅉㅈㅁ", "category": "음식", "hint": "검은 소스에 말아 먹는 중식"}, {"answer": "삼겹살", "chosung": "ㅅㄱㅅ", "category": "음식", "hint": "구워 먹는 돼지 부위"}, {"answer": "팥빙수", "chosung": "ㅍㅂㅅ", "category": "음식", "hint": "갈아 얼린 우유 여름 간식"}, {"answer": "호랑이", "chosung": "ㅎㄹㅇ", "category": "동물", "hint": "줄무늬 털 산속 맹수"}, {"answer": "코끼리", "chosung": "ㅋㄲㄹ", "category": "동물", "hint": "긴 주둥이 육지 최대 동물"}, {"answer": "다람쥐", "chosung": "ㄷㄹㅈ", "category": "동물", "hint": "도토리 모으는 산속 동물"}, {"answer": "돌고래", "chosung": "ㄷㄱㄹ", "category": "동물", "hint": "물속 재주 지능 높은 포유류"}, {"answer": "거북이", "chosung": "ㄱㅂㅇ", "category": "동물", "hint": "등딱지 단단한 느린 파충류"}, {"answer": "브라질", "chosung": "ㅂㄹㅈ", "category": "나라", "hint": "삼바와 축구의 남미 국가"}, {"answer": "캐나다", "chosung": "ㅋㄴㄷ", "category": "나라", "hint": "단풍잎 국기 북미 국가"}, {"answer": "멕시코", "chosung": "ㅁㅅㅋ", "category": "나라", "hint": "아즈텍과 선인장의 중남미"}, {"answer": "베트남", "chosung": "ㅂㅌㄴ", "category": "나라", "hint": "쌀국수 아오자이 동아시아"}, {"answer": "한라산", "chosung": "ㅎㄹㅅ", "category": "지명", "hint": "제주도 중심 최고봉"}, {"answer": "설악산", "chosung": "ㅅㅇㅅ", "category": "지명", "hint": "강원 동해안 단풍 명소"}, {"answer": "제주도", "chosung": "ㅈㅈㄷ", "category": "지명", "hint": "감귤과 돌하르방 화산섬"}, {"answer": "아리랑", "chosung": "ㅇㄹㄹ", "category": "노래", "hint": "오랜 세월 불린 대표 민요"}, {"answer": "애국가", "chosung": "ㅇㄱㄱ", "category": "노래", "hint": "경기에서 함께 부르는 노래"}, {"answer": "밤편지", "chosung": "ㅂㅍㅈ", "category": "노래", "hint": "아이유의 잔잔한 발라드"}, {"answer": "기생충", "chosung": "ㄱㅅㅊ", "category": "영화·드라마", "hint": "봉준호 아카데미 수상작"}, {"answer": "변호인", "chosung": "ㅂㅎㅇ", "category": "영화·드라마", "hint": "1980년대 부산 법정 영화"}, {"answer": "해운대", "chosung": "ㅎㅇㄷ", "category": "영화·드라마", "hint": "부산 바닷가 재난 영화"}, {"answer": "마라톤", "chosung": "ㅁㄹㅌ", "category": "스포츠", "hint": "42.195km 장거리 경기"}, {"answer": "태권도", "chosung": "ㅌㄱㄷ", "category": "스포츠", "hint": "발차기 위주 한국 무술"}, {"answer": "핸드볼", "chosung": "ㅎㄷㅂ", "category": "스포츠", "hint": "손으로 던져 골대 넣기"}, {"answer": "요리사", "chosung": "ㅇㄹㅅ", "category": "직업", "hint": "주방에서 음식 만드는 직업"}, {"answer": "소방관", "chosung": "ㅅㅂㄱ", "category": "직업", "hint": "불 끄고 구조하는 공무원"}, {"answer": "과학자", "chosung": "ㄱㅎㅈ", "category": "직업", "hint": "탐구와 실험으로 진리 찾기"}, {"answer": "지하철", "chosung": "ㅈㅎㅊ", "category": "물건", "hint": "도시 땅속을 달리는 교통"}, {"answer": "자전거", "chosung": "ㅈㅈㄱ", "category": "물건", "hint": "두 바퀴 발로 밟는 탈것"}, {"answer": "냉장고", "chosung": "ㄴㅈㄱ", "category": "물건", "hint": "음식 차갑게 보관하는 가전"}, {"answer": "무지개", "chosung": "ㅁㅈㄱ", "category": "자연", "hint": "비 갠 뒤 일곱 빛깔"}, {"answer": "소나기", "chosung": "ㅅㄴㄱ", "category": "자연", "hint": "여름 갑작스런 세찬 비"}, {"answer": "판소리", "chosung": "ㅍㅅㄹ", "category": "문화", "hint": "북 장단에 얹어 부르는 전통"}]}, {"id": 3, "name": "레벨 3 · 네 글자", "desc": "본격 두뇌 회전 4글자 초성", "words": [{"answer": "김치찌개", "chosung": "ㄱㅊㅉㄱ", "category": "음식", "hint": "얼큰한 국물에 밥 말아 먹기"}, {"answer": "된장찌개", "chosung": "ㄷㅈㅉㄱ", "category": "음식", "hint": "구수한 콩 양념 끓인 국물"}, {"answer": "비빔냉면", "chosung": "ㅂㅂㄴㅁ", "category": "음식", "hint": "차가운 국수에 양념 섞기"}, {"answer": "양념치킨", "chosung": "ㅇㄴㅊㅋ", "category": "음식", "hint": "매콤 소스 버무린 튀김 닭"}, {"answer": "부대찌개", "chosung": "ㅂㄷㅉㄱ", "category": "음식", "hint": "햄 소시지 넣고 끓인 전골"}, {"answer": "순대국밥", "chosung": "ㅅㄷㄱㅂ", "category": "음식", "hint": "돼지 머릿고기 소시지 해장"}, {"answer": "잔치국수", "chosung": "ㅈㅊㄱㅅ", "category": "음식", "hint": "다시마 우린 물에 가는 면"}, {"answer": "해바라기", "chosung": "ㅎㅂㄹㄱ", "category": "자연", "hint": "노란 꽃이 태양 닮은 풀"}, {"answer": "단풍나무", "chosung": "ㄷㅍㄴㅁ", "category": "자연", "hint": "가을 잎이 붉게 드는 식물"}, {"answer": "소나무숲", "chosung": "ㅅㄴㅁㅅ", "category": "자연", "hint": "사시사철 푸른 침엽수 군락"}, {"answer": "벚꽃놀이", "chosung": "ㅂㄲㄴㅇ", "category": "자연", "hint": "분홍 잎 보러 가는 봄 소풍"}, {"answer": "코스모스", "chosung": "ㅋㅅㅁㅅ", "category": "자연", "hint": "가을 길가의 분홍 들꽃"}, {"answer": "대한민국", "chosung": "ㄷㅎㅁㄱ", "category": "나라", "hint": "우리나라의 정식 명칭"}, {"answer": "포르투갈", "chosung": "ㅍㄹㅌㄱ", "category": "나라", "hint": "리스본과 파두의 유럽 국가"}, {"answer": "뉴질랜드", "chosung": "ㄴㅈㄹㄷ", "category": "나라", "hint": "키위새의 남태평양 섬나라"}, {"answer": "남한산성", "chosung": "ㄴㅎㅅㅅ", "category": "지명", "hint": "병자호란 때 왕이 숨은 요새"}, {"answer": "인천공항", "chosung": "ㅇㅊㄱㅎ", "category": "지명", "hint": "영종도 국제선 관문"}, {"answer": "광장시장", "chosung": "ㄱㅈㅅㅈ", "category": "지명", "hint": "종로 빈대떡 노점 거리"}, {"answer": "겨울왕국", "chosung": "ㄱㅇㅇㄱ", "category": "영화·드라마", "hint": "엘사 안나 자매 디즈니 애니"}, {"answer": "신과함께", "chosung": "ㅅㄱㅎㄲ", "category": "영화·드라마", "hint": "저승 차사 49일 재판 영화"}, {"answer": "극한직업", "chosung": "ㄱㅎㅈㅇ", "category": "영화·드라마", "hint": "수사대가 연 치킨집 코미디"}, {"answer": "러브레터", "chosung": "ㄹㅂㄹㅌ", "category": "영화·드라마", "hint": "겨울 감성 일본 로맨스 영화"}, {"answer": "벚꽃엔딩", "chosung": "ㅂㄲㅇㄷ", "category": "노래", "hint": "버스커버스커 봄 노래"}, {"answer": "취중고백", "chosung": "ㅊㅈㄱㅂ", "category": "노래", "hint": "김민석 술기운에 쏟은 마음"}, {"answer": "비와당신", "chosung": "ㅂㅇㄷㅅ", "category": "노래", "hint": "럼블피쉬 라디오스타 OST"}, {"answer": "배드민턴", "chosung": "ㅂㄷㅁㅌ", "category": "스포츠", "hint": "라켓 셔틀콕 실내 경기"}, {"answer": "쇼트트랙", "chosung": "ㅅㅌㅌㄹ", "category": "스포츠", "hint": "얼음 링크 짧은 코스 빙상"}, {"answer": "아나운서", "chosung": "ㅇㄴㅇㅅ", "category": "직업", "hint": "뉴스 전하는 방송 진행자"}, {"answer": "바리스타", "chosung": "ㅂㄹㅅㅌ", "category": "직업", "hint": "커피 추출하는 전문가"}, {"answer": "사진작가", "chosung": "ㅅㅈㅈㄱ", "category": "직업", "hint": "카메라로 풍경 담는 직업인"}, {"answer": "텔레비전", "chosung": "ㅌㄹㅂㅈ", "category": "물건", "hint": "뉴스 드라마 보는 화면 기기"}, {"answer": "커피머신", "chosung": "ㅋㅍㅁㅅ", "category": "물건", "hint": "원두 넣고 추출하는 기계"}, {"answer": "전기장판", "chosung": "ㅈㄱㅈㅍ", "category": "물건", "hint": "겨울밤 따뜻하게 데우는 침구"}, {"answer": "새옹지마", "chosung": "ㅅㅇㅈㅁ", "category": "속담·사자성어", "hint": "불행이 복이 될 수 있음"}, {"answer": "일석이조", "chosung": "ㅇㅅㅇㅈ", "category": "속담·사자성어", "hint": "하나로 둘을 얻는다는 뜻"}, {"answer": "전화위복", "chosung": "ㅈㅎㅇㅂ", "category": "속담·사자성어", "hint": "불행이 이롭게 바뀐다는 뜻"}]}, {"id": 4, "name": "레벨 4 · 다섯 글자", "desc": "슬슬 어려워지는 5글자 초성", "words": [{"answer": "아이스크림", "chosung": "ㅇㅇㅅㅋㄹ", "category": "음식", "hint": "차가운 우유 얼린 달콤 간식"}, {"answer": "김치볶음밥", "chosung": "ㄱㅊㅂㅇㅂ", "category": "음식", "hint": "매콤 절임채소 섞은 팬 요리"}, {"answer": "순두부찌개", "chosung": "ㅅㄷㅂㅉㄱ", "category": "음식", "hint": "말랑한 콩 덩어리 얼큰한 탕"}, {"answer": "고구마피자", "chosung": "ㄱㄱㅁㅍㅈ", "category": "음식", "hint": "달콤 뿌리채소 토핑 치즈 빵"}, {"answer": "새우볶음밥", "chosung": "ㅅㅇㅂㅇㅂ", "category": "음식", "hint": "탱글 갑각류 넣은 팬 요리"}, {"answer": "카레라이스", "chosung": "ㅋㄹㄹㅇㅅ", "category": "음식", "hint": "노란 향신료 양념 얹은 밥"}, {"answer": "돈가스덮밥", "chosung": "ㄷㄱㅅㄷㅂ", "category": "음식", "hint": "튀긴 고기 얹은 든든한 그릇"}, {"answer": "인도네시아", "chosung": "ㅇㄷㄴㅅㅇ", "category": "나라", "hint": "발리섬 자카르타의 열대 국가"}, {"answer": "오스트리아", "chosung": "ㅇㅅㅌㄹㅇ", "category": "나라", "hint": "빈과 왈츠의 유럽 국가"}, {"answer": "아르헨티나", "chosung": "ㅇㄹㅎㅌㄴ", "category": "나라", "hint": "메시와 탱고의 남미 국가"}, {"answer": "코스타리카", "chosung": "ㅋㅅㅌㄹㅋ", "category": "나라", "hint": "커피와 열대우림의 중미 국가"}, {"answer": "부산해운대", "chosung": "ㅂㅅㅎㅇㄷ", "category": "지명", "hint": "영화 촬영지로 유명한 백사장"}, {"answer": "제주올레길", "chosung": "ㅈㅈㅇㄹㄱ", "category": "지명", "hint": "돌담 따라 걷는 섬 코스"}, {"answer": "이태원거리", "chosung": "ㅇㅌㅇㄱㄹ", "category": "지명", "hint": "외국 음식점 많은 서울 동네"}, {"answer": "광안리해변", "chosung": "ㄱㅇㄹㅎㅂ", "category": "지명", "hint": "교량 야경 보는 밤 명소"}, {"answer": "오징어게임", "chosung": "ㅇㅈㅇㄱㅇ", "category": "영화·드라마", "hint": "넷플릭스 서바이벌 드라마"}, {"answer": "인터스텔라", "chosung": "ㅇㅌㅅㅌㄹ", "category": "영화·드라마", "hint": "우주와 시간 다룬 놀란 영화"}, {"answer": "태양의후예", "chosung": "ㅌㅇㅇㅎㅇ", "category": "영화·드라마", "hint": "송중기 송혜교 전쟁 로맨스"}, {"answer": "강남스타일", "chosung": "ㄱㄴㅅㅌㅇ", "category": "노래", "hint": "싸이의 말춤 노래"}, {"answer": "아모르파티", "chosung": "ㅇㅁㄹㅍㅌ", "category": "노래", "hint": "신나는 트로트 응원가"}, {"answer": "마라톤코스", "chosung": "ㅁㄹㅌㅋㅅ", "category": "스포츠", "hint": "42.195km 경기 구간"}, {"answer": "축구경기장", "chosung": "ㅊㄱㄱㄱㅈ", "category": "스포츠", "hint": "잔디에서 공 차는 선수 공간"}, {"answer": "프로게이머", "chosung": "ㅍㄹㄱㅇㅁ", "category": "직업", "hint": "상금 걸고 겨루는 직업 선수"}, {"answer": "요리연구가", "chosung": "ㅇㄹㅇㄱㄱ", "category": "직업", "hint": "레시피 개발하는 방송 전문직"}, {"answer": "플로리스트", "chosung": "ㅍㄹㄹㅅㅌ", "category": "직업", "hint": "꽃다발 화환 만드는 전문가"}, {"answer": "전자레인지", "chosung": "ㅈㅈㄹㅇㅈ", "category": "물건", "hint": "파장으로 음식 데우는 기기"}, {"answer": "보조배터리", "chosung": "ㅂㅈㅂㅌㄹ", "category": "물건", "hint": "들고 다니며 휴대폰 충전"}, {"answer": "스마트워치", "chosung": "ㅅㅁㅌㅇㅊ", "category": "물건", "hint": "손목 차는 화면 시계"}, {"answer": "무선청소기", "chosung": "ㅁㅅㅊㅅㄱ", "category": "물건", "hint": "줄 없이 먼지 빨아들임"}, {"answer": "전동킥보드", "chosung": "ㅈㄷㅋㅂㄷ", "category": "물건", "hint": "모터로 달리는 두 바퀴 탈것"}, {"answer": "하늘다람쥐", "chosung": "ㅎㄴㄷㄹㅈ", "category": "동물", "hint": "발 사이 막으로 활공함"}, {"answer": "흰수염고래", "chosung": "ㅎㅅㅇㄱㄹ", "category": "동물", "hint": "등 푸른 바다의 거대 포유류"}, {"answer": "은행나무숲", "chosung": "ㅇㅎㄴㅁㅅ", "category": "자연", "hint": "가을 노란 잎 물든 거리"}, {"answer": "방탈출카페", "chosung": "ㅂㅌㅊㅋㅍ", "category": "문화", "hint": "힌트 풀어 문 열고 나오기"}, {"answer": "롤러코스터", "chosung": "ㄹㄹㅋㅅㅌ", "category": "문화", "hint": "놀이공원 오르내리는 탈것"}, {"answer": "오십보백보", "chosung": "ㅇㅅㅂㅂㅂ", "category": "속담·사자성어", "hint": "나은 것도 비슷하다는 뜻"}]}, {"id": 5, "name": "레벨 5 · 여섯 글자+", "desc": "최종 보스 6글자 이상 초성", "words": [{"answer": "아이스아메리카노", "chosung": "ㅇㅇㅅㅇㅁㄹㅋㄴ", "category": "음식", "hint": "얼음 넣은 진한 검은 커피"}, {"answer": "고등어김치찜", "chosung": "ㄱㄷㅇㄱㅊㅉ", "category": "음식", "hint": "푸른 생선에 절임 배추"}, {"answer": "김치말이국수", "chosung": "ㄱㅊㅁㅇㄱㅅ", "category": "음식", "hint": "매콤 양념에 새콤한 물"}, {"answer": "제육볶음덮밥", "chosung": "ㅈㅇㅂㅇㄷㅂ", "category": "음식", "hint": "매콤 돼지고기 얹은 한 그릇"}, {"answer": "새우튀김우동", "chosung": "ㅅㅇㅌㄱㅇㄷ", "category": "음식", "hint": "갑각류 곁들인 따뜻한 국수"}, {"answer": "참치김치찌개", "chosung": "ㅊㅊㄱㅊㅉㄱ", "category": "음식", "hint": "등푸른 생선 통조림 얼큰 탕"}, {"answer": "콩나물해장국", "chosung": "ㅋㄴㅁㅎㅈㄱ", "category": "음식", "hint": "숙주 넣어 끓인 뜨끈한 탕"}, {"answer": "남아프리카공화국", "chosung": "ㄴㅇㅍㄹㅋㄱㅎㄱ", "category": "나라", "hint": "만델라와 금광의 땅"}, {"answer": "사우디아라비아", "chosung": "ㅅㅇㄷㅇㄹㅂㅇ", "category": "나라", "hint": "리야드와 석유의 중동 국가"}, {"answer": "도미니카공화국", "chosung": "ㄷㅁㄴㅋㄱㅎㄱ", "category": "나라", "hint": "캐리비안 야구 강자의 섬나라"}, {"answer": "남산서울타워", "chosung": "ㄴㅅㅅㅇㅌㅇ", "category": "지명", "hint": "케이블카 오르는 시내 전망대"}, {"answer": "북촌한옥마을", "chosung": "ㅂㅊㅎㅇㅁㅇ", "category": "지명", "hint": "기와집 골목의 서울 관광지"}, {"answer": "여의도한강공원", "chosung": "ㅇㅇㄷㅎㄱㄱㅇ", "category": "지명", "hint": "벚꽃 축제 밤 야경 즐기기"}, {"answer": "제주성산일출봉", "chosung": "ㅈㅈㅅㅅㅇㅊㅂ", "category": "지명", "hint": "동쪽 바다 해돋이 분화구"}, {"answer": "롯데월드타워", "chosung": "ㄹㄷㅇㄷㅌㅇ", "category": "지명", "hint": "잠실에 솟은 123층 마천루"}, {"answer": "해리포터시리즈", "chosung": "ㅎㄹㅍㅌㅅㄹㅈ", "category": "영화·드라마", "hint": "마법학교 소설 원작 영화"}, {"answer": "태극기휘날리며", "chosung": "ㅌㄱㄱㅎㄴㄹㅁ", "category": "영화·드라마", "hint": "전쟁 형제 다룬 강제규 영화"}, {"answer": "미션임파서블", "chosung": "ㅁㅅㅇㅍㅅㅂ", "category": "영화·드라마", "hint": "톰 크루즈의 첩보 영화"}, {"answer": "다이너마이트", "chosung": "ㄷㅇㄴㅁㅇㅌ", "category": "노래", "hint": "방탄소년단의 영어 노래"}, {"answer": "너의모든순간", "chosung": "ㄴㅇㅁㄷㅅㄱ", "category": "노래", "hint": "성시경이 부른 결혼식 축가"}, {"answer": "사건의지평선", "chosung": "ㅅㄱㅇㅈㅍㅅ", "category": "노래", "hint": "윤하가 부른 우주 히트곡"}, {"answer": "피겨스케이팅", "chosung": "ㅍㄱㅅㅋㅇㅌ", "category": "스포츠", "hint": "얼음 점프 연기 빙상 종목"}, {"answer": "축구국가대표", "chosung": "ㅊㄱㄱㄱㄷㅍ", "category": "스포츠", "hint": "월드컵에 나서는 우리 선수단"}, {"answer": "항공기조종사", "chosung": "ㅎㄱㄱㅈㅈㅅ", "category": "직업", "hint": "하늘 나는 비행체 모는 직업"}, {"answer": "패션디자이너", "chosung": "ㅍㅅㄷㅈㅇㄴ", "category": "직업", "hint": "무대 옷을 만드는 창작직"}, {"answer": "에어프라이어", "chosung": "ㅇㅇㅍㄹㅇㅇ", "category": "물건", "hint": "기름 안 쓰고 바삭하게 익힘"}, {"answer": "블루투스스피커", "chosung": "ㅂㄹㅌㅅㅅㅍㅋ", "category": "물건", "hint": "무선으로 음악 트는 기기"}, {"answer": "보드게임카페", "chosung": "ㅂㄷㄱㅇㅋㅍ", "category": "문화", "hint": "주사위 말판 놀이 매장"}, {"answer": "드라이브코스", "chosung": "ㄷㄹㅇㅂㅋㅅ", "category": "문화", "hint": "차 몰고 달리기 좋은 길"}, {"answer": "티끌모아태산", "chosung": "ㅌㄲㅁㅇㅌㅅ", "category": "속담·사자성어", "hint": "작은 노력도 쌓이면 커짐"}, {"answer": "우물안개구리", "chosung": "ㅇㅁㅇㄱㄱㄹ", "category": "속담·사자성어", "hint": "견문 좁은 사람을 이르는 말"}, {"answer": "하늘의별따기", "chosung": "ㅎㄴㅇㅂㄸㄱ", "category": "속담·사자성어", "hint": "몹시 어려운 일 이르는 속담"}, {"answer": "한라산백록담", "chosung": "ㅎㄹㅅㅂㄹㄷ", "category": "자연", "hint": "화구호 있는 섬 최고봉 정상"}, {"answer": "아프리카코끼리", "chosung": "ㅇㅍㄹㅋㅋㄲㄹ", "category": "동물", "hint": "긴 이빨 큰 귀의 거대 동물"}, {"answer": "시베리아호랑이", "chosung": "ㅅㅂㄹㅇㅎㄹㅇ", "category": "동물", "hint": "눈 덮인 숲의 대형 맹수"}, {"answer": "고속도로휴게소", "chosung": "ㄱㅅㄷㄹㅎㄱㅅ", "category": "일상", "hint": "운전 중 잠깐 쉬어 가는 곳"}]}]};
+const ROUND_SIZE = 10;
+const CLEAR_MIN = 5;
+const QUESTION_TIME_MS = 30000;
+const MAX_TRIES = 3;
+const BGM_FILES = ["bgm_1.mp3", "bgm_2.mp3", "bgm_3.mp3", "bgm_4.mp3", "bgm_5.mp3"];
+
+// Supabase Global Leaderboard (web mode uses Supabase REST directly; mini-app uses local Flask /api/*)
+const GLOBAL_LEADERBOARD_CONFIG = {
+  enabled: true,
+  supabaseUrl: "https://goodjozlcaatoeferuna.supabase.co",
+  supabaseKey: "sb_publishable_Uiqe0cnmZiH6hkCgIduuZw_EBeCefO9",
+  gameId: "choseong"
+};
+
+let soundOn = true;
+let bgmAudio = null;
+let bgmTrackIdx = -1;
+
+let currentLevelIdx = 0;
+let roundWords = [];
+let qIdx = 0;
+let triesLeft = MAX_TRIES;
+let score = 0;
+let correctTimeSum = 0;
+let qStartMs = 0;
+let timerInterval = null;
+let nextTimeout = null;
+let lockedInput = false;
+let leaderboardCache = { total_players: 0, leaderboard: [] };
+
+function lsGet(k, def = null) {
+  try { const v = localStorage.getItem(k); return v === null ? def : v; } catch { return def; }
+}
+function lsSet(k, v) {
+  try { localStorage.setItem(k, String(v)); } catch {}
+}
+
+function syncSoundIcons() {
+  const icon = soundOn ? "🔊" : "🔇";
+  ["btn-sound", "btn-quiz-sound", "btn-res-sound"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = icon;
+  });
+}
+
+function startBgm(levelIdx) {
+  if (!soundOn) return;
+  const idx = Math.max(0, Math.min(BGM_FILES.length - 1, levelIdx));
+  if (!bgmAudio) {
+    bgmAudio = new Audio();
+    bgmAudio.loop = true;
+    bgmAudio.preload = "auto";
+    bgmAudio.playsInline = true;
+    bgmAudio.volume = 0.42;
+  }
+  if (bgmTrackIdx !== idx) {
+    bgmAudio.src = BGM_FILES[idx];
+    bgmTrackIdx = idx;
+  }
+  const p = bgmAudio.play();
+  if (p && typeof p.catch === "function") p.catch(() => {});
+}
+function stopBgm() {
+  if (bgmAudio) { try { bgmAudio.pause(); } catch {} }
+}
+function toggleSound() {
+  soundOn = !soundOn;
+  lsSet("qc_sound", soundOn ? "1" : "0");
+  syncSoundIcons();
+  if (soundOn && !document.getElementById("view-quiz").classList.contains("hidden")) {
+    startBgm(currentLevelIdx);
+  } else if (!soundOn) {
+    stopBgm();
+  }
+}
+
+function clearTimers() {
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  if (nextTimeout) { clearTimeout(nextTimeout); nextTimeout = null; }
+}
+
+function showView(id) {
+  ["view-home", "view-quiz", "view-result"].forEach(v => {
+    document.getElementById(v).classList.toggle("hidden", v !== id);
+  });
+  if (id !== "view-quiz") {
+    clearTimers();
+    stopBgm();
+  }
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function normAnswer(str) {
+  return String(str || "").replace(/\s+/g, "").trim();
+}
+
+function catEmoji(cat) {
+  if (cat.includes("음식")) return "🍜";
+  if (cat.includes("노래")) return "🎵";
+  if (cat.includes("나라")) return "🌍";
+  if (cat.includes("지명")) return "📍";
+  if (cat.includes("동물")) return "🐾";
+  if (cat.includes("영화") || cat.includes("드라마")) return "🎬";
+  if (cat.includes("스포츠")) return "⚽";
+  if (cat.includes("직업")) return "🧑‍💼";
+  if (cat.includes("자연")) return "🌿";
+  if (cat.includes("물건")) return "📦";
+  if (cat.includes("속담") || cat.includes("사자성어")) return "📜";
+  if (cat.includes("문화")) return "🎨";
+  return "🏷️";
+}
+
+function triggerFx(ok, labelText) {
+  const layer = document.getElementById("fx-layer");
+  const flash = document.createElement("div");
+  flash.className = "fx-flash " + (ok ? "ok" : "bad");
+  layer.appendChild(flash);
+  setTimeout(() => flash.remove(), 520);
+
+  const stamp = document.createElement("div");
+  stamp.className = "fx-stamp " + (ok ? "ok" : "bad");
+  stamp.textContent = labelText || (ok ? "⭕ 정답!" : "💥 땡!!");
+  layer.appendChild(stamp);
+  setTimeout(() => stamp.remove(), 700);
+
+  const colors = ok
+    ? ["#10B981", "#F59E0B", "#0EA5E9", "#FDE047", "#34D399"]
+    : ["#F43F5E", "#FB7185", "#0F172A", "#FCA5A5"];
+  const count = ok ? 28 : 18;
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement("div");
+    p.className = "fx-particle";
+    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+    const dist = (ok ? 90 : 65) + Math.random() * 140;
+    p.style.background = colors[i % colors.length];
+    p.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+    p.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+    layer.appendChild(p);
+    setTimeout(() => p.remove(), 820);
+  }
+
+  if (!ok) {
+    const card = document.getElementById("quiz-card");
+    card.classList.remove("shake-hard");
+    void card.offsetWidth;
+    card.classList.add("shake-hard");
+  }
+}
+
+function renderRankRows(containerId, rows, limit = 5) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  const list = (rows || []).slice(0, limit);
+  if (!list.length) {
+    el.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:13px;font-weight:700;padding:10px 0;">아직 등록된 기록이 없어요. 첫 1등의 주인공이 되어 보세요!</div>`;
+    return;
+  }
+  el.innerHTML = list.map((r, i) => {
+    const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `${i + 1}`;
+    const t = (r.score > 0 && r.avg_time !== null && r.avg_time !== undefined) ? `${Number(r.avg_time).toFixed(2)}s` : "-";
+    const safeName = String(r.name || "AAA").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    return `<div class="rank-row">
+      <div class="rank-pos">${medal}</div>
+      <div>${safeName} <span style="color:var(--muted);font-size:11px;">Lv.${r.level_id || 1}</span></div>
+      <div class="rank-stat">${r.score}점 · ${t}</div>
+    </div>`;
+  }).join("");
+}
+
+function updateRankCountLabels(total) {
+  const txt = `누적 ${total || 0}명`;
+  const h = document.getElementById("home-rank-count");
+  const r = document.getElementById("res-rank-count");
+  if (h) h.textContent = txt;
+  if (r) r.textContent = txt;
+}
+
+async function fetchLeaderboard() {
+  if (GLOBAL_LEADERBOARD_CONFIG.enabled) {
+    try {
+      const base = GLOBAL_LEADERBOARD_CONFIG.supabaseUrl;
+      const key = GLOBAL_LEADERBOARD_CONFIG.supabaseKey;
+      const gid = GLOBAL_LEADERBOARD_CONFIG.gameId;
+      const url = `${base}/rest/v1/quiz_scores?game_id=eq.${gid}&select=id,name,level_id,score,total,avg_time&order=score.desc,avg_time.asc,id.asc&limit=50`;
+      const res = await fetch(url, { headers: { apikey: key, Prefer: "count=exact" } });
+      if (!res.ok) throw new Error("supa_" + res.status);
+      const rows = await res.json();
+      const cr = res.headers.get("content-range") || "";
+      const total = cr.includes("/") ? parseInt(cr.split("/")[1], 10) || rows.length : rows.length;
+      leaderboardCache = { total_players: total, leaderboard: rows };
+      renderRankRows("home-rank-table", rows, 5);
+      renderRankRows("res-rank-table", rows, 10);
+      updateRankCountLabels(total);
+      return leaderboardCache;
+    } catch {
+      const local = JSON.parse(lsGet("qc_local_board", "[]"));
+      leaderboardCache = { total_players: local.length, leaderboard: local };
+      renderRankRows("home-rank-table", local, 5);
+      renderRankRows("res-rank-table", local, 10);
+      updateRankCountLabels(local.length);
+      return leaderboardCache;
+    }
+  }
+  try {
+    const res = await fetch("api/load");
+    if (!res.ok) throw new Error("api_" + res.status);
+    const data = await res.json();
+    leaderboardCache = data;
+    renderRankRows("home-rank-table", data.leaderboard, 5);
+    renderRankRows("res-rank-table", data.leaderboard, 10);
+    updateRankCountLabels(data.total_players);
+    return data;
+  } catch {
+    const init = window.initialData || { total_players: 0, leaderboard: [] };
+    leaderboardCache = init;
+    renderRankRows("home-rank-table", init.leaderboard, 5);
+    renderRankRows("res-rank-table", init.leaderboard, 10);
+    updateRankCountLabels(init.total_players);
+    return init;
+  }
+}
+
+async function submitScore(name, levelId, sc, total, timeSum) {
+  const avg = sc > 0 ? Math.min(99.99, timeSum / sc) : 99.99;
+  if (GLOBAL_LEADERBOARD_CONFIG.enabled) {
+    const base = GLOBAL_LEADERBOARD_CONFIG.supabaseUrl;
+    const key = GLOBAL_LEADERBOARD_CONFIG.supabaseKey;
+    const gid = GLOBAL_LEADERBOARD_CONFIG.gameId;
+    try {
+      const res = await fetch(`${base}/rest/v1/quiz_scores`, {
+        method: "POST",
+        headers: {
+          apikey: key,
+          "Content-Type": "application/json",
+          Prefer: "return=representation"
+        },
+        body: JSON.stringify({
+          game_id: gid, name, level_id: levelId,
+          score: sc, total, correct_time_sum: Number(timeSum.toFixed(3)),
+          avg_time: Number(avg.toFixed(3))
+        })
+      });
+      if (!res.ok) throw new Error("post_" + res.status);
+      const inserted = (await res.json())[0];
+      const board = await fetchLeaderboard();
+      const idx = (board.leaderboard || []).findIndex(x => x.id === inserted.id);
+      return { ok: true, rank: idx >= 0 ? idx + 1 : board.total_players, total_players: board.total_players, leaderboard: board.leaderboard };
+    } catch {
+      const local = JSON.parse(lsGet("qc_local_board", "[]"));
+      const entry = { id: Date.now(), name, level_id: levelId, score: sc, total, avg_time: sc > 0 ? Number(avg.toFixed(2)) : null };
+      local.push(entry);
+      local.sort((a, b) => (b.score - a.score) || ((a.avg_time ?? 99.99) - (b.avg_time ?? 99.99)) || (a.id - b.id));
+      lsSet("qc_local_board", JSON.stringify(local.slice(0, 50)));
+      renderRankRows("home-rank-table", local, 5);
+      renderRankRows("res-rank-table", local, 10);
+      updateRankCountLabels(local.length);
+      return { ok: true, rank: local.findIndex(x => x.id === entry.id) + 1, total_players: local.length, leaderboard: local, localFallback: true };
+    }
+  }
+  const res = await fetch("api/score", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, level_id: levelId, score: sc, total, correct_time_sum: Number(timeSum.toFixed(3)) })
+  });
+  const data = await res.json();
+  leaderboardCache = data;
+  renderRankRows("home-rank-table", data.leaderboard, 5);
+  renderRankRows("res-rank-table", data.leaderboard, 10);
+  updateRankCountLabels(data.total_players);
+  return data;
+}
+
+function renderHome() {
+  const grid = document.getElementById("stage-grid");
+  grid.innerHTML = "";
+  QUIZ_DATA.levels.forEach((lv, idx) => {
+    const unlocked = idx === 0 || Number(lsGet(`qc_best_${lv.id - 1}`, "0")) >= CLEAR_MIN;
+    const best = Number(lsGet(`qc_best_${lv.id}`, "0"));
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "stage-card" + (unlocked ? "" : " locked");
+    btn.innerHTML = `
+      <div class="stage-num lv${lv.id}">${unlocked ? `Lv.${lv.id}` : "🔒"}</div>
+      <div class="stage-meta">
+        <div class="stage-name">${lv.name}</div>
+        <div class="stage-desc">${lv.desc}</div>
+      </div>
+      <div class="stage-badge">${best > 0 ? `최고 ${best}/${ROUND_SIZE}` : (unlocked ? "도전하기 →" : "잠김")}</div>
+    `;
+    btn.addEventListener("click", () => {
+      if (!unlocked) return;
+      startLevel(idx);
+    });
+    grid.appendChild(btn);
+  });
+  fetchLeaderboard();
+  showView("view-home");
+}
+
+function startLevel(idx) {
+  currentLevelIdx = idx;
+  const lv = QUIZ_DATA.levels[idx];
+  roundWords = shuffle(lv.words).slice(0, ROUND_SIZE);
+  qIdx = 0;
+  score = 0;
+  correctTimeSum = 0;
+  showView("view-quiz");
+  startBgm(idx);
+  renderQuestion();
+}
+
+function updateHearts() {
+  const el = document.getElementById("quiz-hearts");
+  let s = "";
+  for (let i = 0; i < MAX_TRIES; i++) s += (i < triesLeft) ? "❤️" : "🖤";
+  el.textContent = s;
+}
+
+function renderQuestion() {
+  clearTimers();
+  lockedInput = false;
+  triesLeft = MAX_TRIES;
+  const lv = QUIZ_DATA.levels[currentLevelIdx];
+  const item = roundWords[qIdx];
+
+  document.getElementById("quiz-progress").textContent = `${qIdx + 1} / ${ROUND_SIZE}`;
+  document.getElementById("quiz-stage-label").textContent = `레벨 ${lv.id}`;
+  document.getElementById("quiz-score-pill").textContent = `${score}점`;
+  updateHearts();
+
+  document.getElementById("q-category").textContent = `${catEmoji(item.category)} ${item.category}`;
+  document.getElementById("q-len").textContent = `${item.answer.length}글자`;
+
+  const row = document.getElementById("tile-row");
+  row.innerHTML = "";
+  const compact = item.chosung.length >= 6;
+  Array.from(item.chosung).forEach((ch, i) => {
+    const t = document.createElement("div");
+    t.className = "cho-tile" + (compact ? " compact" : "");
+    t.style.animationDelay = `${i * 0.045}s`;
+    t.textContent = ch;
+    row.appendChild(t);
+  });
+
+  const hintBox = document.getElementById("hint-box");
+  const hintBtn = document.getElementById("btn-hint");
+  hintBox.textContent = item.hint;
+  hintBox.classList.add("hidden");
+  hintBtn.classList.remove("hidden");
+
+  const input = document.getElementById("answer-input");
+  const submitBtn = document.getElementById("btn-submit-answer");
+  input.value = "";
+  input.disabled = false;
+  submitBtn.disabled = false;
+  document.getElementById("feedback-line").textContent = "";
+  document.getElementById("feedback-line").className = "feedback-line";
+  document.getElementById("reveal-answer").classList.add("hidden");
+
+  setTimeout(() => { try { input.focus(); } catch {} }, 80);
+
+  qStartMs = performance.now();
+  const badge = document.getElementById("timer-badge");
+  const fill = document.getElementById("timer-fill");
+  badge.className = "timer-badge";
+  fill.className = "timer-fill";
+  fill.style.width = "100%";
+  badge.textContent = "30.0s";
+
+  timerInterval = setInterval(() => {
+    const elapsed = performance.now() - qStartMs;
+    const rem = Math.max(0, QUESTION_TIME_MS - elapsed);
+    const pct = (rem / QUESTION_TIME_MS) * 100;
+    fill.style.width = `${pct}%`;
+    badge.textContent = `${(rem / 1000).toFixed(1)}s`;
+    if (rem <= 5000) {
+      badge.className = "timer-badge danger";
+      fill.className = "timer-fill danger";
+    } else if (rem <= 10000) {
+      badge.className = "timer-badge warn";
+      fill.className = "timer-fill warn";
+    }
+    if (rem <= 0) {
+      clearTimers();
+      finishQuestion(false, "⏰ 시간 초과!");
+    }
+  }, 80);
+}
+
+function finishQuestion(solved, label) {
+  lockedInput = true;
+  clearTimers();
+  const item = roundWords[qIdx];
+  const input = document.getElementById("answer-input");
+  const submitBtn = document.getElementById("btn-submit-answer");
+  input.disabled = true;
+  submitBtn.disabled = true;
+
+  const fb = document.getElementById("feedback-line");
+  const reveal = document.getElementById("reveal-answer");
+
+  if (solved) {
+    const elapsedSec = Math.max(0.01, (performance.now() - qStartMs) / 1000);
+    score += 1;
+    correctTimeSum += elapsedSec;
+    document.getElementById("quiz-score-pill").textContent = `${score}점`;
+    fb.className = "feedback-line ok";
+    fb.textContent = `⭕ 정답! (${elapsedSec.toFixed(2)}초)`;
+    triggerFx(true, "⭕ 정답!");
+  } else {
+    fb.className = "feedback-line bad";
+    fb.textContent = label === "⏰ 시간 초과!" ? "시간 초과로 실패했어요!" : "3번의 기회를 모두 썼어요!";
+    reveal.textContent = `정답: ${item.answer} (${item.category})`;
+    reveal.classList.remove("hidden");
+    triggerFx(false, label || "💥 땡!!");
+  }
+
+  nextTimeout = setTimeout(() => {
+    qIdx += 1;
+    if (qIdx >= ROUND_SIZE) {
+      showResult();
+    } else {
+      renderQuestion();
+    }
+  }, solved ? 1150 : 1750);
+}
+
+function showResult() {
+  const lv = QUIZ_DATA.levels[currentLevelIdx];
+  const passed = score >= CLEAR_MIN;
+  const isLast = currentLevelIdx >= QUIZ_DATA.levels.length - 1;
+
+  const prevBest = Number(lsGet(`qc_best_${lv.id}`, "0"));
+  if (score > prevBest) lsSet(`qc_best_${lv.id}`, score);
+
+  document.getElementById("res-stage-pill").textContent = `레벨 ${lv.id} 결과`;
+  const hl = document.getElementById("res-headline");
+  const scEl = document.getElementById("res-score");
+  hl.textContent = passed ? (isLast ? "🎉 올 클리어!" : "✅ 레벨 통과!") : "😢 아쉽게 탈락";
+  scEl.textContent = `${score} / ${ROUND_SIZE}`;
+  scEl.className = "score-big" + (passed ? "" : " fail");
+
+  const avgText = score > 0 ? `${(correctTimeSum / score).toFixed(2)}초` : "-";
+  document.getElementById("res-meta").textContent = `정답 평균 소요 시간: ${avgText}`;
+
+  const nextBtn = document.getElementById("btn-next-level");
+  if (passed && !isLast) {
+    nextBtn.classList.remove("hidden");
+    nextBtn.textContent = `레벨 ${lv.id + 1} 도전 →`;
+  } else {
+    nextBtn.classList.add("hidden");
+  }
+
+  // 1~4단계 통과 시에는 다음 레벨로 직행하도록 숨김 / 50% 미만 탈락 또는 최종 5단계는 랭킹 등록창 표시!
+  const resRankBox = document.getElementById("res-rank-box");
+  resRankBox.classList.toggle("hidden", passed && !isLast);
+
+  const savedName = lsGet("qc_player_name", "");
+  document.getElementById("rank-name-input").value = savedName;
+  document.getElementById("rank-form").classList.remove("hidden");
+  document.getElementById("rank-my-banner").classList.add("hidden");
+  const subBtn = document.getElementById("btn-submit-rank");
+  subBtn.disabled = false;
+  subBtn.textContent = "등록";
+
+  fetchLeaderboard();
+  showView("view-result");
+}
+
+document.getElementById("btn-hint").addEventListener("click", () => {
+  document.getElementById("hint-box").classList.remove("hidden");
+  document.getElementById("btn-hint").classList.add("hidden");
+});
+
+document.getElementById("answer-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (lockedInput) return;
+  const input = document.getElementById("answer-input");
+  const guess = normAnswer(input.value);
+  if (!guess) return;
+
+  const item = roundWords[qIdx];
+  const target = normAnswer(item.answer);
+  if (guess === target) {
+    finishQuestion(true, "⭕ 정답!");
+    return;
+  }
+
+  triesLeft -= 1;
+  updateHearts();
+  if (triesLeft <= 0) {
+    finishQuestion(false, "💥 땡!!");
+    return;
+  }
+
+  const fb = document.getElementById("feedback-line");
+  fb.className = "feedback-line bad";
+  fb.textContent = `오답! 남은 기회 ${triesLeft}번`;
+  input.value = "";
+  const card = document.getElementById("quiz-card");
+  card.classList.remove("shake-hard");
+  void card.offsetWidth;
+  card.classList.add("shake-hard");
+  try { input.focus(); } catch {}
+});
+
+document.getElementById("rank-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const subBtn = document.getElementById("btn-submit-rank");
+  if (subBtn.disabled) return;
+  subBtn.disabled = true;
+  subBtn.textContent = "등록 중…";
+  const raw = document.getElementById("rank-name-input").value.trim();
+  const name = raw ? raw.slice(0, 12) : "AAA";
+  lsSet("qc_player_name", name);
+  const lv = QUIZ_DATA.levels[currentLevelIdx];
+  try {
+    const res = await submitScore(name, lv.id, score, ROUND_SIZE, correctTimeSum);
+    document.getElementById("rank-form").classList.add("hidden");
+    const banner = document.getElementById("rank-my-banner");
+    banner.textContent = `🎉 ${name}님, 누적 ${res.total_players}명 중 ${res.rank}등으로 등록됐어요!`;
+    banner.classList.remove("hidden");
+  } catch {
+    subBtn.disabled = false;
+    subBtn.textContent = "다시 시도";
+  }
+});
+
+document.getElementById("btn-sound").addEventListener("click", toggleSound);
+document.getElementById("btn-quiz-sound").addEventListener("click", toggleSound);
+document.getElementById("btn-res-sound").addEventListener("click", toggleSound);
+document.getElementById("btn-back-home").addEventListener("click", renderHome);
+document.getElementById("btn-res-home").addEventListener("click", renderHome);
+document.getElementById("btn-retry").addEventListener("click", () => startLevel(currentLevelIdx));
+document.getElementById("btn-next-level").addEventListener("click", () => startLevel(currentLevelIdx + 1));
+
+soundOn = lsGet("qc_sound", "1") !== "0";
+syncSoundIcons();
+renderHome();
+</script>
+</body>
+</html>

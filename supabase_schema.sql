@@ -1,7 +1,7 @@
 -- Supabase SQL Editor에서 한 번 실행하면 전 세계 통합 랭킹 테이블이 생성됩니다.
 create table if not exists public.quiz_scores (
   id bigint generated always as identity primary key,
-  game_id text not null check (game_id in ('1990s', '2000s', 'modern')),
+  game_id text not null check (game_id in ('1990s', '2000s', 'modern', 'choseong')),
   name text not null,
   level_id int not null default 1,
   score int not null check (score >= 0 and score <= 50),
