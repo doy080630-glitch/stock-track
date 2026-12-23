@@ -104,7 +104,7 @@
   }
   .chart-list { display: grid; gap: 7px; }
   .chart-row {
-    display: grid; grid-template-columns: 36px 1fr auto; gap: 10px; align-items: center;
+    display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 10px; align-items: center;
     background: var(--card2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
   }
   .chart-row.r1 { border-color: #D97706; background: #FEF3C7; }
@@ -117,6 +117,8 @@
   .rank-num.other { color: var(--cyan); font-size: 17px; }
   .song-title { font-size: 15px; font-weight: 800; line-height: 1.25; }
   .song-artist { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+  .song-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .song-artist-inline { font-size: 12px; color: var(--muted); font-weight: 600; }
   .song-prev { font-size: 11px; font-weight: 800; color: var(--muted); white-space: nowrap; text-align: right; }
   .song-prev.up { color: var(--rose); }
   .song-prev.dn { color: var(--cyan); }
@@ -169,6 +171,7 @@
   .quiz-chart-compact .chart-row { padding: 7px 10px; }
   .quiz-chart-compact .song-title { font-size: 13.5px; }
   .quiz-chart-compact .song-artist { font-size: 11px; }
+  .quiz-chart-compact .song-artist-inline { font-size: 11px; }
   .quiz-chart-compact .rank-num { font-size: 15px; }
   .choices {
     display: grid; gap: 8px; margin-top: 14px; padding-top: 12px;
@@ -541,8 +544,7 @@ function renderChart(w) {
       return `<div class="chart-row ${rk === 1 ? "r1" : ""}">
         <div class="rank-num ${rk === 1 ? "" : "other"}">${rk}</div>
         <div>
-          <div class="song-title">${esc(title)}</div>
-          <div class="song-artist">${esc(artist)}</div>
+          <div class="song-line"><span class="song-title">${esc(title)}</span> <span class="song-artist-inline">- ${esc(artist)}</span></div>
           ${note ? `<div class="song-note">★ ${esc(note)}</div>` : ""}
         </div>
         <div class="song-prev ${pCls}">${esc(prev || "—")}</div>
@@ -762,7 +764,7 @@ function renderQuizQ() {
     if (r[0] === item.targetRank) {
       return `<div class="chart-row blank"><div class="rank-num">${r[0]}</div><div><div class="song-title" style="color:var(--pink);">??? (이 곡을 맞혀 보세요!)</div></div><div class="song-prev">❓</div></div>`;
     }
-    return `<div class="chart-row"><div class="rank-num other">${r[0]}</div><div><div class="song-title">${esc(r[1])}</div><div class="song-artist">${esc(r[2])}</div></div><div class="song-prev">${esc(r[3] || "")}</div></div>`;
+    return `<div class="chart-row"><div class="rank-num other">${r[0]}</div><div class="song-line"><span class="song-title">${esc(r[1])}</span> <span class="song-artist-inline">- ${esc(r[2])}</span></div><div class="song-prev">${esc(r[3] || "")}</div></div>`;
   }).join("");
 
   const box = document.getElementById("q-choices");
