@@ -1198,7 +1198,7 @@ function renderHomeRankColumns(el, rows, limit) {
     const list = filteredBoard(rows, lv).slice(0, limit);
     const body = list.length ? list.map(r => {
       const medal = r.rank === 1 ? "🥇" : (r.rank === 2 ? "🥈" : (r.rank === 3 ? "🥉" : `${r.rank}`));
-      const tStr = (r.avg_time !== null && r.avg_time !== undefined && Number(r.score) > 0) ? `${Number(r.avg_time).toFixed(2)}s` : "—";
+      const tStr = (r.avg_time !== null && r.avg_time !== undefined && Number(r.score) > 0) ? `${Number(r.avg_time).toFixed(1)}s` : "—";
       return `<div class="rank-col-row"><div class="rank-col-name">${medal} ${escName(r.name)}</div><div class="rank-col-stat">${r.score}점 · ${tStr}</div></div>`;
     }).join("") : `<div class="rank-col-empty">기록 없음</div>`;
     return `<div class="rank-col"><div class="rank-col-title">${boardLabel(lv)} 랭크</div>${body}</div>`;
@@ -1217,7 +1217,7 @@ function renderRankRows(containerId, rows, limit, highlightId) {
   const head = `<div class="rank-row head"><span>순위</span><span>이름</span><span style="text-align:right">점수</span><span style="text-align:right">평균시간</span></div>`;
   const body = shown.map(r => {
     const medal = r.rank === 1 ? "🥇" : (r.rank === 2 ? "🥈" : (r.rank === 3 ? "🥉" : `${r.rank}`));
-    const tStr = (r.avg_time !== null && r.avg_time !== undefined && Number(r.score) > 0) ? `${Number(r.avg_time).toFixed(2)}s` : "—";
+    const tStr = (r.avg_time !== null && r.avg_time !== undefined && Number(r.score) > 0) ? `${Number(r.avg_time).toFixed(1)}s` : "—";
     const isMe = highlightId !== null && r.id === highlightId;
     return `<div class="rank-row${isMe ? " me" : ""}">
       <span class="rank-pos">${medal}</span>
@@ -1799,7 +1799,7 @@ function finishLevel() {
 
   document.getElementById("res-score").textContent = `${score} / ${total}`;
   document.getElementById("res-cum").textContent = `누적 점수 ${cumScore} / ${cumTotal}점 (레벨 1부터 합산)`;
-  document.getElementById("res-pts").textContent = score > 0 ? `${(correctTimeSum / score).toFixed(2)}s` : "—";
+  document.getElementById("res-pts").textContent = score > 0 ? `${(correctTimeSum / score).toFixed(1)}s` : "—";
   document.getElementById("res-combo").textContent = maxCombo;
 
   const nextLvBtn = document.getElementById("btn-next-level");

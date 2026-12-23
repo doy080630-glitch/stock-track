@@ -799,7 +799,7 @@ function finishQuiz() {
   const sc = document.getElementById("res-score");
   sc.textContent = `${score} / ${ROUND_SIZE}`; sc.className = "score-big" + (score >= 5 ? "" : " fail");
   document.getElementById("res-headline").textContent = score >= 8 ? "🎉 가요톱텐 마니아!" : score >= 5 ? "👏 추억 기억력 굿!" : "😅 다시 들어볼까요?";
-  document.getElementById("res-meta").textContent = `정답 평균 소요 시간: ${score > 0 ? (correctTimeSum / score).toFixed(2) + "초" : "-"}`;
+  document.getElementById("res-meta").textContent = `정답 평균 소요 시간: ${score > 0 ? (correctTimeSum / score).toFixed(1) + "초" : "-"}`;
   const board = eraBoard(playedEra);
   document.getElementById("res-rank-title").textContent = `🏆 오락실 랭킹 등록 · ${board.label}`;
   document.getElementById("res-rank-sub").textContent = `${board.label}년 랭크에 이름을 남기고 순위를 확인해 보세요!`;
@@ -815,7 +815,7 @@ function renderHomeRankColumns(el, rows, limit = 5) {
     const list = (rows || []).filter(r => rowEraLevel(r) === b.level).slice(0, limit);
     const body = list.length ? list.map((r, i) => {
       const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `${i + 1}`;
-      const t = (r.score > 0 && r.avg_time !== null && r.avg_time !== undefined) ? `${Number(r.avg_time).toFixed(2)}s` : "-";
+      const t = (r.score > 0 && r.avg_time !== null && r.avg_time !== undefined) ? `${Number(r.avg_time).toFixed(1)}s` : "-";
       return `<div class="rank-col-row"><div class="rank-col-name">${medal} ${esc(r.name || "AAA")}</div><div class="rank-col-stat">${r.score}점 · ${t}</div></div>`;
     }).join("") : `<div class="rank-col-empty">기록 없음</div>`;
     return `<div class="rank-col"><div class="rank-col-title">${b.label}<br>랭크</div>${body}</div>`;
@@ -829,7 +829,7 @@ function renderRankRows(id, rows, limit = 5) {
   if (!list.length) { el.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:12px;padding:8px 0;">이 시대 기록이 아직 없어요. 첫 1등에 도전해 보세요!</div>`; return; }
   el.innerHTML = list.map((r, i) => {
     const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `${i + 1}`;
-    const t = (r.score > 0 && r.avg_time !== null && r.avg_time !== undefined) ? `${Number(r.avg_time).toFixed(2)}s` : "-";
+    const t = (r.score > 0 && r.avg_time !== null && r.avg_time !== undefined) ? `${Number(r.avg_time).toFixed(1)}s` : "-";
     return `<div class="rank-row"><div style="text-align:center;font-family:'Jua',sans-serif;">${medal}</div><div>${esc(r.name || "AAA")}</div><div style="font-variant-numeric:tabular-nums;white-space:nowrap;">${r.score}점 · ${t}</div></div>`;
   }).join("");
 }

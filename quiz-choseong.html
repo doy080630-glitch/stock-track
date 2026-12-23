@@ -821,7 +821,7 @@ function renderHomeRankColumns(el, rows, limit) {
     const list = filteredBoard(rows, lv).slice(0, limit);
     const body = list.length ? list.map(r => {
       const medal = r.rank === 1 ? "🥇" : (r.rank === 2 ? "🥈" : (r.rank === 3 ? "🥉" : `${r.rank}`));
-      const tStr = (r.avg_time !== null && r.avg_time !== undefined && Number(r.score) > 0) ? `${Number(r.avg_time).toFixed(2)}s` : "—";
+      const tStr = (r.avg_time !== null && r.avg_time !== undefined && Number(r.score) > 0) ? `${Number(r.avg_time).toFixed(1)}s` : "—";
       return `<div class="rank-col-row"><div class="rank-col-name">${medal} ${escName(r.name)}</div><div class="rank-col-stat">${r.score}점 · ${tStr}</div></div>`;
     }).join("") : `<div class="rank-col-empty">기록 없음</div>`;
     return `<div class="rank-col"><div class="rank-col-title">${boardLabel(lv)} 랭크</div>${body}</div>`;
@@ -839,7 +839,7 @@ function renderRankRows(containerId, rows, limit = 5) {
   }
   el.innerHTML = list.map((r, i) => {
     const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `${i + 1}`;
-    const t = (r.score > 0 && r.avg_time !== null && r.avg_time !== undefined) ? `${Number(r.avg_time).toFixed(2)}s` : "-";
+    const t = (r.score > 0 && r.avg_time !== null && r.avg_time !== undefined) ? `${Number(r.avg_time).toFixed(1)}s` : "-";
     const safeName = String(r.name || "AAA").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     return `<div class="rank-row">
       <div class="rank-pos">${medal}</div>
@@ -1152,7 +1152,7 @@ function showResult() {
   scEl.textContent = `${score} / ${ROUND_SIZE}`;
   scEl.className = "score-big" + (passed ? "" : " fail");
 
-  const avgText = score > 0 ? `${(correctTimeSum / score).toFixed(2)}초` : "-";
+  const avgText = score > 0 ? `${(correctTimeSum / score).toFixed(1)}초` : "-";
   document.getElementById("res-meta").textContent = `정답 평균 소요 시간: ${avgText}`;
   document.getElementById("res-cum").textContent = `누적 점수 ${cumScore} / ${cumTotal}점 (레벨 1부터 합산)`;
 
