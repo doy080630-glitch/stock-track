@@ -9,9 +9,9 @@
   body {
     margin: 0; font-family: "Pretendard", -apple-system, sans-serif;
     background: linear-gradient(155deg, #EEF5FF, #F2FFF8); color: #0F172A;
-    min-height: 100vh; padding: 28px 16px 48px;
+    min-height: 100vh; padding: 0;
   }
-  .wrap { max-width: 720px; margin: 0 auto; }
+  .wrap { width: 100%; max-width: 720px; margin: 0 auto; padding: 16px 16px calc(32px + env(safe-area-inset-bottom)); }
   h1 { margin: 0 0 8px; font-size: 32px; letter-spacing: -0.02em; }
   p.sub { margin: 0 0 22px; color: #475569; font-weight: 600; }
   .grid { display: grid; gap: 14px; }
