@@ -278,11 +278,11 @@
       <div class="card">
         <div style="font-family:'Jua',sans-serif;font-size:22px;margin-bottom:4px;">🏆 그해 그날, 빈칸의 곡은?</div>
         <div style="font-size:13px;color:var(--muted);font-weight:600;line-height:1.45;">
-          1~10위 차트 목록 중 하나를 가려 드립니다.<br>
+          1~10위 차트를 보여드리고, <strong>1~5위 중 하나</strong>를 가려 드립니다.<br>
           다른 주차 곡들과 섞인 4지선다 보기에서 정확한 <strong>곡명 + 가수</strong>를 맞혀 보세요! (10문제 · 문항당 20초)
         </div>
         <div class="era-row" id="era-row">
-          <button type="button" class="era-chip active" data-era="all">전체 (1~10위)</button>
+          <button type="button" class="era-chip active" data-era="all">전체 (1~5위 출제)</button>
           <button type="button" class="era-chip" data-era="93_95">1993~1995</button>
           <button type="button" class="era-chip" data-era="96_98">1996~1998</button>
           <button type="button" class="era-chip" data-era="81_92">1981~1992</button>
@@ -588,7 +588,8 @@ function getEraWeeks() {
 function buildQuizRound() {
   const pool = shuffle(getEraWeeks());
   return pool.slice(0, ROUND_SIZE).map(w => {
-    const targetPos = Math.floor(Math.random() * 10);
+    const top5Candidates = w.t.map((r, i) => (r[0] >= 1 && r[0] <= 5 ? i : -1)).filter(i => i >= 0);
+    const targetPos = top5Candidates[Math.floor(Math.random() * top5Candidates.length)];
     const targetRow = w.t[targetPos];
     const targetKey = normKey(targetRow[1], targetRow[2]);
     const weekKeys = new Set(w.t.map(r => normKey(r[1], r[2])));
