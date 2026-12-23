@@ -168,17 +168,22 @@
   .quiz-chart-compact .song-title { font-size: 13.5px; }
   .quiz-chart-compact .song-artist { font-size: 11px; }
   .quiz-chart-compact .rank-num { font-size: 15px; }
-  .choices { display: grid; gap: 8px; margin-top: 12px; }
+  .choices {
+    display: grid; gap: 8px; margin-top: 14px; padding-top: 12px;
+    border-top: 2px dashed #CBD5E1;
+  }
   .choice-btn {
     width: 100%; min-height: 50px; padding: 10px 14px; text-align: left;
-    border-radius: 14px; border: 2px solid var(--line);
-    background: var(--card2); color: var(--ink);
+    border-radius: 14px; border: 2px solid #0284C7;
+    background: #E0F2FE; color: #0C4A6E;
     font-size: 14px; font-weight: 800; cursor: pointer;
-    box-shadow: 0 3px 0 var(--shadow);
+    box-shadow: 0 3px 0 #0369A1;
   }
+  .choice-btn .choice-artist { color: #0369A1; font-weight: 700; }
   .choice-btn:active { transform: translateY(2px); box-shadow: none; }
-  .choice-btn.correct { background: #D1FAE5; border-color: #059669; color: #064E3B; }
-  .choice-btn.wrong { background: #FFE4E6; border-color: #E11D48; color: #881337; }
+  .choice-btn.correct { background: #D1FAE5; border-color: #059669; color: #064E3B; box-shadow: 0 3px 0 #047857; }
+  .choice-btn.wrong { background: #FFE4E6; border-color: #E11D48; color: #881337; box-shadow: 0 3px 0 #BE123C; }
+  .choice-btn.correct .choice-artist, .choice-btn.wrong .choice-artist { color: inherit; }
   .choice-btn:disabled { cursor: default; }
   .rank-box { margin-top: 12px; padding: 14px; background: var(--card2); border: 2px solid var(--line); border-radius: 16px; }
   .rank-title { font-family: "Jua", sans-serif; font-size: 17px; display: flex; justify-content: space-between; align-items: center; }
@@ -648,7 +653,7 @@ function renderQuizQ() {
 
   const box = document.getElementById("q-choices");
   box.innerHTML = item.choices.map((c, i) =>
-    `<button type="button" class="choice-btn" data-i="${i}">${i + 1}. ${esc(c.title)} — <span style="color:#B45309;">${esc(c.artist)}</span></button>`
+    `<button type="button" class="choice-btn" data-i="${i}">${i + 1}. ${esc(c.title)} — <span class="choice-artist">${esc(c.artist)}</span></button>`
   ).join("");
   box.querySelectorAll(".choice-btn").forEach(btn => btn.addEventListener("click", () => handleChoice(Number(btn.dataset.i))));
 
