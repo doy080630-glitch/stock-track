@@ -377,15 +377,17 @@ const FULL_WEEKS = CHARTS.filter(w => w.s === "full_top10" && w.t.length === 10)
 const GOLDEN_INDICES = CHARTS.map((w, i) => w.g ? i : -1).filter(i => i >= 0);
 
 const SONG_POOL = (() => {
-  const seen = new Set();
+  const seen = new Map();
   const out = [];
   for (const w of FULL_WEEKS) {
     for (const r of w.t) {
       const key = normKey(r[1], r[2]);
       if (!seen.has(key)) {
-        seen.add(key);
-        out.push({ title: r[1], artist: r[2], key, normTitle: normStr(r[1]) });
+        const song = { title: r[1], artist: r[2], key, normTitle: normStr(r[1]), years: new Set() };
+        seen.set(key, song);
+        out.push(song);
       }
+      seen.get(key).years.add(w.y);
     }
   }
   return out;
@@ -601,7 +603,10 @@ function buildQuizRound() {
     const weekTitles = new Set(w.t.map(r => normStr(r[1])));
     const distractors = [];
     const chosenKeys = new Set([targetKey]);
-    for (const c of shuffle(SONG_POOL)) {
+    // 연대만 보고 걸러낼 수 없도록 같은 해·앞뒤 1년 곡을 먼저 쓰고, 모자랄 때만 먼 연도로 넓힌다.
+    const yearGap = c => Math.max(1, Math.min(...Array.from(c.years, y => Math.abs(y - w.y))));
+    const candidates = shuffle(SONG_POOL).map(c => ({ c, gap: yearGap(c) })).sort((a, b) => a.gap - b.gap);
+    for (const { c } of candidates) {
       if (weekKeys.has(c.key) || weekTitles.has(c.normTitle) || chosenKeys.has(c.key)) continue;
       chosenKeys.add(c.key);
       distractors.push({ title: c.title, artist: c.artist, ok: false });
@@ -818,30 +823,36 @@ async function fetchLeaderboard() {
   }
 }
 
+// 상위 목록만 내려받으므로, 등수는 서버에서 '나보다 앞선 기록 수'를 세어 구한다. 조회 실패 시 null.
+async function fetchMyRank(base, key, filter, me) {
+  const count = async (extra) => {
+    const res = await fetch(`${base}/rest/v1/quiz_scores?${filter}${extra}&select=id&limit=1`, { headers: { apikey: key, Prefer: "count=exact" } });
+    const n = parseInt((res.headers.get("content-range") || "").split("/")[1], 10);
+    if (!res.ok || Number.isNaN(n)) throw new Error("count_failed");
+    return n;
+  };
+  const tie = `score.eq.${me.score},avg_time`;
+  const ahead = [`score.gt.${me.score}`, `and(${tie}.lt.${me.avg_time})`];
+  if (me.id) ahead.push(`and(${tie}.eq.${me.avg_time},id.lt.${me.id})`);
+  try {
+    const [better, total] = await Promise.all([count(`&or=(${ahead.join(",")})`), count("")]);
+    return { rank: better + 1, total };
+  } catch (e) { return null; }
+}
 async function submitScore(name, sc, total, timeSum) {
   const avg = sc > 0 ? Math.min(99.99, timeSum / sc) : 99.99;
   if (GLOBAL_LEADERBOARD_CONFIG.enabled) {
-    try {
-      const { supabaseUrl: base, supabaseKey: key, gameId: gid } = GLOBAL_LEADERBOARD_CONFIG;
-      const res = await fetch(`${base}/rest/v1/quiz_scores`, {
-        method: "POST",
-        headers: { apikey: key, "Content-Type": "application/json", Prefer: "return=representation" },
-        body: JSON.stringify({ game_id: gid, name, level_id: 1, score: sc, total, correct_time_sum: Number(timeSum.toFixed(3)), avg_time: Number(avg.toFixed(3)) })
-      });
-      if (!res.ok) throw new Error("post_" + res.status);
-      const inserted = (await res.json())[0];
-      const board = await fetchLeaderboard();
-      const idx = (board.leaderboard || []).findIndex(x => x.id === inserted.id);
-      return { ok: true, rank: idx >= 0 ? idx + 1 : board.total_players, total_players: board.total_players };
-    } catch {
-      const local = JSON.parse(lsGet("gtt_local_board", "[]"));
-      const entry = { id: Date.now(), name, score: sc, total, avg_time: sc > 0 ? Number(avg.toFixed(2)) : null };
-      local.push(entry);
-      local.sort((a, b) => (b.score - a.score) || ((a.avg_time ?? 99.99) - (b.avg_time ?? 99.99)) || (a.id - b.id));
-      lsSet("gtt_local_board", JSON.stringify(local.slice(0, 50)));
-      renderRankRows("home-rank-table", local, 5); renderRankRows("res-rank-table", local, 10); setRankCount(local.length);
-      return { ok: true, rank: local.findIndex(x => x.id === entry.id) + 1, total_players: local.length };
-    }
+    const { supabaseUrl: base, supabaseKey: key, gameId: gid } = GLOBAL_LEADERBOARD_CONFIG;
+    const res = await fetch(`${base}/rest/v1/quiz_scores`, {
+      method: "POST",
+      headers: { apikey: key, "Content-Type": "application/json", Prefer: "return=representation" },
+      body: JSON.stringify({ game_id: gid, name, level_id: 1, score: sc, total, correct_time_sum: Number(timeSum.toFixed(3)), avg_time: Number(avg.toFixed(3)) })
+    });
+    if (!res.ok) throw new Error("post_" + res.status);
+    const inserted = (await res.json())[0];
+    await fetchLeaderboard();
+    const mine = await fetchMyRank(base, key, `game_id=eq.${gid}`, { score: sc, avg_time: Number(avg.toFixed(3)), id: inserted && inserted.id });
+    return { ok: true, rank: mine && mine.rank, total_players: mine && mine.total };
   }
   const data = await (await fetch("api/score", {
     method: "POST", headers: { "Content-Type": "application/json" },
@@ -858,10 +869,15 @@ document.getElementById("rank-form").addEventListener("submit", async (e) => {
   const raw = document.getElementById("rank-name-input").value.trim();
   const name = raw ? raw.slice(0, 12) : "AAA";
   lsSet("gtt_player_name", name);
-  const res = await submitScore(name, score, ROUND_SIZE, correctTimeSum);
-  document.getElementById("rank-form").classList.add("hidden");
   const banner = document.getElementById("rank-my-banner");
-  banner.textContent = `🎉 ${name}님, 누적 ${res.total_players}명 중 ${res.rank}등!`;
+  try {
+    const res = await submitScore(name, score, ROUND_SIZE, correctTimeSum);
+    document.getElementById("rank-form").classList.add("hidden");
+    banner.textContent = res.rank ? `🎉 ${name}님, 누적 ${res.total_players}명 중 ${res.rank}등!` : `🎉 ${name}님, 기록이 등록됐어요!`;
+  } catch {
+    banner.textContent = "⚠️ 랭킹 서버에 등록하지 못했어요. 잠시 후 다시 시도해 주세요.";
+    btn.disabled = false; btn.textContent = "다시 시도";
+  }
   banner.classList.remove("hidden");
 });
 
