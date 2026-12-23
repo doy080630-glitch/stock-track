@@ -402,7 +402,6 @@
   <!-- QUIZ VIEW -->
   <section id="view-quiz" class="hidden">
     <div class="topbar">
-      <button type="button" class="icon-btn" id="btn-back-home">← 목록</button>
       <div class="hud-pill" id="quiz-progress">1 / 10</div>
       <button type="button" class="icon-btn" id="btn-quiz-sound" aria-label="BGM 켜기/끄기">🔊</button>
     </div>
@@ -457,6 +456,7 @@
         <div style="font-family:'Jua',sans-serif;font-size:24px;" id="res-headline">클리어!</div>
         <div class="score-big" id="res-score">0 / 10</div>
         <div class="score-meta" id="res-meta">정답 평균 시간: -</div>
+      <div class="score-meta" id="res-cum" style="font-weight:800;"></div>
       </div>
 
       <div class="btn-stack">
@@ -509,6 +509,40 @@ let roundWords = [];
 let qIdx = 0;
 let triesLeft = MAX_TRIES;
 let score = 0;
+// 누적 점수(런) 상태: 레벨1부터 순서대로 쌓인 점수/문제수/정답시간
+let runScores = [], runTotals = [], runTimes = [];
+let cumScore = 0, cumTotal = 0, cumTime = 0;
+function saveRun() { try { lsSet("qc_run", JSON.stringify({scores: runScores, totals: runTotals, times: runTimes})); } catch (e) {} }
+function loadRun() {
+  try {
+    const r = JSON.parse(lsGet("qc_run", "null") || "null");
+    if (r && Array.isArray(r.scores)) { runScores = r.scores; runTotals = r.totals || []; runTimes = r.times || []; }
+  } catch (e) {}
+}
+loadRun();
+function runCumBefore(idx) { return runScores.slice(0, idx).reduce((a, b) => a + (Number(b) || 0), 0); }
+function prepareRunForStart(idx, keepRun) {
+  if (!keepRun && idx === 0) { runScores = []; runTotals = []; runTimes = []; }
+  else if (!keepRun && runScores.length < idx) {
+    // 앞 레벨 기록 없이 중간 레벨부터 시작: 건너뛴 레벨은 0점으로 두고 새 런 시작
+    runScores = Array(idx).fill(0); runTotals = Array(idx).fill(0); runTimes = Array(idx).fill(0);
+  }
+  // 재도전/다음 레벨/이어하기: 현재 레벨 이후 기록은 버리고 앞 레벨까지만 유지
+  runScores = runScores.slice(0, idx); runTotals = runTotals.slice(0, idx); runTimes = runTimes.slice(0, idx);
+  cumScore = runCumBefore(idx); cumTotal = runTotals.reduce((a, b) => a + (Number(b) || 0), 0); cumTime = runTimes.reduce((a, b) => a + (Number(b) || 0), 0);
+  saveRun();
+}
+function recordRunLevel(total) {
+  const idx = currentLevelIdx;
+  runScores = runScores.slice(0, idx); runTotals = runTotals.slice(0, idx); runTimes = runTimes.slice(0, idx);
+  runScores[idx] = score; runTotals[idx] = total; runTimes[idx] = correctTimeSum;
+  cumScore = runScores.reduce((a, b) => a + (Number(b) || 0), 0);
+  cumTotal = runTotals.reduce((a, b) => a + (Number(b) || 0), 0);
+  cumTime = runTimes.reduce((a, b) => a + (Number(b) || 0), 0);
+  saveRun();
+  return cumScore;
+}
+
 let correctTimeSum = 0;
 let qStartMs = 0;
 let timerInterval = null;
@@ -862,7 +896,8 @@ function renderHome() {
   showView("view-home");
 }
 
-function startLevel(idx) {
+function startLevel(idx, keepRun = false) {
+  prepareRunForStart(idx, keepRun);
   currentLevelIdx = idx;
   const lv = QUIZ_DATA.levels[idx];
   roundWords = shuffle(lv.words).slice(0, ROUND_SIZE);
@@ -890,7 +925,7 @@ function renderQuestion() {
 
   document.getElementById("quiz-progress").textContent = `${qIdx + 1} / ${ROUND_SIZE}`;
   document.getElementById("quiz-stage-label").textContent = `레벨 ${lv.id}`;
-  document.getElementById("quiz-score-pill").textContent = `${score}점`;
+  document.getElementById("quiz-score-pill").textContent = `누적 ${runCumBefore(currentLevelIdx) + score}점`;
   updateHearts();
 
   document.getElementById("q-category").textContent = `${catEmoji(item.category)} ${item.category}`;
@@ -968,7 +1003,7 @@ function finishQuestion(solved, label) {
     const elapsedSec = Math.max(0.01, (performance.now() - qStartMs) / 1000);
     score += 1;
     correctTimeSum += elapsedSec;
-    document.getElementById("quiz-score-pill").textContent = `${score}점`;
+    document.getElementById("quiz-score-pill").textContent = `누적 ${runCumBefore(currentLevelIdx) + score}점`;
     fb.className = "feedback-line ok";
     fb.textContent = `⭕ 정답! (${elapsedSec.toFixed(2)}초)`;
     triggerFx(true, "⭕ 정답!");
@@ -991,6 +1026,7 @@ function finishQuestion(solved, label) {
 }
 
 function showResult() {
+  recordRunLevel(ROUND_SIZE);
   const lv = QUIZ_DATA.levels[currentLevelIdx];
   const passed = score >= CLEAR_MIN;
   const isLast = currentLevelIdx >= QUIZ_DATA.levels.length - 1;
@@ -1007,6 +1043,7 @@ function showResult() {
 
   const avgText = score > 0 ? `${(correctTimeSum / score).toFixed(2)}초` : "-";
   document.getElementById("res-meta").textContent = `정답 평균 소요 시간: ${avgText}`;
+  document.getElementById("res-cum").textContent = `누적 점수 ${cumScore} / ${cumTotal}점 (레벨 1부터 합산)`;
 
   const nextBtn = document.getElementById("btn-next-level");
   if (passed && !isLast) {
@@ -1081,10 +1118,10 @@ document.getElementById("rank-form").addEventListener("submit", async (e) => {
   lsSet("qc_player_name", name);
   const lv = QUIZ_DATA.levels[currentLevelIdx];
   try {
-    const res = await submitScore(name, lv.id, score, ROUND_SIZE, correctTimeSum);
+    const res = await submitScore(name, lv.id, cumScore, cumTotal, cumTime);
     document.getElementById("rank-form").classList.add("hidden");
     const banner = document.getElementById("rank-my-banner");
-    banner.textContent = `🎉 ${name}님, 누적 ${res.total_players}명 중 ${res.rank}등으로 등록됐어요!`;
+    banner.textContent = `🎉 ${name}님, 누적 ${res.total_players}명 중 ${res.rank}등으로 등록됐어요! (누적 ${cumScore}점)`;
     banner.classList.remove("hidden");
   } catch {
     subBtn.disabled = false;
@@ -1095,10 +1132,9 @@ document.getElementById("rank-form").addEventListener("submit", async (e) => {
 document.getElementById("btn-sound").addEventListener("click", toggleSound);
 document.getElementById("btn-quiz-sound").addEventListener("click", toggleSound);
 document.getElementById("btn-res-sound").addEventListener("click", toggleSound);
-document.getElementById("btn-back-home").addEventListener("click", renderHome);
 document.getElementById("btn-res-home").addEventListener("click", renderHome);
-document.getElementById("btn-retry").addEventListener("click", () => startLevel(currentLevelIdx));
-document.getElementById("btn-next-level").addEventListener("click", () => startLevel(currentLevelIdx + 1));
+document.getElementById("btn-retry").addEventListener("click", () => startLevel(currentLevelIdx, true));
+document.getElementById("btn-next-level").addEventListener("click", () => startLevel(currentLevelIdx + 1, true));
 
 soundOn = lsGet("qc_sound", "1") !== "0";
 syncSoundIcons();
