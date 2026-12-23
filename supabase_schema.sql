@@ -26,3 +26,9 @@ create policy "Anyone can submit quiz scores"
 
 grant select, insert on public.quiz_scores to anon;
 grant usage, select on all sequences in schema public to anon;
+
+-- 레벨별 보드 분리용: 개별 레벨 기록은 level_id=1~5, 누적 기록은 level_id=0.
+-- start_level은 누적 기록이 몇 레벨부터 시작했는지 기록한다(없어도 코드는 폴백 동작).
+alter table public.quiz_scores add column if not exists start_level int;
+create index if not exists quiz_scores_board_idx
+  on public.quiz_scores (game_id, level_id, score desc, avg_time asc, id asc);

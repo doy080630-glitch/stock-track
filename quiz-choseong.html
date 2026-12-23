@@ -512,24 +512,29 @@ let triesLeft = MAX_TRIES;
 let score = 0;
 // 누적 점수(런) 상태: 레벨1부터 순서대로 쌓인 점수/문제수/정답시간
 let runScores = [], runTotals = [], runTimes = [];
+let runStartIdx = 0; // 이 런을 시작한 레벨 인덱스(0=레벨1)
+let runSubmitted = {}; // 이미 보드에 등록한 레벨 기록 서명(중복 등록 방지)
 let cumScore = 0, cumTotal = 0, cumTime = 0;
-function saveRun() { try { lsSet("qc_run", JSON.stringify({scores: runScores, totals: runTotals, times: runTimes})); } catch (e) {} }
+function saveRun() { try { lsSet("qc_run", JSON.stringify({scores: runScores, totals: runTotals, times: runTimes, startIdx: runStartIdx, submitted: runSubmitted})); } catch (e) {} }
 function loadRun() {
   try {
     const r = JSON.parse(lsGet("qc_run", "null") || "null");
-    if (r && Array.isArray(r.scores)) { runScores = r.scores; runTotals = r.totals || []; runTimes = r.times || []; }
+    if (r && Array.isArray(r.scores)) { runScores = r.scores; runTotals = r.totals || []; runTimes = r.times || []; runStartIdx = Number.isInteger(r.startIdx) ? r.startIdx : Math.max(0, runTotals.findIndex(t => Number(t) > 0)); runSubmitted = (r.submitted && typeof r.submitted === "object") ? r.submitted : {}; }
   } catch (e) {}
 }
 loadRun();
 function runCumBefore(idx) { return runScores.slice(0, idx).reduce((a, b) => a + (Number(b) || 0), 0); }
 function prepareRunForStart(idx, keepRun) {
-  if (!keepRun && idx === 0) { runScores = []; runTotals = []; runTimes = []; }
+  if (!keepRun && idx === 0) { runScores = []; runTotals = []; runTimes = []; runStartIdx = 0; }
   else if (!keepRun && runScores.length < idx) {
     // 앞 레벨 기록 없이 중간 레벨부터 시작: 건너뛴 레벨은 0점으로 두고 새 런 시작
     runScores = Array(idx).fill(0); runTotals = Array(idx).fill(0); runTimes = Array(idx).fill(0);
+    runStartIdx = idx;
   }
+  else if (!keepRun && runStartIdx > idx) { runStartIdx = idx; } // 시작 레벨보다 앞 레벨을 고르면 그 레벨부터 새 런으로 본다
   // 재도전/다음 레벨/이어하기: 현재 레벨 이후 기록은 버리고 앞 레벨까지만 유지
   runScores = runScores.slice(0, idx); runTotals = runTotals.slice(0, idx); runTimes = runTimes.slice(0, idx);
+  Object.keys(runSubmitted).forEach(k => { if (Number(k) >= idx) delete runSubmitted[k]; });
   cumScore = runCumBefore(idx); cumTotal = runTotals.reduce((a, b) => a + (Number(b) || 0), 0); cumTime = runTimes.reduce((a, b) => a + (Number(b) || 0), 0);
   saveRun();
 }
@@ -747,10 +752,51 @@ function triggerFx(ok, labelText) {
   }
 }
 
+
+// 레벨별 랭킹 보드 분리: 0=누적 보드, 1~5=개별 레벨 보드
+let rankFilterBoard = 0;
+function rowBoardLevel(r) {
+  const lv = Number(r && r.level_id), tot = Number(r && r.total);
+  if (lv === 0) return 0; // 누적 총점 기록
+  // 개별 레벨 기록은 한 레벨 분량(10문제)만 담긴다. total이 그보다 크면 누적 기록으로 본다.
+  if (lv >= 1 && lv <= 5 && tot > 0 && tot <= 10) return lv;
+  return 0; // 옛 누적/단일 기록은 누적 보드에만 표시
+}
+function filteredBoard(rows) {
+  const all = (rows || []).slice().sort((a, b) => (b.score - a.score) || ((a.avg_time ?? 99.99) - (b.avg_time ?? 99.99)) || ((a.id || 0) - (b.id || 0)));
+  const sel = all.filter(r => rowBoardLevel(r) === rankFilterBoard);
+  return sel.map((r, i) => ({ ...r, rank: i + 1 }));
+}
+function boardLabel(v) { return v === 0 ? "누적" : "레벨" + v; }
+function renderRankTabs() {
+  ["home-rank-table", "res-rank-table"].forEach(cid => {
+    const table = document.getElementById(cid);
+    if (!table || !table.parentNode) return;
+    let tabs = document.getElementById(cid + "-tabs");
+    if (!tabs) {
+      tabs = document.createElement("div");
+      tabs.id = cid + "-tabs";
+      tabs.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;";
+      table.parentNode.insertBefore(tabs, table);
+    }
+    tabs.innerHTML = [0, 1, 2, 3, 4, 5].map(v =>
+      `<button type="button" data-rank-board="${v}" style="padding:5px 10px;border-radius:999px;border:1.5px solid #CBD5E1;font-size:12px;font-weight:800;cursor:pointer;background:${rankFilterBoard === v ? "#0F172A" : "#FFFFFF"};color:${rankFilterBoard === v ? "#FFFFFF" : "#0F172A"};">${boardLabel(v)}</button>`
+    ).join("");
+    tabs.querySelectorAll("[data-rank-board]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        rankFilterBoard = Number(btn.getAttribute("data-rank-board")) || 0;
+        renderRankTabs();
+        if (typeof refreshRankTables === "function") refreshRankTables();
+      });
+    });
+  });
+}
+
 function renderRankRows(containerId, rows, limit = 5) {
   const el = document.getElementById(containerId);
   if (!el) return;
-  const list = (rows || []).slice(0, limit);
+  renderRankTabs();
+  const list = filteredBoard(rows).slice(0, limit);
   if (!list.length) {
     el.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:13px;font-weight:700;padding:10px 0;">아직 등록된 기록이 없어요. 첫 1등의 주인공이 되어 보세요!</div>`;
     return;
@@ -761,12 +807,16 @@ function renderRankRows(containerId, rows, limit = 5) {
     const safeName = String(r.name || "AAA").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     return `<div class="rank-row">
       <div class="rank-pos">${medal}</div>
-      <div>${safeName} <span style="color:var(--muted);font-size:11px;">Lv.${r.level_id || 1}</span></div>
+      <div>${safeName} <span style="color:var(--muted);font-size:11px;">${boardLabel(rowBoardLevel(r))}</span></div>
       <div class="rank-stat">${r.score}점 · ${t}</div>
     </div>`;
   }).join("");
 }
 
+function refreshRankTables() {
+  renderRankRows("home-rank-table", leaderboardCache.leaderboard, 5);
+  renderRankRows("res-rank-table", leaderboardCache.leaderboard, 10);
+}
 function updateRankCountLabels(total) {
   const txt = `누적 ${total || 0}명`;
   const h = document.getElementById("home-rank-count");
@@ -781,8 +831,9 @@ async function fetchLeaderboard() {
       const base = GLOBAL_LEADERBOARD_CONFIG.supabaseUrl;
       const key = GLOBAL_LEADERBOARD_CONFIG.supabaseKey;
       const gid = GLOBAL_LEADERBOARD_CONFIG.gameId;
-      const url = `${base}/rest/v1/quiz_scores?game_id=eq.${gid}&select=id,name,level_id,score,total,avg_time&order=score.desc,avg_time.asc,id.asc&limit=50`;
-      const res = await fetch(url, { headers: { apikey: key, Prefer: "count=exact" } });
+      const url = `${base}/rest/v1/quiz_scores?game_id=eq.${gid}&select=id,name,level_id,start_level,score,total,avg_time&order=score.desc,avg_time.asc,id.asc&limit=250`;
+      let res = await fetch(url, { headers: { apikey: key, Prefer: "count=exact" } });
+      if (!res.ok) res = await fetch(url.replace("start_level,", ""), { headers: { apikey: key, Prefer: "count=exact" } });
       if (!res.ok) throw new Error("supa_" + res.status);
       const rows = await res.json();
       const cr = res.headers.get("content-range") || "";
@@ -821,40 +872,69 @@ async function fetchLeaderboard() {
 }
 
 async function submitScore(name, levelId, sc, total, timeSum) {
-  const avg = sc > 0 ? Math.min(99.99, timeSum / sc) : 99.99;
+  // 완료한 각 레벨은 해당 레벨 보드(level_id=레벨), 런 종료(최종/탈락) 시 누적 보드(level_id=0)도 함께 등록
+  const passed = score >= CLEAR_MIN;
+  const isLast = currentLevelIdx >= QUIZ_DATA.levels.length - 1;
+  const entries = [];
+  for (let i = 0; i <= currentLevelIdx; i++) {
+    if (!(runTotals[i] > 0)) continue;
+    const sig = `${runScores[i]}/${runTotals[i]}/${Number(runTimes[i] || 0).toFixed(3)}`;
+    if (runSubmitted[i] === sig) continue;
+    entries.push({ key: i, level_id: i + 1, start_level: i + 1, score: runScores[i], total: runTotals[i],
+      correct_time_sum: Number(Number(runTimes[i] || 0).toFixed(3)),
+      avg_time: runScores[i] > 0 ? Number((runTimes[i] / runScores[i]).toFixed(3)) : 99.99, sig });
+  }
+  if (isLast || !passed) {
+    const sig = `cum/${cumScore}/${cumTotal}/${cumTime.toFixed(3)}`;
+    if (runSubmitted.cum !== sig) entries.push({ key: "cum", level_id: 0, start_level: runStartIdx + 1,
+      score: cumScore, total: cumTotal, correct_time_sum: Number(cumTime.toFixed(3)),
+      avg_time: cumScore > 0 ? Number((cumTime / cumScore).toFixed(3)) : 99.99, sig });
+  }
+  rankFilterBoard = levelId;
   if (GLOBAL_LEADERBOARD_CONFIG.enabled) {
     const base = GLOBAL_LEADERBOARD_CONFIG.supabaseUrl;
     const key = GLOBAL_LEADERBOARD_CONFIG.supabaseKey;
     const gid = GLOBAL_LEADERBOARD_CONFIG.gameId;
     try {
-      const res = await fetch(`${base}/rest/v1/quiz_scores`, {
-        method: "POST",
-        headers: {
-          apikey: key,
-          "Content-Type": "application/json",
-          Prefer: "return=representation"
-        },
-        body: JSON.stringify({
-          game_id: gid, name, level_id: levelId,
-          score: sc, total, correct_time_sum: Number(timeSum.toFixed(3)),
-          avg_time: Number(avg.toFixed(3))
-        })
-      });
-      if (!res.ok) throw new Error("post_" + res.status);
-      const inserted = (await res.json())[0];
+      let myId = null;
+      for (const e of entries) {
+        const payload = { game_id: gid, name, level_id: e.level_id, start_level: e.start_level,
+          score: e.score, total: e.total, correct_time_sum: e.correct_time_sum, avg_time: e.avg_time };
+        const post = (body) => fetch(`${base}/rest/v1/quiz_scores`, {
+          method: "POST",
+          headers: { apikey: key, "Content-Type": "application/json", Prefer: "return=representation" },
+          body: JSON.stringify(body)
+        });
+        let res = await post(payload);
+        if (!res.ok) { const { start_level, ...rest } = payload; res = await post(rest); }
+        if (!res.ok) throw new Error("post_" + res.status);
+        const inserted = (await res.json())[0];
+        if (e.level_id === levelId) myId = inserted && inserted.id;
+        runSubmitted[e.key] = e.sig;
+      }
+      saveRun();
       const board = await fetchLeaderboard();
-      const idx = (board.leaderboard || []).findIndex(x => x.id === inserted.id);
-      return { ok: true, rank: idx >= 0 ? idx + 1 : board.total_players, total_players: board.total_players, leaderboard: board.leaderboard };
+      const levelBoard = filteredBoard(board.leaderboard);
+      const idx = levelBoard.findIndex(x => x.id === myId);
+      return { ok: true, rank: idx >= 0 ? idx + 1 : levelBoard.length, total_players: levelBoard.length, leaderboard: board.leaderboard };
     } catch {
       const local = JSON.parse(lsGet("qc_local_board", "[]"));
-      const entry = { id: Date.now(), name, level_id: levelId, score: sc, total, avg_time: sc > 0 ? Number(avg.toFixed(2)) : null };
-      local.push(entry);
-      local.sort((a, b) => (b.score - a.score) || ((a.avg_time ?? 99.99) - (b.avg_time ?? 99.99)) || (a.id - b.id));
-      lsSet("qc_local_board", JSON.stringify(local.slice(0, 50)));
+      let myId = null;
+      entries.forEach((e, i) => {
+        const entry = { id: Date.now() + i, name, level_id: e.level_id, start_level: e.start_level,
+          score: e.score, total: e.total, avg_time: e.score > 0 ? e.avg_time : null };
+        local.push(entry);
+        if (e.level_id === levelId) myId = entry.id;
+        runSubmitted[e.key] = e.sig;
+      });
+      saveRun();
+      lsSet("qc_local_board", JSON.stringify(local.slice(-250)));
+      leaderboardCache = { total_players: local.length, leaderboard: local };
       renderRankRows("home-rank-table", local, 5);
       renderRankRows("res-rank-table", local, 10);
       updateRankCountLabels(local.length);
-      return { ok: true, rank: local.findIndex(x => x.id === entry.id) + 1, total_players: local.length, leaderboard: local, localFallback: true };
+      const levelBoard = filteredBoard(local);
+      return { ok: true, rank: levelBoard.findIndex(x => x.id === myId) + 1, total_players: levelBoard.length, leaderboard: local, localFallback: true };
     }
   }
   const res = await fetch("api/score", {
@@ -1056,7 +1136,8 @@ function showResult() {
 
   // 1~4단계 통과 시에는 다음 레벨로 직행하도록 숨김 / 50% 미만 탈락 또는 최종 5단계는 랭킹 등록창 표시!
   const resRankBox = document.getElementById("res-rank-box");
-  resRankBox.classList.toggle("hidden", passed && !isLast);
+  resRankBox.classList.remove("hidden"); // 레벨 완료마다 해당 레벨 보드 등록 가능
+  rankFilterBoard = QUIZ_DATA.levels[currentLevelIdx].id;
 
   const savedName = lsGet("qc_player_name", "");
   document.getElementById("rank-name-input").value = savedName;
@@ -1122,7 +1203,7 @@ document.getElementById("rank-form").addEventListener("submit", async (e) => {
     const res = await submitScore(name, lv.id, cumScore, cumTotal, cumTime);
     document.getElementById("rank-form").classList.add("hidden");
     const banner = document.getElementById("rank-my-banner");
-    banner.textContent = `🎉 ${name}님, 누적 ${res.total_players}명 중 ${res.rank}등으로 등록됐어요! (누적 ${cumScore}점)`;
+    banner.textContent = `🎉 ${name}님, 레벨${lv.id} 보드 ${res.total_players}명 중 ${res.rank}등으로 등록됐어요! (레벨 ${score}점 · 누적 ${cumScore}점)`;
     banner.classList.remove("hidden");
   } catch {
     subBtn.disabled = false;
