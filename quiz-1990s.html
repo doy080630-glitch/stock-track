@@ -990,8 +990,8 @@ html, body {
 window.GLOBAL_LEADERBOARD_CONFIG = {
   // 배포 시 아래 2줄에 Supabase 프로젝트 URL / anon key를 넣으면 전 세계 실시간 통합 랭킹이 켜집니다.
   // (비워 두면 테스트용으로 브라우저 localStorage 보드에 저장됩니다.)
-  SUPABASE_URL: "",
-  SUPABASE_ANON_KEY: "",
+  SUPABASE_URL: "https://goodjozlcaatoeferuna.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_Uiqe0cnmZiH6hkCgIduuZw_EBeCefO9",
   TABLE: "quiz_scores"
 };
 </script>
@@ -1235,7 +1235,7 @@ async function fetchGlobalBoard() {
     const base = cfg.SUPABASE_URL.replace(/\/$/, "");
     const url = `${base}/rest/v1/${cfg.TABLE}?game_id=eq.${GAME_ID}&select=id,name,level_id,score,total,avg_time&order=score.desc,avg_time.asc,id.asc&limit=50`;
     const res = await fetch(url, {
-      headers: { apikey: cfg.SUPABASE_ANON_KEY, Authorization: `Bearer ${cfg.SUPABASE_ANON_KEY}` }
+      headers: { apikey: cfg.SUPABASE_ANON_KEY }
     });
     if (!res.ok) throw new Error("board_fetch_failed");
     const rows = await res.json();
@@ -1787,7 +1787,6 @@ document.getElementById("btn-submit-rank").addEventListener("click", async () =>
         headers: {
           "Content-Type": "application/json",
           "apikey": cfg.SUPABASE_ANON_KEY,
-          "Authorization": `Bearer ${cfg.SUPABASE_ANON_KEY}`,
           "Prefer": "return=representation"
         },
         body: JSON.stringify({
