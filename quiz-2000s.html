@@ -932,28 +932,6 @@ window.GLOBAL_LEADERBOARD_CONFIG = {
       </div>
     </header>
 
-    <div class="hero-stats">
-      <div>
-        <div class="stat-val" id="stat-cleared">0 / 5</div>
-        <div class="stat-lbl">클리어</div>
-      </div>
-      <div>
-        <div class="stat-val" id="stat-stars">0 / 15</div>
-        <div class="stat-lbl">획득 별</div>
-      </div>
-      <div>
-        <div class="stat-val" id="stat-combo">0</div>
-        <div class="stat-lbl">최고 콤보</div>
-      </div>
-      <div>
-        <div class="stat-val" id="stat-pts">0</div>
-        <div class="stat-lbl">최고 점수</div>
-      </div>
-      <div class="progress-track">
-        <div class="progress-fill" id="overall-bar"></div>
-      </div>
-    </div>
-
     <div id="grand-banner" class="grand-banner hidden">
       <strong>🏆 뉴밀레니엄 넌센스 챔피언!</strong>
       <span>레벨 1~5 올 클리어! 만점 별 15개와 최고 점수에 도전해 보세요.</span>
@@ -1513,11 +1491,6 @@ function renderHome() {
     grid.appendChild(btn);
   });
 
-  document.getElementById("stat-cleared").textContent = `${clearedCount} / ${QUIZ_DATA.levels.length}`;
-  document.getElementById("stat-stars").textContent = `${totalStars} / ${QUIZ_DATA.levels.length * 3}`;
-  document.getElementById("stat-combo").textContent = lsGet("q00_best_combo", "0");
-  document.getElementById("stat-pts").textContent = totalPts.toLocaleString();
-  document.getElementById("overall-bar").style.width = `${(clearedCount / QUIZ_DATA.levels.length) * 100}%`;
   document.getElementById("grand-banner").classList.toggle("hidden", clearedCount < QUIZ_DATA.levels.length);
 
   updateHomeRankCard();
