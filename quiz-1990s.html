@@ -1025,7 +1025,7 @@ window.GLOBAL_LEADERBOARD_CONFIG = {
 
     <div class="stage-grid" id="stage-grid"></div>
 
-    <p class="note-line">한 레벨에서 <strong>5문제 이상(정답률 50%)</strong> 맞히면 다음 레벨이 열려요! (9개 이상 ★★★)</p>
+    <p class="note-line">한 레벨에서 <strong>6문제 이상(정답률 50%)</strong> 맞히면 다음 레벨이 열려요! (10개 이상 ★★★)</p>
 
         <div class="rank-home-card">
       <div class="rank-title">
@@ -1041,7 +1041,7 @@ window.GLOBAL_LEADERBOARD_CONFIG = {
     <div class="quiz-hud">
       <button type="button" class="icon-btn" id="btn-back-home">← 목록</button>
       <button type="button" class="icon-btn" id="btn-quiz-sound" title="BGM 켜기/끄기">🔊</button>
-      <span class="hud-pill" id="hud-progress">1 / 10</span>
+      <span class="hud-pill" id="hud-progress">1 / 12</span>
       <span class="hud-pill" id="hud-score">정답 0</span>
       <span class="hud-pill combo hidden" id="hud-combo">2연속!</span>
     </div>
@@ -1123,7 +1123,7 @@ window.GLOBAL_LEADERBOARD_CONFIG = {
 
 <script>
 const QUIZ_DATA = {"levels": [{"id": 1, "title": "레벨 1 · 쉬워요", "desc": "누구나 바로 맞히는 90년대 국민 넌센스 퀴즈", "questions": [{"q": "개미네 집 주소는?", "choices": ["땅속 십 리 길 개미굴", "허리도 가늘군 만지면 부러지리", "작은 언덕 위 개미집", "기어가다 쉬어 가는 길"], "answer": 1, "hint": "개미의 '허리'를 만지면 어떻게 될까요?", "explain": "개미 허리를 만지면 부러진다는 말장난이에요."}, {"q": "별 중에 가장 슬픈 별은?", "choices": ["샛별", "북극성", "이별", "별똥별"], "answer": 2, "hint": "만나다가 헤어지는 그 순간이에요.", "explain": "헤어지는 슬픔을 뜻하는 '이별'이 별처럼 들려서요."}, {"q": "진짜 새의 이름은 무엇일까요?", "choices": ["까치", "참새", "제비", "비둘기"], "answer": 1, "hint": "'진짜'는 '참'이라고도 해요.", "explain": "'진짜'라는 뜻의 '참'에 새를 붙여 '참새'가 됐어요."}, {"q": "세상에서 가장 뜨거운 바다는 어디일까요?", "choices": ["동해", "홍해", "지중해", "열바다"], "answer": 3, "hint": "뜨거울 때 '열'이 나죠.", "explain": "'열(熱)'이 나는 바다라서 '열바다'예요."}, {"q": "세상에서 가장 추운 바다는 어디일까요?", "choices": ["썰렁해", "서해", "남해", "카리브해"], "answer": 0, "hint": "추운 농담을 들으면 듣는 사람이 하는 말이에요.", "explain": "추워서 하는 말 '썰렁해'가 바다 이름이 됐어요."}, {"q": "세상에서 제일 더러운 집은?", "choices": ["허름한 집", "똥집", "개미집", "고물상 집"], "answer": 1, "hint": "더러운 것 하면 '똥'이 빠지지 않죠.", "explain": "'똥'이 있는 집이라서 '똥집'이에요."}, {"q": "세상에서 제일 맛있는 집은?", "choices": ["닭똥집", "부엌집", "만둣집", "떡볶이집"], "answer": 0, "hint": "닭의 똥집은 씹는 맛이 일품이래요.", "explain": "'똥집'이 아니라 닭의 근육 부위 '닭똥집'이라서 맛있다는 말장난이에요."}, {"q": "여자가 가장 좋아하는 집은?", "choices": ["그림집", "동화집", "시집", "웃음집"], "answer": 2, "hint": "결혼해서 가는 집이에요.", "explain": "결혼해서 가는 '시집'이 시를 모은 책 '시집'과 똑같이 들려요."}, {"q": "중학생과 고등학생이 타는 차는?", "choices": ["경차", "중고차", "학원차", "통학버스"], "answer": 1, "hint": "중학교와 고등학교를 줄여서 뭐라고 하죠?", "explain": "중학교와 고등학교, 줄여서 '중고'라서 '중고차'예요."}, {"q": "왕이 넘어지면 뭐가 될까요?", "choices": ["킹콩", "장군", "대왕", "거북이"], "answer": 0, "hint": "왕은 영어로 '킹', 넘어질 때 나는 소리는 '쿵'.", "explain": "'킹'이 '쿵' 하고 넘어져서 '킹콩'이 됐어요."}, {"q": "붉은 길에 동전 하나가 떨어져 있다. 그 동전의 이름은?", "choices": ["십원짜리", "일원 동전", "은화 한 닢", "홍길동전"], "answer": 3, "hint": "'붉은 길'은 '홍길', 거기 떨어진 동전은 '전'.", "explain": "'홍길'(붉은 길)에 동전의 '전'을 붙여 '홍길동전'이 됐어요."}, {"q": "금은 금인데 도둑고양이에게 가장 어울리는 금은?", "choices": ["쇠금", "야금야금", "황금", "자물쇠"], "answer": 1, "hint": "도둑고양이가 몰래 먹는 모양이에요.", "explain": "도둑고양이가 '야금야금' 훔쳐 먹는 모습을 '금'에 빗댔어요."}, {"q": "타기만 해도 속이 안 좋아지는 배는?", "choices": ["거북선", "잠수함", "돛단배", "유람선"], "answer": 0, "hint": "배 이름에 '거북'이 들어가요.", "explain": "'타면 속이 거북하다'는 말장난으로 '거북선'이에요."}, {"q": "사람들을 다 일어나게 하는 숫자는?", "choices": ["하나", "셋", "넷", "다섯"], "answer": 3, "hint": "'다 서!' 하고 소리쳐 보세요.", "explain": "'다섯'은 '다 서'처럼 들려서 사람들이 다 일어나요."}, {"q": "송해가 목욕을 하면?", "choices": ["뽀송뽀송해", "촉촉해", "개운해", "따끈해"], "answer": 0, "hint": "송해의 이름과 비슷한 말이에요.", "explain": "'송해'와 비슷한 소리인 '뽀송뽀송해'가 돼요."}, {"q": "우리가 잠잘 때 늘 곁에 있는 개는?", "choices": ["안개", "지우개", "찌개", "베개"], "answer": 3, "hint": "머리 밑에 두는 거예요.", "explain": "머리를 '베'는 '개'라서 '베개'예요."}, {"q": "고개를 숙이고 눈물 흘리는 것은?", "choices": ["빗방울", "수도꼭지", "양초", "주전자"], "answer": 1, "hint": "물이 뚝뚝 떨어져요.", "explain": "고개 숙여 물을 흘리는 '수도꼭지'를 빗댄 말장난이에요."}, {"q": "계절에 관계없이 사시사철 피는 꽃은?", "choices": ["웃음꽃", "목화", "해바라기", "진달래"], "answer": 0, "hint": "웃으면 얼굴에 피는 거예요.", "explain": "웃을 때 얼굴에 피는 '웃음꽃'이래요."}, {"q": "작아도 크다고 하는 나무는?", "choices": ["소나무", "느티나무", "대나무", "단풍나무"], "answer": 2, "hint": "'작아도 크다'고 해요.", "explain": "'작아도 크다'는 말이 붙어 '대나무'가 됐어요."}, {"q": "소고기가 없는 나라는?", "choices": ["소고기전골", "소고기무국", "소고기국밥", "소고기구이"], "answer": 1, "hint": "'무(無)'와 '국(國)'을 붙여요.", "explain": "소고기가 '무(없을 무)'한 '국(國)'이라서 '소고기무국'이에요."}, {"q": "싸움을 가장 좋아하는 나라는?", "choices": ["한국", "일본", "미국", "칠레"], "answer": 3, "hint": "'칠해!' 하고 달려들어요.", "explain": "싸우자고 '칠래?' 하는 나라라서 '칠레'예요."}, {"q": "말은 말인데 타지 못하는 말은?", "choices": ["양말", "주말", "거짓말", "참말"], "answer": 2, "hint": "거짓으로 하는 말이에요.", "explain": "동물 '말'이 아니라 거짓을 꾸민 '말'이라서 '거짓말'이에요."}, {"q": "사람이 먹을 수 있는 제비는?", "choices": ["제비집", "참제비", "제비다리", "수제비"], "answer": 3, "hint": "국에 넣어 먹는 거예요.", "explain": "하늘을 나는 제비가 아니라 먹는 '수제비'예요."}, {"q": "누구나 즐겁게 웃으며 읽는 글은?", "choices": ["일기장", "신문", "광고문", "싱글벙글"], "answer": 3, "hint": "'싱글'과 '벙글'이 들어가요.", "explain": "읽으면 '싱글벙글' 웃게 된다는 말장난이에요."}, {"q": "떡 중에 가장 빨리 먹는 떡은?", "choices": ["헐레벌떡", "인절미", "호떡", "시루떡"], "answer": 0, "hint": "숨이 차게 서두르는 모양이에요.", "explain": "'헐레벌떡' 끝에 '떡'이 들어 있어서요."}, {"q": "간장은 간장인데 먹을 수 없는 간장은?", "choices": ["진간장", "조선간장", "애간장", "양조간장"], "answer": 2, "hint": "애를 태우면 타는 거예요.", "explain": "먹는 간장이 아니라 속을 태우는 '애간장'이에요."}, {"q": "사람이 즐겨 먹는 피는?", "choices": ["드라큘라", "절피", "커피", "학피"], "answer": 2, "hint": "마시는 음료예요.", "explain": "피부색이 아니라 마시는 '커피'의 '피'예요."}, {"q": "피자가 웃으면?", "choices": ["피자헛", "피자집", "피자빵", "피자마루"], "answer": 0, "hint": "'헛!' 하고 웃어요.", "explain": "피자가 '헛' 웃으면 '피자헛'이 돼요."}, {"q": "개근하는 학생이 가장 많은 대학은?", "choices": ["빙하시대", "가야대", "졸업대", "아차산"], "answer": 1, "hint": "'가야 대'학교.", "explain": "개근하려면 '가야 대(학)'라서 '가야대'예요."}, {"q": "사람의 몸에서도 만들어질 수 있는 기름은?", "choices": ["식용유", "들기름", "개기름", "미싱오일"], "answer": 2, "hint": "피부에 나는 게 있어요.", "explain": "얼굴에 나는 '개기름'이 사람 몸에서 나온다고 해서요."}, {"q": "자기들만 옳다는 사람들만 사는 집은?", "choices": ["고집", "빈집", "행복집", "시집"], "answer": 0, "hint": "'고'쳐지지 않는 '집'이에요.", "explain": "자기 고집만 부리는 사람이 사는 집이라서 '고집'이에요."}, {"q": "아주 오래전에 만든 다리를 무엇이라고 부를까요?", "choices": ["징검다리", "육교", "구닥다리", "나무다리"], "answer": 2, "hint": "낡은 물건을 이르는 말이에요.", "explain": "'구닥다리' 끝에 '다리'가 들어 있어요."}, {"q": "암탉은 어느 지에서 시집왔을까요?", "choices": ["병아리집", "닭장", "꼬꼬댁", "장충단"], "answer": 2, "hint": "암탉 우는 소리를 들어 보세요.", "explain": "암탉이 우는 소리 '꼬꼬댁'이 지명처럼 들려요."}, {"q": "아홉 명의 자식을 세 글자로 줄이면?", "choices": ["아홉명", "자식들", "구명이", "아이구"], "answer": 3, "hint": "자식이 아홉이면 놀라서 하는 말.", "explain": "자식 아홉이라서 '아이구' 하고 탄식하게 돼요."}, {"q": "가장 비싼 새는?", "choices": ["참새", "까치", "제비", "백조"], "answer": 3, "hint": "100조 원이래요.", "explain": "100조나 되는 비싼 새라서 '백조'예요."}, {"q": "이 더하기 이는?", "choices": ["두 이", "덧니", "쌍니", "이빨"], "answer": 1, "hint": "이가 두 개 붙었어요.", "explain": "이(2) 더하기 이(이)는 '덧니'가 돼요."}]}, {"id": 2, "title": "레벨 2 · 어때요", "desc": "한 번 더 읽으면 아하, 교실에서 자주 듣던 말장난", "questions": [{"q": "고기 먹을 때마다 따라오는 개는?", "choices": ["앞니", "숟가락", "이쑤시개", "냅킨"], "answer": 2, "hint": "고기를 먹고 나면 이를 쑤시죠.", "explain": "고기 먹은 뒤 이를 쑤시는 '이쑤시개'에 '개'가 들어 있어요."}, {"q": "사람의 몸무게가 가장 많이 나갈 때는?", "choices": ["겨울철", "철들 때", "여름철", "장마철"], "answer": 1, "hint": "'철이 들 때'와 '무게가 나갈 때'를 겹쳐 놓았어요.", "explain": "몸에 '철(무쇠)'이 들 때 가장 무거워진다는 말장난이에요."}, {"q": "서울시민 모두가 동시에 외치면 무슨 말이 될까요?", "choices": ["서울 만세", "만인의 외침", "천만의 말씀", "백만 불빛"], "answer": 2, "hint": "서울시민이 약 천만 명이라고 해요.", "explain": "천만 명이 한꺼번에 하는 말이라서 '천만의 말씀'이에요."}, {"q": "\"도둑이 도둑질하러 가는 걸음걸이\"를 4자로 줄이면?", "choices": ["어슬렁어슬렁", "살금살금", "성큼성큼", "털레털레"], "answer": 3, "hint": "'털'은 훔친다는 뜻도 있어요.", "explain": "훔칠 것을 찾아 '털레털레' 걷는다는 말장난이에요."}, {"q": "\"개가 사람을 가르친다\"를 4자로 줄이면?", "choices": ["개의 교실", "개인지도", "멍멍 선생", "개 학원"], "answer": 1, "hint": "'개가' 사람을 '인도'한다고 해 보세요.", "explain": "'개가 인도한다'가 '개인 지도'와 똑같이 들려요."}, {"q": "소금을 죽이면 무엇이 될까요?", "choices": ["죽염", "소금물", "천일염", "양념"], "answer": 0, "hint": "'죽인 소금'을 줄여 보세요.", "explain": "'죽인 소금'을 줄인 말이 '죽염'이에요."}, {"q": "아몬드가 죽으면?", "choices": ["아몬드유", "묘비석", "견과류", "다이아몬드"], "answer": 3, "hint": "영어로 'die'는 죽는다는 뜻이에요.", "explain": "아몬드가 '다이(die)' 하면 '다이아몬드'가 돼요."}, {"q": "양초 곽에 양초가 꽉 차 있을 때를 세 자로 줄이면?", "choices": ["초가득", "만원초", "초꽉차", "초만원"], "answer": 3, "hint": "양초가 '만원(가득)'이에요.", "explain": "양초(초)가 가득 차 '만원'이라서 '초만원'이 됐어요."}, {"q": "서로 진짜라고 우기는 신은?", "choices": ["천신만고", "옥신각신", "귀신싸움", "신신당부"], "answer": 1, "hint": "옥신과 각신이 서로 우긴다고 생각해 보세요.", "explain": "'옥신'과 '각신'이 서로 진짜라고 우긴다는 말장난이에요."}, {"q": "쥐가 네 마리 모이면 무엇이 될까요?", "choices": ["쥐고기", "고양이 밥", "쥐포", "쥐떼"], "answer": 2, "hint": "쥐 네 마리를 세어 보면 '쥐포'.", "explain": "쥐가 네 마리면 '쥐포'가 된다는 순전한 말장난이에요."}, {"q": "도둑이 가장 싫어하는 아이스크림은?", "choices": ["돼지바", "누가바", "보석바", "비비빅"], "answer": 1, "hint": "도둑이 들키면 누가 뭐라고 외칠까요?", "explain": "'누가 봐!' 하고 소리치는 '누가바'라서 도둑이 싫어해요."}, {"q": "문을 두드리는 여자는?", "choices": ["수다스러운 여자", "예의 바른 여자", "똑똑한 여자", "조용한 여자"], "answer": 2, "hint": "문을 두드리는 소리는 '똑똑'.", "explain": "문을 '똑똑' 두드리니까 '똑똑한 여자'래요."}, {"q": "불이 두 개 있으면?", "choices": ["이불", "삼불", "화재", "용광로"], "answer": 0, "hint": "숫자 '이(2)'와 '불'이에요.", "explain": "'이(2)'와 '불'을 붙여 '이불'이 됐어요."}, {"q": "무가 눈물을 흘리면?", "choices": ["물컹물컹", "무뚝뚝", "울보무", "무우"], "answer": 1, "hint": "'무'가 '뚝뚝' 흘려요.", "explain": "무가 눈물을 '뚝뚝' 흘리면 '무뚝뚝'이 돼요."}, {"q": "볼일을 보고 나온 물고기는?", "choices": ["갈치", "꽁치", "일본어", "금붕어"], "answer": 2, "hint": "볼일 본 '어(물고기)'예요.", "explain": "일을 보고 나온 물고기라서 '일본어'예요."}, {"q": "원숭이를 불에 구우면?", "choices": ["원숭이구이", "구운몽", "숯불원숭이", "구이"], "answer": 1, "hint": "옛 소설 제목처럼 들려요.", "explain": "원숭이를 '구우면' 옛 소설 '구운몽'이 돼요."}, {"q": "맨날 사과만 하는 동물은?", "choices": ["다람쥐", "오소리", "고양이", "고슴도치"], "answer": 1, "hint": "영어로 'Oh, sorry'.", "explain": "'오, 쏘리'가 '오소리'처럼 들려요."}, {"q": "고양이를 무서워하지 않는 쥐는?", "choices": ["박쥐", "햄스터", "다람쥐", "토끼"], "answer": 0, "hint": "날아다니는 '쥐'예요.", "explain": "박쥐는 쥐가 아니라서 고양이를 무서워하지 않아요."}, {"q": "네 마리의 개가 절을 한다면?", "choices": ["개절", "네마리절", "사계", "사계절"], "answer": 3, "hint": "네 마리는 '사(四)'!", "explain": "개 네 마리('사')가 절을 해 '사계절'이 돼요."}, {"q": "어릴 때는 울지 못하다가 어른이 되어야 우는 것은?", "choices": ["올챙이", "개구리", "매미", "참새"], "answer": 1, "hint": "올챙이 때는 울지 못해요.", "explain": "올챙이 때는 못 울다가 개구리가 되면 '개굴개굴' 울어요."}, {"q": "차가 울면?", "choices": ["잉카", "카울음", "울보차", "경적"], "answer": 0, "hint": "'잉' 하고 울어요.", "explain": "차가 '잉' 하고 울면 '잉카'가 돼요."}, {"q": "정삼각형의 동생은?", "choices": ["정삼각", "삼각형", "정사각", "원뿔"], "answer": 0, "hint": "동생은 한 살 어리니까.", "explain": "정삼각형의 동생이라서 '정삼각'이에요."}, {"q": "닭이 벽에 부딪힌 것을 두 글자로 하면?", "choices": ["꼬꼬", "삐약", "꽉꽉", "닥꽝"], "answer": 3, "hint": "'닭'이 '꽝'.", "explain": "닭이 벽에 '꽝' 부딪혀 '닥꽝'이 됐어요."}, {"q": "벌레 중 가장 빠른 벌레는?", "choices": ["바퀴벌레", "개미", "모기", "파리"], "answer": 0, "hint": "바퀴가 달렸어요.", "explain": "바퀴가 달린 벌레라서 '바퀴벌레'가 빨라요."}, {"q": "돼지가 열 받으면?", "choices": ["바비큐", "돈가스", "삼겹살", "햄버거"], "answer": 0, "hint": "불에 구워요.", "explain": "돼지가 열 받아 구워지면 '바비큐'가 돼요."}, {"q": "새가 불에 타면?", "choices": ["참새", "까마귀", "타조", "비둘기"], "answer": 2, "hint": "'타'는 새.", "explain": "불에 '타' 버린 새라서 '타조'예요."}, {"q": "걸어 다니는 귀는?", "choices": ["당나귀", "토끼귀", "박쥐귀", "코끼리"], "answer": 0, "hint": "짐을 나르는 동물이에요.", "explain": "걸어 다니는 동물 '당나귀'에 '귀'가 들어 있어요."}, {"q": "인터넷에서 가장 많은 색은?", "choices": ["빨강", "파랑", "초록", "검색"], "answer": 3, "hint": "인터넷에서 뭘 제일 많이 하죠?", "explain": "인터넷에서 가장 많이 하는 '검색'이 색처럼 들려요."}, {"q": "추장보다 높은 사람은?", "choices": ["대장", "왕", "고추장", "사장"], "answer": 2, "hint": "'높을 고(高)'를 붙여요.", "explain": "높을 고(高)를 붙여 '고추장'이 추장보다 높아요."}, {"q": "콩이 바쁘면?", "choices": ["콩비지", "콩국수", "콩나물", "두부"], "answer": 0, "hint": "영어로 바쁜 건 'busy'.", "explain": "콩이 바쁘면 '콩 비지(busy)'가 돼요."}, {"q": "김밥이 죽으면 가는 곳은?", "choices": ["김밥나라", "김밥집", "김밥천국", "분식집"], "answer": 2, "hint": "하늘나라예요.", "explain": "김밥이 죽어서 가는 곳은 '김밥천국'이래요."}, {"q": "차도가 따로 없는 나라는?", "choices": ["미국", "프랑스", "인도", "독일"], "answer": 2, "hint": "사람이 다니는 '인도'뿐이에요.", "explain": "차가 다닐 도로 없이 사람이 다니는 '인도'만 있어요."}, {"q": "먹을수록 화가 나는 음식은?", "choices": ["설렁탕", "삼계탕", "김치찌개", "골탕"], "answer": 3, "hint": "'골탕 먹다'라는 말이 있어요.", "explain": "속을 뒤집어 놓는 '골탕'을 먹으면 화가 나요."}, {"q": "세 사람만 탈 수 있는 차는?", "choices": ["택시", "인삼차", "버스", "리무진"], "answer": 1, "hint": "사람 '인(人)'과 셋 '삼(三)'.", "explain": "사람 셋이 타는 차라서 '인삼차'예요."}, {"q": "다리미가 제일 좋아하는 음식은?", "choices": ["구운 계란", "토스트", "라면", "피자"], "answer": 3, "hint": "구겨진 옷을 '펴자'.", "explain": "구겨진 옷을 '펴자'고 해서 '피자'를 좋아해요."}, {"q": "고추가 웃으면?", "choices": ["꽈리고추", "청양고추", "피망", "풋고추"], "answer": 3, "hint": "'풋' 하고 웃어요.", "explain": "고추가 '풋' 웃으면 '풋고추'가 돼요."}]}, {"id": 3, "title": "레벨 3 · 최불암 시리즈", "desc": "90년대 초 최불암 시리즈로 유명해진 말장난 퀴즈", "questions": [{"q": "'용이 승천하다'를 네 글자로 줄이면?", "choices": ["승천용", "올라가용", "하늘가용", "구름용"], "answer": 1, "hint": "용이 위로 올라가요.", "explain": "'올라가요' 끝에 '용'을 붙여 네 글자로 만들었어요."}, {"q": "세탁소 주인과 카센터 사장이 좋아하는 차는?", "choices": ["유자차", "대추차", "구기자차", "생강차"], "answer": 2, "hint": "옷도 구기고, 차도 '구기자'.", "explain": "옷을 구기는 세탁소 주인이 좋아하는 '차(茶)'라서 '구기자차'예요."}, {"q": "입이 S자로 되어 있으면?", "choices": ["KBS", "MBC", "SBS", "EBS"], "answer": 3, "hint": "입이 '에스(S)'자 모양이래요.", "explain": "입이 '에스(S)'자라서 '이브이에스(EBS)'가 됐어요."}, {"q": "해가 울면?", "choices": ["해수욕장", "해운대", "설악산", "동해바다"], "answer": 1, "hint": "해가 '운다'고 해 보세요.", "explain": "해가 '운다'를 붙여 만든 이름이 '해운대'예요."}, {"q": "귀가 불타면?", "choices": ["화상", "귀걸이", "타이어", "불꽃"], "answer": 2, "hint": "귀가 '타'면?", "explain": "귀가 타면 '타이어(타耳)'가 돼요."}, {"q": "식목일에 나무 네 그루를 심으면?", "choices": ["숲가꾸기", "포트리스", "나무놀이", "식목일"], "answer": 1, "hint": "나무 네 그루는 영어로 'four trees'.", "explain": "나무 네 그루 'four trees'가 '포트리스'처럼 들려요."}, {"q": "앉아서 절을 하면?", "choices": ["절도", "기도", "합장", "좌절"], "answer": 3, "hint": "앉을 좌(坐), 절할 절(節).", "explain": "앉아서('좌') 절을 하면 '좌절'이 돼요."}, {"q": "스님이 따라 내리면서 하는 말은?", "choices": ["목적지 도착", "중도하차", "안녕히 가세요", "다음 역"], "answer": 1, "hint": "스님을 '중'이라고도 하죠.", "explain": "스님('중')이 따라서 내리니 '중도하차'예요."}, {"q": "하느님이 버스에서 내리면서 하는 말은?", "choices": ["신내림", "만세", "하차합니다", "목적지요"], "answer": 0, "hint": "하느님은 '신'.", "explain": "하느님('신')이 버스에서 내리니 '신내림'이에요."}, {"q": "잘생긴 부처님을 보고 하는 말은?", "choices": ["부처 핸섬", "부처 미남", "보살 멋짐", "부처 로맨스"], "answer": 0, "hint": "영어로 잘생긴 남자를 뭐라고 하죠?", "explain": "부처님에게 '핸섬(handsome)'을 붙여 '부처 핸섬'이 됐어요."}, {"q": "자가용의 반대말은?", "choices": ["작은용", "커용", "자전거", "트럭"], "answer": 1, "hint": "'자가용'을 '작아용'으로 발음해 보세요.", "explain": "'작아용(자가용)'의 반대라서 '커용'이에요."}, {"q": "불이 네 개 있으면?", "choices": ["불꽃놀이", "화재", "소화기", "사파이어"], "answer": 3, "hint": "네 개는 '사(四)', 불은 영어로 'fire'.", "explain": "사(4)와 파이어(fire)를 붙여 '사파이어'가 됐어요."}, {"q": "D가 잠자면?", "choices": ["알파벳", "침대", "잔디", "잠자리"], "answer": 2, "hint": "'D'가 '잔다'고 해요.", "explain": "알파벳 D가 잠을 자면 '잔다'와 합쳐져 '잔디'가 돼요."}, {"q": "집에서 매일 먹는 약은?", "choices": ["치약", "밥약", "물약", "감기약"], "answer": 0, "hint": "매일 양치할 때 쓰는 거예요.", "explain": "집에서 매일 쓰는 '치약'을 약처럼 이른 말장난이에요."}, {"q": "비와 내가 함께 있으면?", "choices": ["비엔나", "우산", "비옷", "무지개"], "answer": 0, "hint": "'비'와 '나'를 붙여 보세요.", "explain": "'비'와 '나'를 합치면 '비엔나'처럼 들려요."}, {"q": "엄마들이 아침마다 말하는 나라는?", "choices": ["대한민국", "일어나라", "가자나라", "일어나요"], "answer": 1, "hint": "아침에 엄마가 하는 말이에요.", "explain": "아침마다 '일어나라'고 하니 나라 이름이 '일어나라'가 됐어요."}, {"q": "오토바이가 죽어서 묻히는 곳은?", "choices": ["공동묘지", "오솔길", "부릉부릉", "정비소"], "answer": 2, "hint": "오토바이 소리를 내 보세요.", "explain": "오토바이 소리 '부릉부릉'이 무덤 이름이 됐어요."}, {"q": "온 나라에 공이 남아넘치는 나라는?", "choices": ["공화국", "남아공", "대한민국", "인도"], "answer": 1, "hint": "'공'이 남아 넘쳐요.", "explain": "공이 남아 넘치는 나라라서 '남아공'이에요."}, {"q": "옷에 걸고 다니는 빵은?", "choices": ["식빵", "단팥빵", "바게트", "멜빵"], "answer": 3, "hint": "어깨에 거는 끈이에요.", "explain": "옷에 걸어 다니는 끈 '멜빵' 끝에 '빵'이 들어 있어요."}, {"q": "인사하면서 웃으면?", "choices": ["하이킥", "하이파이브", "안녕", "웃음"], "answer": 0, "hint": "영어 'Hi'와 발차기를 붙여요.", "explain": "'하이' 하고 웃으며 인사하면 '하이킥'이 돼요."}, {"q": "왕이 직접 주차를 하면?", "choices": ["주차왕", "드라이브", "발렛", "파킹"], "answer": 3, "hint": "영어로 주차를 뭐라고 하죠?", "explain": "왕이 주차하면 '킹 파킹'이라서 '파킹'이에요."}, {"q": "욕하는 나무를 뭐라고 하나요?", "choices": ["수목", "나무욕", "목욕", "화초"], "answer": 2, "hint": "나무를 '목'이라고도 하죠.", "explain": "나무('목')가 욕을 하면 '목욕'이 돼요."}, {"q": "용이 깜짝 놀라면?", "choices": ["띠용", "용용이", "공룡", "용궁"], "answer": 0, "hint": "놀랐을 때 내는 소리예요.", "explain": "용이 놀라 '띠용' 하는 소리가 됐어요."}, {"q": "용중에 소리를 낼 수 없는 용은?", "choices": ["공룡", "용왕", "조용", "용돈"], "answer": 2, "hint": "가만히 있으라는 말이에요.", "explain": "소리 없이 가만히 있는 '조용'에 '용'이 들어 있어요."}, {"q": "우리나라에서 가장 화가 많이 나있는 도시는?", "choices": ["서울", "성남", "부산", "대전"], "answer": 1, "hint": "'성나다'를 생각해 보세요.", "explain": "화가 나서 '성난' 도시라서 '성남'이에요."}, {"q": "우리나라에서 김이 가장 많이 나는 곳은?", "choices": ["목욕탕", "부엌", "주방", "화장실"], "answer": 0, "hint": "뜨거운 김(수증기)이 나요.", "explain": "뜨거운 '김'이 많이 나는 곳이라서 '목욕탕'이에요."}, {"q": "인도는 지금 몇 시일까요?", "choices": ["인도한시", "서울시간", "인도네시아", "인도두시"], "answer": 2, "hint": "'인도 네 시야' 하고 말해요.", "explain": "'인도 네 시야'가 이어져 '인도네시아'가 돼요."}, {"q": "연예인 중 치아가 가장 잘 보이는 사람은?", "choices": ["김연아", "장윤정", "이보영", "아이유"], "answer": 2, "hint": "웃으면 이가 훤히 보여요.", "explain": "이가 '보이'니까 '이보영'이에요."}, {"q": "유럽인들이 먹는 음식을 뭐라고 할까요?", "choices": ["한식", "중식", "분식", "이유식"], "answer": 3, "hint": "유럽을 영어로 뭐라고 하죠?", "explain": "유럽(EU) 사람들이 먹는 식이라서 '이유식'이에요."}, {"q": "육지에만 사는 고래는?", "choices": ["대왕고래", "술고래", "돌고래", "향유고래"], "answer": 1, "hint": "술을 많이 마시는 사람을 뭐라고 하죠?", "explain": "육지에서 술을 즐기는 '술고래'예요."}, {"q": "의문을 품은 감자를 네 글자로 말하면?", "choices": ["웨지감자", "감자전", "감자탕", "감자칩"], "answer": 0, "hint": "영어로 '왜?'는 'why'.", "explain": "'왜(why)'라는 의문을 품어 '웨지감자'처럼 들려요."}, {"q": "전주비빔밥보다 맛있는 비빔밥은?", "choices": ["다음 주 비빔밥", "어제 비빔밥", "내일 비빔밥", "이번 주 비빔밥"], "answer": 3, "hint": "'이번 주'에 먹는 비빔밥이에요.", "explain": "지난주(전주)보다 이번 주에 먹는 비빔밥이 맛있다는 말장난이에요."}, {"q": "직접 만든 총은?", "choices": ["물총", "장난감총", "모형총", "손수건"], "answer": 3, "hint": "'손수' 만든 총이에요.", "explain": "손수 만든 총이라서 '손수건'이 돼요."}, {"q": "자꾸 맞아야 사는 것은?", "choices": ["팽이", "거울", "시계", "상자"], "answer": 0, "hint": "채찍으로 돌려요.", "explain": "자꾸 맞아야 돌아가는 '팽이'를 빗댄 말장난이에요."}, {"q": "자동차가 세 대 있다를 네 글자로 말하면?", "choices": ["카카카", "세차장", "스리랑카", "드라이브"], "answer": 2, "hint": "'세 대'를 영어로 해 보세요.", "explain": "세 대를 뜻하는 '스리'가 붙어 '스리랑카'처럼 들려요."}, {"q": "자동차가 푸를 때리면?", "choices": ["카레", "카스", "카푸치노잔", "카푸치노"], "answer": 3, "hint": "'카'가 '푸'를 쳤어요.", "explain": "차(car)가 '푸'를 치면 '카푸치노'가 돼요."}]}, {"id": 4, "title": "레벨 4 · 사오정 시리즈", "desc": "최불암 시리즈 후반전과 90년대 말 사오정 시리즈 모음", "questions": [{"q": "신사의 자기소개 인사말은?", "choices": ["신사임당", "신사동", "신사역", "신사중학교"], "answer": 0, "hint": "신사가 '입니다'라고 인사해요.", "explain": "'신사입니다'가 줄어서 '신사임당'처럼 들려요."}, {"q": "소가 이민 가면?", "choices": ["이민국", "이민우", "이민버스", "소이민"], "answer": 1, "hint": "이민 간 소에게 '우(소)'를 붙여 보세요.", "explain": "소가 이민을 가면 '이민우'가 된다는 이름 말장난이에요."}, {"q": "콩 한 알을 영어로 하면?", "choices": ["투빈", "쓰리빈", "원빈", "빈콩"], "answer": 2, "hint": "한 알은 'one', 콩은 'bean'.", "explain": "'one bean'이 '원빈'처럼 들려요."}, {"q": "총이 움직이면?", "choices": ["이동건", "총소리", "방아쇠", "발사"], "answer": 0, "hint": "총이 '이동'하니 '건'.", "explain": "총이 이동하면 '이동건'이라는 이름이 돼요."}, {"q": "\"당신은 시골에 삽니다\"를 세 글자로 줄이면?", "choices": ["시골촌", "유인촌", "촌사람", "시골집"], "answer": 1, "hint": "영어 'You in'과 '촌'을 합쳐 보세요.", "explain": "'You in(당신은 ~에 사는)'과 '촌'을 합치면 '유인촌'이에요."}, {"q": "우리나라 사람이 쇼트트랙에 강한 이유는?", "choices": ["얼음이 미끄러워서", "키가 작아서", "새치기를 잘해서", "체력이 좋아서"], "answer": 2, "hint": "코너를 돌 때 앞사람을 앞지르죠.", "explain": "쇼트트랙에서 '새치기'를 잘하기 때문이라는 말장난이에요."}, {"q": "사오정이 입학한 초등학교는?", "choices": ["뭐라하는교", "소리초등학교", "들려초등학교", "귀뚜라미초등학교"], "answer": 0, "hint": "사오정은 귀가 어두워 매번 '뭐라고?' 하고 되물어요.", "explain": "사오정이 매일 '뭐라고?' 하니 학교 이름이 '뭐라하는교'가 됐어요."}, {"q": "사오정이 다녔던 중학교는?", "choices": ["한귀로중학교", "소리중학교", "말하는중", "귀맑은중학교"], "answer": 2, "hint": "'말하는 중'이라는 말을 붙여 보세요.", "explain": "'말하는 중'이라는 말이 학교 이름 '말하는중'이 됐어요."}, {"q": "사오정이 다닌 고등학교는?", "choices": ["들었어고등학교", "귀동냥고등학교", "말하는고등학교", "뭐라는고"], "answer": 3, "hint": "초등학교 '뭐라하는교', 중학교 '말하는중' 다음이에요.", "explain": "'뭐라고?' 하고 되묻는 말이 '뭐라는고'가 됐어요."}, {"q": "초등학생이 가장 좋아하는 동네는?", "choices": ["방학동", "개봉동", "수유동", "신사동"], "answer": 0, "hint": "초등학생을 신나게 하는 건 '방학'.", "explain": "초등학생이 제일 좋아하는 '방학'이 붙어서 '방학동'이에요."}, {"q": "겨울에 많이 쓰는 끈은?", "choices": ["고무줄", "따끈따끈", "신발끈", "빨랫줄"], "answer": 1, "hint": "겨울에 몸을 녹일 때 하는 말이에요.", "explain": "'따끈따끈' 끝에 '끈'이 들어 있어서요."}, {"q": "병아리가 제일 좋아하는 약은?", "choices": ["삐약", "알약", "영양제", "감기약"], "answer": 0, "hint": "병아리 울음소리를 들어 보세요.", "explain": "병아리가 '삐약' 하고 울며 먹는 약이래요."}, {"q": "사오정이 다니던 대학교는?", "choices": ["뭐라는고", "말하는중", "뭐라하는교", "뭐라는건대"], "answer": 3, "hint": "초·중·고 다음이에요.", "explain": "사오정이 '뭐라고?' 하며 다니는 대학이라서 '뭐라는건대'예요."}, {"q": "사오정이 태어난 날은?", "choices": ["4월 5일 정오", "1월 1일 새벽", "3월 1일 아침", "5월 5일 어린이날"], "answer": 0, "hint": "'못 들었데이'와 '정오'.", "explain": "'못 들었데이'와 '정오'를 합친 장난이에요."}, {"q": "사오정 나라에 있는 커다란 바다 이름은?", "choices": ["다시 말해", "동해", "남해", "서해"], "answer": 0, "hint": "잘 못 들으니 다시 말해 달라고 해요.", "explain": "사오정이 '다시 말해?' 하고 되묻는 데서 나온 바다 이름이에요."}, {"q": "손자와 할아버지가 산에 갔다가 불이 난 광경을 보고 손자가 할아버지께 한 말은?", "choices": ["산불이에요", "산에 불이야", "할아버지", "산타할아버지"], "answer": 3, "hint": "'산'이 '탄다'고 말해요.", "explain": "'산 타, 할아버지!'라고 외쳐서 '산타할아버지'가 됐어요."}, {"q": "오이가 무를 때렸다를 네 글자로 말하면?", "choices": ["무침", "오이김치", "오이무침", "오이샐러드"], "answer": 2, "hint": "'오이'가 '무'를 '침'.", "explain": "오이가 무를 때린 '침'이라서 '오이무침'이에요."}, {"q": "사과를 파면?", "choices": ["사과주스", "파인애플", "사과잼", "사과파이"], "answer": 1, "hint": "사과(apple)를 베어 파면?", "explain": "사과(apple)를 파면 '파인애플'이 돼요."}, {"q": "형이랑 동생이랑 싸웠는데 형만 혼나는 세상은?", "choices": ["공평한 세상", "즐거운 세상", "형편없는 세상", "싸우는 세상"], "answer": 2, "hint": "형이 '편'이 없다고 해요.", "explain": "형 편이 없어서 '형편없는 세상'이에요."}, {"q": "성 세 개가 불타고 있는 것을 뭐라고 부를까?", "choices": ["삼성그룹", "삼성전자", "화재신고", "삼성화재"], "answer": 3, "hint": "'삼'과 '성'이 타요.", "explain": "성 셋('삼성')이 불타는 화재라서 '삼성화재'예요."}, {"q": "반성문을 영어로 쓰면?", "choices": ["영어문", "레터", "펜", "글로벌"], "answer": 3, "hint": "글로 '벌'을 받아요.", "explain": "글로 벌을 받는다고 해서 '글로벌'이에요."}, {"q": "이상한 사람들이 모이는 장소는?", "choices": ["도서관", "치과", "놀이공원", "체육관"], "answer": 1, "hint": "이가 상한 사람이 모여요.", "explain": "이가 상한('이상한') 사람들이 모이는 곳이라서 '치과'예요."}, {"q": "해를 관찰하는 기자는?", "choices": ["기상캐스터", "해리포터", "천문학자", "신문기자"], "answer": 1, "hint": "해를 들여다보는 기자예요.", "explain": "해를 보는 기자라서 '해리포터'예요."}, {"q": "허수아비의 아들 이름은?", "choices": ["허수아비", "허둥지둥", "허수", "허씨"], "answer": 2, "hint": "허수아비는 허수의 아비예요.", "explain": "허수아비는 '허수'의 아비라서 아들 이름이 '허수'예요."}, {"q": "도둑이 가장 좋아하는 아이스크림은?", "choices": ["누가바", "보석바", "돼지바", "바밤바"], "answer": 1, "hint": "보석을 훔쳐요.", "explain": "도둑이 좋아하는 보석이 든 '보석바'예요."}, {"q": "배워서 남 주는 사람은?", "choices": ["학생", "교장", "학원강사", "교사"], "answer": 3, "hint": "가르쳐서 남에게 주죠.", "explain": "배워서 남 주는 사람은 '교사'예요."}, {"q": "실컷 두들겨 주고 돈 받는 사람은?", "choices": ["교사", "의사", "안마사", "운전사"], "answer": 2, "hint": "두드려 주고 돈을 받아요.", "explain": "실컷 두들겨 주고 돈을 받는 사람은 '안마사'예요."}, {"q": "매일 욕을 만드는 도시는?", "choices": ["뉴욕", "서울", "부산", "파리"], "answer": 0, "hint": "영어로 '새로운'은 'new'.", "explain": "매일 '새로운(new) 욕'을 만드는 도시라서 '뉴욕'이에요."}, {"q": "꽃가게 주인이 가장 싫어하는 도시는?", "choices": ["서울", "부산", "시드니", "대구"], "answer": 2, "hint": "꽃이 '시드니' 원망해요.", "explain": "꽃이 시드는 도시라서 '시드니'가 싫대요."}, {"q": "눈과 구름, 칼을 세 글자로 하면?", "choices": ["눈구름칼", "설운도", "설눈칼", "백운도"], "answer": 1, "hint": "눈은 설(雪), 구름은 운(雲), 칼은 도(刀).", "explain": "설(눈), 운(구름), 도(칼)를 합쳐 '설운도'가 됐어요."}, {"q": "치과 의사가 가장 싫어하는 아파트는?", "choices": ["행복아파트", "푸른마을", "이쁜집", "이 편한 세상"], "answer": 3, "hint": "이가 편하면 안 되죠.", "explain": "치과 의사는 이가 편한 세상을 싫어한다는 말장난이에요."}, {"q": "1위, 2위, 3위보다 4위를 더 좋아하는 사람은?", "choices": ["아버지", "삼촌", "장모", "형"], "answer": 2, "hint": "4위는 '사위'.", "explain": "4위('사위')를 더 좋아하는 사람은 장모예요."}, {"q": "엿장수가 가장 싫어하는 쇠는?", "choices": ["열쇠", "구두쇠", "자물쇠", "돌쇠"], "answer": 1, "hint": "돈을 아끼는 구두쇠.", "explain": "엿장수가 돈 한 푼을 아끼는 '구두쇠'를 싫어한대요."}, {"q": "펭귄이 다니는 대학은?", "choices": ["냉장고", "냉방중", "남극대", "빙하시대"], "answer": 3, "hint": "펭귄이 사는 얼음 세상.", "explain": "펭귄이 다니는 대학은 '빙하시대'래요."}, {"q": "스님이 웃통을 벗고 있는 절은?", "choices": ["절반", "만수절", "보리사", "반나절"], "answer": 3, "hint": "반쯤 벗었어요.", "explain": "반쯤('반') 벗은('나') 절이라서 '반나절'이에요."}, {"q": "돌이 죽으면?", "choices": ["고인돌", "돌멩이", "비석", "묘비"], "answer": 0, "hint": "죽은 사람을 '고인'이라고 해요.", "explain": "돌이 죽어 '고인'이 되면 '고인돌'이 돼요."}]}, {"id": 5, "title": "레벨 5 · 헷갈려요", "desc": "거꾸로 뒤집고 꼬아 만든 90년대 최고 난도 퀴즈", "questions": [{"q": "도둑이 훔친 돈을 영어로 하면?", "choices": ["머니슬그", "슬그머니", "훔친머니", "골드머니"], "answer": 1, "hint": "'슬쩍'과 영어 '머니(money)'를 붙여 보세요.", "explain": "슬쩍 훔친 돈 '머니'라서 '슬그머니'래요."}, {"q": "울다가 다시 웃는 사람을 다섯 글자로 줄이면?", "choices": ["웃는 사람", "우는 사람", "아까운 사람", "기쁜 사람"], "answer": 2, "hint": "'아까 울던 사람'이었어요.", "explain": "'아까 울다가 웃는 사람'을 줄여서 '아까운 사람'이 됐어요."}, {"q": "\"미소\"의 반대말은?", "choices": ["울보", "눈물", "슬픔", "당기소"], "answer": 3, "hint": "'미소'를 '미는 소리'라고 생각해 보세요.", "explain": "'미는 소리(미소)'의 반대라서 '당기는 소리(당기소)'예요."}, {"q": "곰을 뒤집으면 문이 된다. 소를 뒤집으면?", "choices": ["송아지", "쇠고기", "발버둥친다", "한우"], "answer": 2, "hint": "뒤집힌 소는 네 발을 위로 들고 허우적거려요.", "explain": "뒤집힌 소는 네 발을 들고 '발버둥친다'는 말장난이에요."}, {"q": "수학책을 난로 위에 놓으면?", "choices": ["수학 익힘책", "타버린 책", "수학 교과서", "난로 책"], "answer": 0, "hint": "난로 위에서 수학책이 '익어요'.", "explain": "난로 위에서 익으면 '수학 익힘책'이 된대요."}, {"q": "천재 남편과 바보 아내가 결혼하면 어떤 아기를 낳을까?", "choices": ["천재 아기", "갓난아기", "보통 아기", "영재 아기"], "answer": 1, "hint": "어느 부부 사이에서든 태어나는 아이예요.", "explain": "누가 낳아도 태어날 때는 '갓난아기'라는 말장난이에요."}, {"q": "가장 쓸모없는 구리는?", "choices": ["전기동", "황동", "멍텅구리", "주전자"], "answer": 2, "hint": "'구리'로 끝나는 말 중에 쓰임없는 것.", "explain": "못 쓰는 구리라서 '멍텅구리'래요."}, {"q": "무엇이든지 혼자 다 해먹는 사람은?", "choices": ["자취생", "요리사", "미식가", "백수"], "answer": 0, "hint": "혼자 밥 해 먹고 혼자 사는 사람이에요.", "explain": "혼자 밥 해 먹고 무엇이든 혼자 다 하는 '자취생'이래요."}, {"q": "곤충의 몸을 세 부분으로 나누면?", "choices": ["세 마리", "죽는다", "날아간다", "거꾸로 선다"], "answer": 1, "hint": "몸이 세 동강 나면 어떻게 될까요?", "explain": "몸을 세 동강 내면 죽는다는 말장난이에요."}, {"q": "물 없는 사막에서도 할 수 있는 물놀이는?", "choices": ["사물놀이", "물수제비", "물장구", "수영"], "answer": 0, "hint": "'사막의 물놀이'를 아주 짧게 줄여 보세요.", "explain": "'사(沙)막의 물놀이'가 '사물놀이'처럼 들려요."}, {"q": "세계에서 몸집이 제일 큰 여자의 이름은?", "choices": ["아프리카", "남극 대륙", "태평양", "에베레스트산"], "answer": 2, "hint": "세계에서 제일 넓은 바다 이름이에요.", "explain": "몸집이 '태평양'처럼 크다는 말장난이에요."}, {"q": "어부들이 제일 싫어하는 연예인은?", "choices": ["배철수", "나훈아", "장윤정", "태진아"], "answer": 0, "hint": "어부들이 싫어하는 건 '배'를 '철수'하는 일.", "explain": "어부들이 '배'를 '철수'하는 일이 싫어서 '배철수'래요."}, {"q": "나는 다섯 살이 아니야를 다섯 글자로 하면?", "choices": ["오살아니야", "오세살이야", "아니오다섯", "오세아니아"], "answer": 3, "hint": "오(5) 세(살) 아니야.", "explain": "'오 세 아니야'가 이어져 '오세아니아'가 돼요."}, {"q": "인천 앞바다의 반대말은?", "choices": ["인천돌아와", "서울앞바다", "부산앞바다", "인천엄마다"], "answer": 3, "hint": "앞바다의 반대는 엄마다.", "explain": "'앞바다(아빠다)'의 반대라서 '엄마다'예요."}, {"q": "술도 차도 안 됩니다를 네 글자로 하면?", "choices": ["음주금지", "주차금지", "차량통제", "주차단속"], "answer": 1, "hint": "술 주(酒), 차 차(車).", "explain": "술(酒)과 차(車)를 금지한다고 해서 '주차금지'예요."}, {"q": "타자의 반대말은?", "choices": ["스트라이크", "아웃", "홈런", "안타"], "answer": 3, "hint": "'타자'의 반대말은 '안 타'.", "explain": "야구 '타자'가 아니라 '타'지 않는다고 '안타'예요."}, {"q": "외할머니를 두 글자로 줄이면?", "choices": ["할매", "외할", "모모", "모친"], "answer": 2, "hint": "엄마(母)의 엄마(母).", "explain": "엄마(母)의 엄마(母)라서 '모모'예요."}, {"q": "경찰서의 반대말은?", "choices": ["경찰출동", "경찰앉아", "경찰관", "파출소"], "answer": 1, "hint": "'서'의 반대는 '앉아'.", "explain": "'서(站)'의 반대가 '앉아'라서 '경찰앉아'예요."}, {"q": "당신은 비를 아십니까를 네 글자로 줄이면?", "choices": ["비알아?", "너비안다", "너비아니", "비아냐"], "answer": 2, "hint": "'너 비 아니?' 하고 물어요.", "explain": "'너 비 아니?'가 '너비아니'처럼 들려요."}, {"q": "바다와 땅 사이에 있는 것은?", "choices": ["과", "와", "밑", "위"], "answer": 1, "hint": "글자 사이에 뭐가 있나요?", "explain": "'바다'와 '땅' 사이에 있는 글자가 '와'예요."}, {"q": "산채비빔밥의 반대말은?", "choices": ["나물비빔밥", "죽은채비빔밥", "돌솥비빔밥", "비빔밥"], "answer": 1, "hint": "'산 채'의 반대는 '죽은 채'.", "explain": "'산 채'로 만든 비빔밥의 반대라서 '죽은 채 비빔밥'이에요."}, {"q": "아이 추워의 반대말은?", "choices": ["어른 추워", "아이 더워", "아이 시원해", "어른 더워"], "answer": 3, "hint": "아이의 반대는 어른.", "explain": "아이의 반대 '어른', 추위의 반대 '더위'라서 '어른 더워'예요."}, {"q": "사람의 욕심을 한 글자로 표현하면?", "choices": ["더", "참", "줄", "놓"], "answer": 0, "hint": "더 가지려고 해요.", "explain": "욕심이란 늘 '더'를 바라는 마음이래요."}, {"q": "정전을 세 글자로?", "choices": ["정전기", "소등", "암전", "무전기"], "answer": 3, "hint": "'전(電)'이 없다고 해요.", "explain": "전기가 '무(없을 무)'하다고 해서 '무전기'예요."}, {"q": "눈사람의 반대말은?", "choices": ["일어선 사람", "여름 사람", "불꽃 사람", "녹은 사람"], "answer": 0, "hint": "눈사람은 누워 있다고 생각해 보세요.", "explain": "누운 사람이 눈사람이라면 반대는 '일어선 사람'이에요."}, {"q": "죽이다의 반대말은?", "choices": ["살이다", "잠이다", "밥이다", "물이다"], "answer": 2, "hint": "죽(粥)의 반대는 밥.", "explain": "죽(粥)의 반대말은 '밥'이라서 '밥이다'예요."}, {"q": "한 번도 들어가 보지 못한 문은?", "choices": ["대문", "쪽문", "비밀문", "금시초문"], "answer": 3, "hint": "처음 듣는 이야기.", "explain": "'금시초문'의 '문'이 문처럼 들려서 한 번도 들어가 보지 못했대요."}, {"q": "지구가 가장 힘들었던 시기는?", "choices": ["중생대", "신생대", "빙하기", "고생대"], "answer": 3, "hint": "정말 고생했어요.", "explain": "지구가 '고생'한 시대라서 '고생대'예요."}, {"q": "3도짜리 막걸리 2병, 50도짜리 양주 한 병, 25도짜리 소주 4병을 모두 마신 남자는 모두 몇 도일까?", "choices": ["졸도", "99도", "180도", "300도"], "answer": 0, "hint": "모두 더할 필요가 없어요.", "explain": "술을 너무 많이 마셔 '졸도'하게 됐다는 말장난이에요."}, {"q": "얼굴은 여섯이고 눈은 스물한 개인 것은?", "choices": ["문어", "주사위", "달력", "시계"], "answer": 1, "hint": "놀이할 때 굴려요.", "explain": "주사위는 면이 여섯이고 점이 스물한 개라서요."}, {"q": "거꾸로 서면 3분의 1을 손해 보는 것은?", "choices": ["6", "8", "9", "3"], "answer": 2, "hint": "거꾸로 세면 6처럼 보여요.", "explain": "9를 거꾸로 하면 6이 되어 3분의 1을 손해 본대요."}, {"q": "100명이 타는 배 안에 90명이 탔는데, 그 배가 물속으로 가라앉았다. 그 까닭은?", "choices": ["배가 무거워서", "구멍이 나서", "잠수함이었으니까", "파도가 쳐서"], "answer": 2, "hint": "물속으로 들어가는 배예요.", "explain": "물속으로 가라앉는 '잠수함'이라서 그런 거예요."}, {"q": "앞으로 나가면 지고 뒤로 물러나야 이기는 것은?", "choices": ["줄다리기", "달리기", "씨름", "팔씨름"], "answer": 0, "hint": "양쪽에서 줄을 당겨요.", "explain": "뒤로 물러나야 이기는 경기라서 '줄다리기'예요."}, {"q": "사람이 안 죽는 산맥은?", "choices": ["히말라야산맥", "안데스산맥", "알프스산맥", "로키산맥"], "answer": 1, "hint": "영어로 '안 데스(not die)'.", "explain": "사람이 '안' 죽는다(first)고 해서 '안데스산맥'이에요."}, {"q": "짱구와 오징어의 차이점은?", "choices": ["오징어는 물에 산다", "짱구는 오징어를 싫어한다", "오징어는 다리가 많다", "오징어는 말릴 수 있지만 짱구는 못 말려"], "answer": 3, "hint": "만화 제목을 떠올려 보세요.", "explain": "'짱구는 못 말려'라는 만화 제목에서 나온 말장난이에요."}, {"q": "돌잔치를 영어로 하면?", "choices": ["락페스티벌", "돌파티", "베이비샤워", "돌잔치"], "answer": 0, "hint": "돌을 '락(rock)'이라고 해요.", "explain": "돌(rock)을 맞은 잔치라서 '락페스티벌'이에요."}]}]};
-const CLEAR_MIN = 5;
+const CLEAR_MIN = 6;
 const ROUND_SIZE = 10;
 let activeQuestions = [];
 
@@ -1226,24 +1226,23 @@ function escHtml(s) {
 }
 
 
-// 레벨별 랭킹 보드 분리: 0=누적 보드, 1~5=개별 레벨 보드
-let rankFilterBoard = 0; // 첫 화면 탭에서 고른 보드
-let resultBoard = 1; // 결과(랭킹 등록) 화면은 방금 플레이한 레벨 보드만 표시
+// 레벨별 랭킹 보드 분리: 1~5=개별 레벨 보드 (옛 누적 기록 level_id=0은 레벨1 보드로 이동 표시)
+let rankFilterBoard = 1;
 function rowBoardLevel(r) {
   const lv = Number(r && r.level_id), tot = Number(r && r.total);
-  if (lv === 0) return 0; // 누적 총점 기록
+  if (lv === 0) return 1; // 옛 누적 총점 기록은 레벨1 보드로 이동
   // 개별 레벨 기록은 한 레벨 분량(10문제)만 담긴다. total이 그보다 크면 누적 기록으로 본다.
   if (lv >= 1 && lv <= 5 && tot > 0 && tot <= 10) return lv;
-  return 0; // 옛 누적/단일 기록은 누적 보드에만 표시
+  return 1; // 옛 누적/단일 기록은 레벨1 보드로 이동 표시
 }
-function filteredBoard(rows, board = rankFilterBoard) {
+function filteredBoard(rows) {
   const all = (rows || []).slice().sort((a, b) => (b.score - a.score) || ((a.avg_time ?? 99.99) - (b.avg_time ?? 99.99)) || ((a.id || 0) - (b.id || 0)));
-  const sel = all.filter(r => rowBoardLevel(r) === board);
+  const sel = all.filter(r => rowBoardLevel(r) === rankFilterBoard);
   return sel.map((r, i) => ({ ...r, rank: i + 1 }));
 }
-function boardLabel(v) { return v === 0 ? "누적" : "레벨" + v; }
+function boardLabel(v) { return "레벨" + (v >= 1 && v <= 5 ? v : 1); }
 function renderRankTabs() {
-  ["home-rank-table"].forEach(cid => {
+  ["home-rank-table", "res-rank-table"].forEach(cid => {
     const table = document.getElementById(cid);
     if (!table || !table.parentNode) return;
     let tabs = document.getElementById(cid + "-tabs");
@@ -1253,12 +1252,12 @@ function renderRankTabs() {
       tabs.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;";
       table.parentNode.insertBefore(tabs, table);
     }
-    tabs.innerHTML = [0, 1, 2, 3, 4, 5].map(v =>
+    tabs.innerHTML = [1, 2, 3, 4, 5].map(v =>
       `<button type="button" data-rank-board="${v}" style="padding:5px 10px;border-radius:999px;border:1.5px solid #CBD5E1;font-size:12px;font-weight:800;cursor:pointer;background:${rankFilterBoard === v ? "#0F172A" : "#FFFFFF"};color:${rankFilterBoard === v ? "#FFFFFF" : "#0F172A"};">${boardLabel(v)}</button>`
     ).join("");
     tabs.querySelectorAll("[data-rank-board]").forEach(btn => {
       btn.addEventListener("click", () => {
-        rankFilterBoard = Number(btn.getAttribute("data-rank-board")) || 0;
+        rankFilterBoard = Number(btn.getAttribute("data-rank-board")) || 1;
         renderRankTabs();
         if (typeof refreshRankTables === "function") refreshRankTables();
       });
@@ -1270,10 +1269,7 @@ function renderRankRows(containerId, rows, limit, highlightId) {
   const el = document.getElementById(containerId);
   if (!el) return;
   renderRankTabs();
-  const isResult = containerId === "res-rank-table";
-  const boardRows = filteredBoard(rows, isResult ? resultBoard : rankFilterBoard);
-  if (isResult) document.getElementById("res-rank-count").textContent = `${boardLabel(resultBoard)} · ${boardRows.length}명`;
-  const shown = boardRows.slice(0, limit);
+  const shown = filteredBoard(rows).slice(0, limit);
   if (shown.length === 0) {
     el.innerHTML = `<div class="rank-empty">아직 등록된 기록이 없어요. 첫 1등의 주인공이 되어 보세요!</div>`;
     return;
@@ -1285,7 +1281,7 @@ function renderRankRows(containerId, rows, limit, highlightId) {
     const isMe = highlightId !== null && r.id === highlightId;
     return `<div class="rank-row${isMe ? " me" : ""}">
       <span class="rank-pos">${medal}</span>
-      <span class="rank-name">${escHtml(r.name)}${isResult ? "" : ` <span style="color:var(--ink-soft);font-size:11px;">${boardLabel(rowBoardLevel(r))}</span>`}</span>
+      <span class="rank-name">${escHtml(r.name)} <span style="color:var(--ink-soft);font-size:11px;">${boardLabel(rowBoardLevel(r))}</span></span>
       <span class="rank-num">${r.score}점</span>
       <span class="rank-num">${tStr}</span>
     </div>`;
@@ -1310,22 +1306,6 @@ function loadLocalBoard() {
     rows.sort((a, b) => (b.score - a.score) || ((a.avg_time ?? 99.99) - (b.avg_time ?? 99.99)) || (a.id - b.id));
     return rows.map((r, i) => ({ ...r, rank: i + 1 }));
   } catch (e) { return []; }
-}
-// 상위 목록만 내려받으므로, 등수는 서버에서 '나보다 앞선 기록 수'를 세어 구한다. 조회 실패 시 null.
-async function fetchMyRank(base, key, filter, me) {
-  const count = async (extra) => {
-    const res = await fetch(`${base}/rest/v1/quiz_scores?${filter}${extra}&select=id&limit=1`, { headers: { apikey: key, Prefer: "count=exact" } });
-    const n = parseInt((res.headers.get("content-range") || "").split("/")[1], 10);
-    if (!res.ok || Number.isNaN(n)) throw new Error("count_failed");
-    return n;
-  };
-  const tie = `score.eq.${me.score},avg_time`;
-  const ahead = [`score.gt.${me.score}`, `and(${tie}.lt.${me.avg_time})`];
-  if (me.id) ahead.push(`and(${tie}.eq.${me.avg_time},id.lt.${me.id})`);
-  try {
-    const [better, total] = await Promise.all([count(`&or=(${ahead.join(",")})`), count("")]);
-    return { rank: better + 1, total };
-  } catch (e) { return null; }
 }
 async function fetchGlobalBoard() {
   const cfg = window.GLOBAL_LEADERBOARD_CONFIG || {};
@@ -1353,6 +1333,8 @@ async function refreshLeaderboard() {
       leaderboardData = data.leaderboard;
       totalPlayersCount = data.total_players;
       updateHomeRankCard();
+      const resCnt = document.getElementById("res-rank-count");
+      if (resCnt) resCnt.textContent = `누적 ${totalPlayersCount}명`;
       renderRankRows("res-rank-table", leaderboardData, 10, lastSubmittedEntryId);
     }
   } catch (e) {}
@@ -1894,10 +1876,12 @@ function finishLevel() {
   if (nameInput) nameInput.value = savedName;
   const resRankBox = document.getElementById("res-rank-box");
   if (resRankBox) resRankBox.classList.remove("hidden"); // 레벨 완료마다 해당 레벨 보드에 등록할 수 있게 항상 표시
-  resultBoard = lv.id;
+  rankFilterBoard = lv.id;
   if (rankForm) rankForm.classList.remove("hidden");
   if (myBanner) myBanner.classList.add("hidden");
   if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "등록"; }
+  const resCnt = document.getElementById("res-rank-count");
+  if (resCnt) resCnt.textContent = `누적 ${totalPlayersCount}명`;
   renderRankRows("res-rank-table", leaderboardData, 10, null);
   refreshLeaderboard();
 
@@ -1960,7 +1944,7 @@ document.getElementById("btn-submit-rank").addEventListener("click", async () =>
   const lv = QUIZ_DATA.levels[curLevelIdx];
   const passed = score >= CLEAR_MIN;
   const isLast = curLevelIdx === QUIZ_DATA.levels.length - 1;
-  // 등록할 기록: 완료한 각 레벨은 해당 레벨 보드(level_id=레벨), 런 종료(최종/탈락) 시 누적 보드(level_id=0)도 함께
+  // 등록할 기록: 완료한 각 레벨은 해당 레벨 보드(level_id=레벨)에만 등록 (누적 보드 없음)
   const entries = [];
   for (let i = 0; i <= curLevelIdx; i++) {
     if (!(runTotals[i] > 0)) continue;
@@ -1970,19 +1954,9 @@ document.getElementById("btn-submit-rank").addEventListener("click", async () =>
       correct_time_sum: Number(Number(runTimes[i] || 0).toFixed(3)),
       avg_time: runScores[i] > 0 ? Number((runTimes[i] / runScores[i]).toFixed(3)) : 99.99, sig });
   }
-  let cumEntry = null;
-  if (isLast || !passed) {
-    const sig = `cum/${cumScore}/${cumTotal}/${cumTime.toFixed(3)}`;
-    if (runSubmitted.cum !== sig) {
-      cumEntry = { key: "cum", level_id: 0, start_level: runStartIdx + 1, score: cumScore, total: cumTotal,
-        correct_time_sum: Number(cumTime.toFixed(3)),
-        avg_time: cumScore > 0 ? Number((cumTime / cumScore).toFixed(3)) : 99.99, sig };
-      entries.push(cumEntry);
-    }
-  }
   try {
     const cfg = window.GLOBAL_LEADERBOARD_CONFIG || {};
-    let boardRows, myRank = null, myLevelEntryId = null;
+    let boardRows, myLevelEntryId = null;
     if (cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY) {
       const baseUrl = cfg.SUPABASE_URL.replace(/\/$/, "");
       for (const e of entries) {
@@ -2001,15 +1975,7 @@ document.getElementById("btn-submit-rank").addEventListener("click", async () =>
         runSubmitted[e.key] = e.sig;
       }
       saveRun();
-      // 여기부터는 이미 등록된 상태이므로, 조회가 실패해도 등록 실패로 처리하지 않는다.
-      const myAvg = runScores[curLevelIdx] > 0 ? Number((runTimes[curLevelIdx] / runScores[curLevelIdx]).toFixed(3)) : 99.99;
-      const [board, rankInfo] = await Promise.all([
-        fetchGlobalBoard().catch(() => null),
-        fetchMyRank(baseUrl, cfg.SUPABASE_ANON_KEY, `game_id=eq.${GAME_ID}&level_id=eq.${lv.id}&total=gt.0&total=lte.10`,
-          { score: runScores[curLevelIdx], avg_time: myAvg, id: myLevelEntryId })
-      ]);
-      boardRows = board && board.leaderboard;
-      myRank = rankInfo;
+      boardRows = (await fetchGlobalBoard()).leaderboard;
     } else {
       const rows = loadLocalBoard();
       for (const e of entries) {
@@ -2022,16 +1988,15 @@ document.getElementById("btn-submit-rank").addEventListener("click", async () =>
       saveRun();
       localStorage.setItem("global_demo_" + GAME_ID, JSON.stringify(rows));
       boardRows = loadLocalBoard();
-      const localBoard = filteredBoard(boardRows, lv.id);
-      const mine = localBoard.find(r => r.id === myLevelEntryId);
-      if (mine) myRank = { rank: mine.rank, total: localBoard.length };
     }
     leaderboardData = boardRows || leaderboardData;
     totalPlayersCount = leaderboardData.length;
     lastSubmittedEntryId = myLevelEntryId;
-    resultBoard = lv.id;
-    const rankTxt = myRank ? `레벨${lv.id} 보드 ${myRank.total}명 중 ${myRank.rank}등!` : `레벨${lv.id} 보드에 등록됐어요!`;
-    banner.textContent = `🎉 ${playerName}님: ${rankTxt} (레벨 ${score}점 · 누적 ${cumScore}점${cumEntry ? " · 누적 보드에도 등록" : ""})`;
+    rankFilterBoard = lv.id;
+    const levelBoard = filteredBoard(leaderboardData);
+    const found = levelBoard.find(r => r.id === myLevelEntryId);
+    document.getElementById("res-rank-count").textContent = `누적 ${totalPlayersCount}명`;
+    banner.textContent = `🎉 ${playerName}님: 레벨${lv.id} 보드 ${levelBoard.length}명 중 ${found ? found.rank : levelBoard.length}등! (레벨 ${score}점 · 누적 ${cumScore}점)`;
     banner.classList.remove("hidden");
     document.getElementById("rank-form").classList.add("hidden");
     renderRankRows("res-rank-table", leaderboardData, 10, lastSubmittedEntryId);
