@@ -286,6 +286,24 @@
     min-height: 48px !important; padding: 10px 22px !important; font-size: 15px !important;
   }
   .rank-table { display: grid; gap: 6px; }
+
+/* 홈 명예의 전당: 레벨1~5 랭크 칼럼 (선택 없이 한 화면에 모두 표시) */
+.rank-columns { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+.rank-col { min-width: 0; border: 2px solid var(--border, var(--line, #CBD5E1)); border-radius: 12px; padding: 7px 5px; background: var(--panel, var(--card, #FFFFFF)); }
+.rank-col-title { font-size: 11px; font-weight: 900; text-align: center; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rank-col-row { padding: 4px 2px; border-top: 1px dashed var(--border, var(--line, #E2E8F0)); font-size: 11px; font-weight: 700; }
+.rank-col-row:first-of-type { border-top: none; }
+.rank-col-row.me { background: #D9FAEC; border-radius: 8px; }
+.rank-col-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rank-col-stat { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 800; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rank-col-empty { text-align: center; font-size: 10.5px; font-weight: 700; opacity: .65; padding: 10px 0; }
+@media (min-width: 600px) {
+  .rank-columns { gap: 10px; }
+  .rank-col { padding: 10px 8px; }
+  .rank-col-title { font-size: 13px; }
+  .rank-col-row { font-size: 12.5px; padding: 6px 3px; }
+  .rank-col-stat { font-size: 11px; }
+}
   .rank-row {
     display: grid; grid-template-columns: 38px 1fr auto; gap: 8px; align-items: center;
     background: var(--card); border: 2px solid var(--line); border-radius: 12px;
@@ -775,7 +793,6 @@ function triggerFx(ok, labelText) {
 
 
 // 레벨별 랭킹 보드 분리: 1~5=개별 레벨 보드 (옛 누적 기록 level_id=0은 레벨1 보드로 이동 표시)
-let rankFilterBoard = 1; // 홈 명예의 전당 탭 선택
 let resRankBoard = 1; // 결과(등록) 화면은 방금 클리어한 해당 레벨 랭킹만 표시 (탭 없음)
 function rowBoardLevel(r) {
   const lv = Number(r && r.level_id), tot = Number(r && r.total);
@@ -786,39 +803,29 @@ function rowBoardLevel(r) {
 }
 function filteredBoard(rows, board) {
   const all = (rows || []).slice().sort((a, b) => (b.score - a.score) || ((a.avg_time ?? 99.99) - (b.avg_time ?? 99.99)) || ((a.id || 0) - (b.id || 0)));
-  const sel = all.filter(r => rowBoardLevel(r) === (board || rankFilterBoard));
+  const sel = all.filter(r => rowBoardLevel(r) === (board || 1));
   return sel.map((r, i) => ({ ...r, rank: i + 1 }));
 }
 function boardLabel(v) { return "레벨" + (v >= 1 && v <= 5 ? v : 1); }
-function renderRankTabs() {
-  ["home-rank-table"].forEach(cid => { // 레벨 탭은 홈 명예의 전당에만
-    const table = document.getElementById(cid);
-    if (!table || !table.parentNode) return;
-    let tabs = document.getElementById(cid + "-tabs");
-    if (!tabs) {
-      tabs = document.createElement("div");
-      tabs.id = cid + "-tabs";
-      tabs.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;";
-      table.parentNode.insertBefore(tabs, table);
-    }
-    tabs.innerHTML = [1, 2, 3, 4, 5].map(v =>
-      `<button type="button" data-rank-board="${v}" style="padding:5px 10px;border-radius:999px;border:1.5px solid #CBD5E1;font-size:12px;font-weight:800;cursor:pointer;background:${rankFilterBoard === v ? "#0F172A" : "#FFFFFF"};color:${rankFilterBoard === v ? "#FFFFFF" : "#0F172A"};">${boardLabel(v)}</button>`
-    ).join("");
-    tabs.querySelectorAll("[data-rank-board]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        rankFilterBoard = Number(btn.getAttribute("data-rank-board")) || 1;
-        renderRankTabs();
-        if (typeof refreshRankTables === "function") refreshRankTables();
-      });
-    });
-  });
+function renderHomeRankColumns(el, rows, limit) {
+  // 홈 명예의 전당: 탭 선택 없이 레벨1~5 랭크를 칼럼으로 한 화면에 모두 표시
+  const escName = (typeof escHtml === "function") ? escHtml : (s => String(s || "AAA").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])));
+  el.innerHTML = `<div class="rank-columns">` + [1, 2, 3, 4, 5].map(lv => {
+    const list = filteredBoard(rows, lv).slice(0, limit);
+    const body = list.length ? list.map(r => {
+      const medal = r.rank === 1 ? "🥇" : (r.rank === 2 ? "🥈" : (r.rank === 3 ? "🥉" : `${r.rank}`));
+      const tStr = (r.avg_time !== null && r.avg_time !== undefined && Number(r.score) > 0) ? `${Number(r.avg_time).toFixed(2)}s` : "—";
+      return `<div class="rank-col-row"><div class="rank-col-name">${medal} ${escName(r.name)}</div><div class="rank-col-stat">${r.score}점 · ${tStr}</div></div>`;
+    }).join("") : `<div class="rank-col-empty">기록 없음</div>`;
+    return `<div class="rank-col"><div class="rank-col-title">${boardLabel(lv)} 랭크</div>${body}</div>`;
+  }).join("") + `</div>`;
 }
 
 function renderRankRows(containerId, rows, limit = 5) {
   const el = document.getElementById(containerId);
   if (!el) return;
-  renderRankTabs();
-  const list = filteredBoard(rows, containerId === "res-rank-table" ? resRankBoard : rankFilterBoard).slice(0, limit);
+  if (containerId === "home-rank-table") { renderHomeRankColumns(el, rows, limit); return; }
+  const list = filteredBoard(rows, resRankBoard).slice(0, limit);
   if (!list.length) {
     el.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:13px;font-weight:700;padding:10px 0;">아직 등록된 기록이 없어요. 첫 1등의 주인공이 되어 보세요!</div>`;
     return;
