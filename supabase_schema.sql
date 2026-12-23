@@ -32,3 +32,8 @@ grant usage, select on all sequences in schema public to anon;
 alter table public.quiz_scores add column if not exists start_level int;
 create index if not exists quiz_scores_board_idx
   on public.quiz_scores (game_id, level_id, score desc, avg_time asc, id asc);
+
+-- 가요탑텐 랭킹 등록 허용: 기존 테이블의 game_id 체크 제약에 'gayotopten' 추가
+alter table public.quiz_scores drop constraint if exists quiz_scores_game_id_check;
+alter table public.quiz_scores add constraint quiz_scores_game_id_check
+  check (game_id in ('1990s', '2000s', 'modern', 'choseong', 'gayotopten'));
