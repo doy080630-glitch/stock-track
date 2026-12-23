@@ -1039,6 +1039,7 @@ window.GLOBAL_LEADERBOARD_CONFIG = {
   <!-- QUIZ SCREEN -->
   <section id="view-quiz" class="hidden">
     <div class="quiz-hud">
+      <button type="button" class="icon-btn" id="btn-back-home">← 목록</button>
       <button type="button" class="icon-btn" id="btn-quiz-sound" title="BGM 켜기/끄기">🔊</button>
       <span class="hud-pill" id="hud-progress">1 / 12</span>
       <span class="hud-pill" id="hud-score">정답 0</span>
@@ -1862,6 +1863,7 @@ document.getElementById("btn-quiz-sound").addEventListener("click", () => {
   }
 });
 
+document.getElementById("btn-back-home").addEventListener("click", renderHome);
 document.getElementById("btn-result-home").addEventListener("click", renderHome);
 document.getElementById("btn-hint").addEventListener("click", () => {
   document.getElementById("hint-box").classList.remove("hidden");

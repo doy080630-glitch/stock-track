@@ -402,6 +402,7 @@
   <!-- QUIZ VIEW -->
   <section id="view-quiz" class="hidden">
     <div class="topbar">
+      <button type="button" class="icon-btn" id="btn-back-home">← 목록</button>
       <div class="hud-pill" id="quiz-progress">1 / 10</div>
       <button type="button" class="icon-btn" id="btn-quiz-sound" aria-label="BGM 켜기/끄기">🔊</button>
     </div>
@@ -1132,6 +1133,7 @@ document.getElementById("rank-form").addEventListener("submit", async (e) => {
 document.getElementById("btn-sound").addEventListener("click", toggleSound);
 document.getElementById("btn-quiz-sound").addEventListener("click", toggleSound);
 document.getElementById("btn-res-sound").addEventListener("click", toggleSound);
+document.getElementById("btn-back-home").addEventListener("click", renderHome);
 document.getElementById("btn-res-home").addEventListener("click", renderHome);
 document.getElementById("btn-retry").addEventListener("click", () => startLevel(currentLevelIdx, true));
 document.getElementById("btn-next-level").addEventListener("click", () => startLevel(currentLevelIdx + 1, true));
