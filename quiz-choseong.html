@@ -813,7 +813,7 @@ function filteredBoard(rows, board) {
   const sel = all.filter(r => rowBoardLevel(r) === (board || 1));
   return sel.map((r, i) => ({ ...r, rank: i + 1 }));
 }
-function boardLabel(v) { return "레벨" + (v >= 1 && v <= 5 ? v : 1); }
+function boardLabel(v) { return "Lv." + (v >= 1 && v <= 5 ? v : 1); }
 function renderHomeRankColumns(el, rows, limit) {
   // 홈 명예의 전당: 탭 선택 없이 레벨1~5 랭크를 칼럼으로 한 화면에 모두 표시
   const escName = (typeof escHtml === "function") ? escHtml : (s => String(s || "AAA").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])));
@@ -1233,7 +1233,7 @@ document.getElementById("rank-form").addEventListener("submit", async (e) => {
     const res = await submitScore(name, lv.id, cumScore, cumTotal, cumTime);
     document.getElementById("rank-form").classList.add("hidden");
     const banner = document.getElementById("rank-my-banner");
-    banner.textContent = `🎉 ${name}님, 레벨${lv.id} 보드 ${res.total_players}명 중 ${res.rank}등으로 등록됐어요! (레벨 ${score}점 · 누적 ${cumScore}점)`;
+    banner.textContent = `🎉 ${name}님, Lv.${lv.id} 보드 ${res.total_players}명 중 ${res.rank}등으로 등록됐어요! (Lv.${lv.id} ${score}점 · 누적 ${cumScore}점)`;
     banner.classList.remove("hidden");
   } catch {
     subBtn.disabled = false;
