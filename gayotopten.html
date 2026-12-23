@@ -134,9 +134,7 @@
     font-size: 16px; font-weight: 800; cursor: pointer;
     box-shadow: 0 2px 0 var(--shadow);
   }
-  .era-chip.active { background: #FEF3C7; border-color: #D97706; color: #78350F; }
   .era-chip:active { transform: translateY(2px); box-shadow: none; }
-  .era-chip.active { background: #0284C7; color: #FFFFFF; border-color: #0F172A; }
   .primary-btn {
     width: 100%; min-height: 50px; border-radius: 14px;
     border: 2.5px solid #0F172A;
@@ -317,7 +315,7 @@
           다른 주차 곡들과 섞인 4지선다 보기에서 정확한 <strong>곡명 + 가수</strong>를 맞혀 보세요! (10문제 · 문항당 20초)
         </div>
         <div class="era-row" id="era-row">
-          <button type="button" class="era-chip active" data-era="81_87"><span>📻 1981~1987년</span><span>→</span></button>
+          <button type="button" class="era-chip" data-era="81_87"><span>📻 1981~1987년</span><span>→</span></button>
           <button type="button" class="era-chip" data-era="88_92"><span>🎙️ 1988~1992년</span><span>→</span></button>
           <button type="button" class="era-chip" data-era="93_94"><span>📼 1993~1994년</span><span>→</span></button>
           <button type="button" class="era-chip" data-era="95_96"><span>🎧 1995~1996년</span><span>→</span></button>
@@ -607,8 +605,6 @@ document.getElementById("search-input").addEventListener("input", (e) => {
 
 document.getElementById("era-row").querySelectorAll(".era-chip").forEach(chip => {
   chip.addEventListener("click", () => {
-    document.getElementById("era-row").querySelectorAll(".era-chip").forEach(c => c.classList.remove("active"));
-    chip.classList.add("active");
     selectedEra = chip.dataset.era;
     startQuiz();
   });
