@@ -235,7 +235,7 @@
 <body>
 <div id="fx-layer"></div>
 <div class="app">
-    <div class="hub-nav-row" style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;"><a href="./" style="display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:#FFFFFF;color:#0F172A;border:1.5px solid #CBD5E1;font-size:12.5px;font-weight:800;text-decoration:none;box-shadow:0 2px 0 #E2E8F0;">← 퀴즈 통합 랭킹전(web)</a><button type="button" class="icon-btn" id="btn-sound" aria-label="소리 켜기/끄기" style="width:38px;height:38px;min-width:38px;min-height:38px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:#FFFFFF;color:#0F172A;border:1.5px solid #CBD5E1;font-size:18px;box-shadow:0 2px 0 #E2E8F0;cursor:pointer;">🔊</button></div>
+    <div class="hub-nav-row" style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;"><a href="./" style="display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:#FFFFFF;color:#0F172A;border:1.5px solid #CBD5E1;font-size:12.5px;font-weight:800;text-decoration:none;box-shadow:0 2px 0 #E2E8F0;">← 퀴즈 통합 랭킹전(web)</a><button type="button" class="icon-btn" id="btn-sound" aria-label="BGM 켜기/끄기" style="width:38px;height:38px;min-width:38px;min-height:38px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:#FFFFFF;color:#0F172A;border:1.5px solid #CBD5E1;font-size:18px;box-shadow:0 2px 0 #E2E8F0;cursor:pointer;">🔊</button></div>
 
   <div class="topbar">
     <div class="brand">
@@ -440,8 +440,9 @@ function startBgm() {
     bgmAudio.loop = true;
     bgmAudio.preload = "auto";
     bgmAudio.playsInline = true;
-    bgmAudio.volume = 0.36;
+    bgmAudio.volume = 0.252;
   }
+  bgmAudio.volume = 0.252;
   bgmAudio.src = BGM_FILES[bgmIdx % BGM_FILES.length];
   const p = bgmAudio.play();
   if (p && typeof p.catch === "function") p.catch(() => {});
@@ -614,7 +615,6 @@ let sfxCtx = null;
 let sfxDuckTimer = null;
 // 정답/오답 효과음: 정답은 밝게 올라가는 딩동댕 차임, 오답은 낮게 떨어지는 땡 버저로 구분한다.
 function playBeep(kind) {
-  if (!soundOn) return;
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return;
   try {
@@ -627,7 +627,7 @@ function playBeep(kind) {
       bgm.volume = Math.min(bgm.volume, 0.1);
       if (sfxDuckTimer) clearTimeout(sfxDuckTimer);
       sfxDuckTimer = setTimeout(() => {
-        try { if (soundOn) bgm.volume = 0.36; } catch {}
+        try { if (soundOn) bgm.volume = 0.252; } catch {}
       }, kind === "clear" ? 750 : 520);
     }
     const now = ctx.currentTime + 0.01;
