@@ -126,12 +126,16 @@
     background: #FFF1F2; border: 2px solid #E11D48; color: #881337;
     font-size: 12px; font-weight: 600; line-height: 1.45;
   }
-  .era-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+  .era-row { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 14px 0 4px; }
   .era-chip {
-    min-height: 38px; padding: 0 12px; border-radius: 999px;
-    border: 2px solid var(--line); background: var(--card2); color: var(--muted);
-    font-size: 12px; font-weight: 800; cursor: pointer;
+    width: 100%; min-height: 52px; padding: 0 18px; border-radius: 14px;
+    border: 2px solid var(--line); background: var(--card2); color: var(--ink);
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 16px; font-weight: 800; cursor: pointer;
+    box-shadow: 0 2px 0 var(--shadow);
   }
+  .era-chip.active { background: #FEF3C7; border-color: #D97706; color: #78350F; }
+  .era-chip:active { transform: translateY(2px); box-shadow: none; }
   .era-chip.active { background: #0284C7; color: #FFFFFF; border-color: #0F172A; }
   .primary-btn {
     width: 100%; min-height: 50px; border-radius: 14px;
@@ -286,12 +290,11 @@
           다른 주차 곡들과 섞인 4지선다 보기에서 정확한 <strong>곡명 + 가수</strong>를 맞혀 보세요! (10문제 · 문항당 20초)
         </div>
         <div class="era-row" id="era-row">
-          <button type="button" class="era-chip active" data-era="all">전체 (1~5위 출제)</button>
-          <button type="button" class="era-chip" data-era="93_95">1993~1995</button>
-          <button type="button" class="era-chip" data-era="96_98">1996~1998</button>
-          <button type="button" class="era-chip" data-era="81_92">1981~1992</button>
+          <button type="button" class="era-chip active" data-era="all"><span>🎵 전체 시대 (1~5위 출제)</span><span>→</span></button>
+          <button type="button" class="era-chip" data-era="93_95"><span>📼 1993~1995년</span><span>→</span></button>
+          <button type="button" class="era-chip" data-era="96_98"><span>💿 1996~1998년</span><span>→</span></button>
+          <button type="button" class="era-chip" data-era="81_92"><span>📻 1981~1992년</span><span>→</span></button>
         </div>
-        <button type="button" class="primary-btn" id="btn-start-quiz">🎬 퀴즈 시작하기</button>
       </div>
 
       <div class="card">
@@ -574,6 +577,7 @@ document.getElementById("era-row").querySelectorAll(".era-chip").forEach(chip =>
     document.getElementById("era-row").querySelectorAll(".era-chip").forEach(c => c.classList.remove("active"));
     chip.classList.add("active");
     selectedEra = chip.dataset.era;
+    startQuiz();
   });
 });
 
@@ -795,7 +799,6 @@ document.getElementById("rank-form").addEventListener("submit", async (e) => {
 document.getElementById("btn-open-tm").addEventListener("click", () => switchTab("tm"));
 document.getElementById("btn-back-from-tm").addEventListener("click", () => switchTab("quiz"));
 document.getElementById("btn-sound").addEventListener("click", toggleSound);
-document.getElementById("btn-start-quiz").addEventListener("click", startQuiz);
 document.getElementById("btn-retry-quiz").addEventListener("click", startQuiz);
 document.getElementById("btn-quit-quiz").addEventListener("click", () => { clearTimers(); stopBgm(); document.getElementById("q-play").classList.add("hidden"); document.getElementById("q-home").classList.remove("hidden"); });
 document.getElementById("btn-back-qhome").addEventListener("click", () => { document.getElementById("q-result").classList.add("hidden"); document.getElementById("q-home").classList.remove("hidden"); });
