@@ -242,6 +242,21 @@
 /* 초기 화면 박스 안 박스: 기본 굵기 */
 .brand-badge,.icon-btn,.tab-btn,.nav-btn,.era-chip{border-width:1px !important;box-shadow:none !important;}
 .primary-btn,.secondary-btn{border-width:1px !important;box-shadow:0 2px 0 rgba(15,23,42,.18) !important;}
+
+/* 홈 명예의 전당: 점수·시간 숨김, 칼럼 누르면 상세 팝업 */
+.rank-col.clickable { cursor: pointer; }
+.rank-col.clickable:active { transform: translateY(1px); }
+.rank-modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.55); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 80; }
+.rank-modal-backdrop.open { display: flex; }
+.rank-modal { background: #fff; color: #0F172A; border: 1px solid #0F172A; border-radius: 20px; width: 100%; max-width: 480px; max-height: calc(100vh - 32px); overflow-y: auto; padding: 18px; }
+.rank-modal-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.rank-modal-title { font-size: 19px; font-weight: 800; }
+.rank-modal-close { margin-left: auto; flex: none; cursor: pointer; font: inherit; font-weight: 800; background: #F1F5F9; color: #0F172A; border: 1px solid #0F172A; border-radius: 999px; padding: 6px 14px; }
+.rank-modal-row { display: flex; align-items: center; gap: 8px; padding: 8px 4px; border-top: 1px solid #E2E8F0; font-size: 14px; font-weight: 700; }
+.rank-modal-row:first-of-type { border-top: none; }
+.rank-modal-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rank-modal-stat { flex: none; font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 800; white-space: nowrap; }
+.rank-modal-empty { text-align: center; font-size: 13px; font-weight: 700; opacity: .65; padding: 14px 0; }
 </style>
 </head>
 <body>
@@ -810,16 +825,53 @@ function finishQuiz() {
   fetchLeaderboard();
 }
 
+
+let homeRankRowsCache = [];
+function closeRankDetailModal() {
+  const bd = document.getElementById("rank-detail-backdrop");
+  if (bd) bd.classList.remove("open");
+}
+function ensureRankDetailModal() {
+  const bd = document.getElementById("rank-detail-backdrop");
+  if (!bd || bd.dataset.bound) return;
+  bd.dataset.bound = "1";
+  document.getElementById("rank-detail-close").addEventListener("click", closeRankDetailModal);
+  bd.addEventListener("click", e => { if (e.target === e.currentTarget) closeRankDetailModal(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeRankDetailModal(); });
+}
+function openRankDetailModal(title, list) {
+  ensureRankDetailModal();
+  document.getElementById("rank-detail-title").textContent = title;
+  const body = (list && list.length) ? list.map((r, i) => {
+    const rank = r.rank || (i + 1);
+    const medal = rank === 1 ? "🥇" : (rank === 2 ? "🥈" : (rank === 3 ? "🥉" : `${rank}`));
+    const tStr = (r.avg_time !== null && r.avg_time !== undefined && Number(r.score) > 0) ? `${Number(r.avg_time).toFixed(1)}s` : "—";
+    return `<div class="rank-modal-row"><span class="rank-modal-name">${medal} ${esc(r.name || "AAA")}</span><span class="rank-modal-stat">${r.score}점 · ${tStr}</span></div>`;
+  }).join("") : `<div class="rank-modal-empty">기록 없음</div>`;
+  document.getElementById("rank-detail-body").innerHTML = body;
+  document.getElementById("rank-detail-backdrop").classList.add("open");
+}
 function renderHomeRankColumns(el, rows, limit = 5) {
+  // 홈 명예의 전당: 시대 5군 칼럼 동시 표시, 점수·시간은 숨기고 순위·이름만. 칼럼을 누르면 상세 팝업.
+  homeRankRowsCache = rows || [];
   el.innerHTML = `<div class="rank-columns">` + ERA_BOARDS.map(b => {
     const list = (rows || []).filter(r => rowEraLevel(r) === b.level).slice(0, limit);
     const body = list.length ? list.map((r, i) => {
       const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `${i + 1}`;
-      const t = (r.score > 0 && r.avg_time !== null && r.avg_time !== undefined) ? `${Number(r.avg_time).toFixed(1)}s` : "-";
-      return `<div class="rank-col-row"><div class="rank-col-name">${medal} ${esc(r.name || "AAA")}</div><div class="rank-col-stat">${r.score}점 · ${t}</div></div>`;
+      return `<div class="rank-col-row"><div class="rank-col-name">${medal} ${esc(r.name || "AAA")}</div></div>`;
     }).join("") : `<div class="rank-col-empty">기록 없음</div>`;
-    return `<div class="rank-col"><div class="rank-col-title">${b.label}<br>랭크</div>${body}</div>`;
+    return `<div class="rank-col clickable" data-rank-board="${b.level}" role="button" tabindex="0" title="랭크 자세히 보기"><div class="rank-col-title">${b.label}<br>랭크</div>${body}</div>`;
   }).join("") + `</div>`;
+  el.querySelectorAll(".rank-col[data-rank-board]").forEach(col => {
+    const open = () => {
+      const b = ERA_BOARDS.find(x => x.level === Number(col.dataset.rankBoard)) || ERA_BOARDS[0];
+      const list = (homeRankRowsCache || []).filter(r => rowEraLevel(r) === b.level).slice(0, 5)
+        .map((r, i) => ({ ...r, rank: i + 1 }));
+      openRankDetailModal(`${b.label} 랭크`, list);
+    };
+    col.addEventListener("click", open);
+    col.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+  });
 }
 
 function renderRankRows(id, rows, limit = 5) {
@@ -940,5 +992,15 @@ document.getElementById("btn-sound").textContent = soundOn ? "🔊" : "🔇";
 populateSelectorsFromIdx(curIdx);
 fetchLeaderboard();
 </script>
+
+<div class="rank-modal-backdrop" id="rank-detail-backdrop" role="dialog" aria-modal="true" aria-labelledby="rank-detail-title">
+  <div class="rank-modal">
+    <div class="rank-modal-head">
+      <div class="rank-modal-title" id="rank-detail-title"></div>
+      <button type="button" class="rank-modal-close" id="rank-detail-close">닫기 ✕</button>
+    </div>
+    <div id="rank-detail-body"></div>
+  </div>
+</div>
 </body>
 </html>
