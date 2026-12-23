@@ -1728,7 +1728,6 @@ document.getElementById("btn-quiz-sound").addEventListener("click", () => {
   lsSet("q00_sound", soundOn ? "1" : "0");
   renderSoundBtn();
   if (soundOn) {
-    ensureAudio();
     startStageBgm(curLevelIdx);
     playBeep("ok");
   } else {
