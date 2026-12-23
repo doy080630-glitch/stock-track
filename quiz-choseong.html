@@ -637,9 +637,9 @@ function startBgm(levelIdx) {
     bgmAudio.loop = true;
     bgmAudio.preload = "auto";
     bgmAudio.playsInline = true;
-    bgmAudio.volume = 0.294;
+    bgmAudio.volume = 0.147;
   }
-  bgmAudio.volume = 0.294;
+  bgmAudio.volume = 0.147;
   if (bgmTrackIdx !== idx) {
     bgmAudio.src = BGM_FILES[idx];
     bgmTrackIdx = idx;
@@ -722,7 +722,7 @@ function playBeep(kind) {
       bgm.volume = Math.min(bgm.volume, 0.1);
       if (sfxDuckTimer) clearTimeout(sfxDuckTimer);
       sfxDuckTimer = setTimeout(() => {
-        try { if (soundOn) bgm.volume = 0.294; } catch {}
+        try { if (soundOn) bgm.volume = 0.147; } catch {}
       }, kind === "clear" ? 750 : 520);
     }
     const now = ctx.currentTime + 0.01;

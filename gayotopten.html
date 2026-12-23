@@ -472,9 +472,9 @@ function startBgm() {
     bgmAudio.loop = true;
     bgmAudio.preload = "auto";
     bgmAudio.playsInline = true;
-    bgmAudio.volume = 0.252;
+    bgmAudio.volume = 0.126;
   }
-  bgmAudio.volume = 0.252;
+  bgmAudio.volume = 0.126;
   bgmAudio.src = BGM_FILES[bgmIdx % BGM_FILES.length];
   const p = bgmAudio.play();
   if (p && typeof p.catch === "function") p.catch(() => {});
@@ -675,7 +675,7 @@ function playBeep(kind) {
       bgm.volume = Math.min(bgm.volume, 0.1);
       if (sfxDuckTimer) clearTimeout(sfxDuckTimer);
       sfxDuckTimer = setTimeout(() => {
-        try { if (soundOn) bgm.volume = 0.252; } catch {}
+        try { if (soundOn) bgm.volume = 0.126; } catch {}
       }, kind === "clear" ? 750 : 520);
     }
     const now = ctx.currentTime + 0.01;
