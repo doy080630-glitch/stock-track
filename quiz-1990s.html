@@ -1005,7 +1005,7 @@ window.GLOBAL_LEADERBOARD_CONFIG = {
 <div class="wrap" id="app-wrap">
   <!-- HOME / STAGE SELECT -->
   <section id="view-home">
-    <div class="hub-nav-row" style="display:flex;margin-bottom:10px;"><a href="./" style="display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:#FFFFFF;color:#0F172A;border:1.5px solid #CBD5E1;font-size:12.5px;font-weight:800;text-decoration:none;box-shadow:0 2px 0 #E2E8F0;">← 퀴즈 통합 랭킹전(web)</a></div>
+    <div class="hub-nav-row" style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;"><a href="./" style="display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:#FFFFFF;color:#0F172A;border:1.5px solid #CBD5E1;font-size:12.5px;font-weight:800;text-decoration:none;box-shadow:0 2px 0 #E2E8F0;">← 퀴즈 통합 랭킹전(web)</a><button type="button" class="icon-btn" id="btn-sound" aria-label="소리 켜기/끄기" style="width:38px;height:38px;min-width:38px;min-height:38px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:#FFFFFF;color:#0F172A;border:1.5px solid #CBD5E1;font-size:18px;box-shadow:0 2px 0 #E2E8F0;cursor:pointer;">🔊</button></div>
     <header class="topbar">
       <div class="brand">
         <span class="logo-badge">1990s</span>
@@ -1014,7 +1014,6 @@ window.GLOBAL_LEADERBOARD_CONFIG = {
           <p class="subtitle">최불암·사오정·국민 말장난 60문제</p>
         </div>
       </div>
-      <button type="button" class="icon-btn" id="btn-sound" aria-label="효과음 토글">소리 ON</button>
     </header>
 
     <div class="hero-stats">
@@ -1559,7 +1558,7 @@ function showView(id) {
 }
 
 function renderSoundBtn() {
-  document.getElementById("btn-sound").textContent = soundOn ? "소리 ON" : "소리 OFF";
+  document.getElementById("btn-sound").textContent = soundOn ? "🔊" : "🔇";
   const qb = document.getElementById("btn-quiz-sound");
   if (qb) qb.textContent = soundOn ? "🔊" : "🔇";
 }
