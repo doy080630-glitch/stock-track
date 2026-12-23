@@ -880,152 +880,43 @@ function calcStars(s) {
 }
 
 
-/* ===== 8-BIT CHIPTUNE STAGE BGM ENGINE (PURE WEB AUDIO) ===== */
-const BGM_TRACKS = [
-  // Stage 1: Upbeat Arcade Adventure (C major, 136 BPM)
-  {
-    bpm: 136,
-    lead: [523,0,659,784, 659,0,523,0, 587,0,698,880, 784,0,659,0, 523,659,784,1047, 988,0,784,0, 880,0,784,659, 587,0,0,0],
-    bass: [131,0,196,0, 131,0,196,0, 147,0,220,0, 196,0,196,0, 131,0,196,0, 165,0,247,0, 175,0,196,0, 131,0,196,0],
-    drum: [1,0,2,0, 3,0,2,2, 1,0,2,0, 3,0,2,3, 1,0,2,0, 3,0,2,2, 1,1,2,0, 3,2,3,0],
-    wave: "square", gain: 0.055
-  },
-  // Stage 2: Bouncy Platformer Groove (G major, 148 BPM)
-  {
-    bpm: 148,
-    lead: [392,494,587,784, 0,740,659,587, 523,0,659,784, 659,587,494,0, 440,523,659,880, 0,784,740,659, 587,740,880,740, 587,0,0,0],
-    bass: [98,147,196,147, 98,147,196,147, 131,196,131,196, 123,147,196,147, 110,165,110,165, 131,165,147,165, 147,185,220,185, 147,0,196,0],
-    drum: [1,2,2,0, 3,0,1,2, 1,0,2,2, 3,2,1,0, 1,2,2,0, 3,0,1,2, 1,1,3,0, 3,3,2,0],
-    wave: "square", gain: 0.055
-  },
-  // Stage 3: Driving Retro Action Chase (A minor, 158 BPM)
-  {
-    bpm: 158,
-    lead: [440,0,523,659, 0,659,587,523, 494,0,587,784, 659,0,523,0, 440,523,659,880, 831,784,659,523, 587,0,659,784, 880,0,659,0],
-    bass: [110,110,220,110, 110,110,220,110, 98,98,196,98, 131,131,196,131, 110,110,220,110, 147,147,220,147, 123,123,196,123, 165,165,110,0],
-    drum: [1,0,3,2, 1,1,3,2, 1,0,3,2, 1,2,3,3, 1,0,3,2, 1,1,3,2, 1,0,3,1, 3,3,2,2],
-    wave: "sawtooth", gain: 0.042
-  },
-  // Stage 4: Tense Neon Speedrun (D minor, 168 BPM)
-  {
-    bpm: 168,
-    lead: [587,0,698,880, 932,880,698,587, 523,0,659,784, 880,784,659,523, 587,698,880,1175, 1047,932,880,698, 659,784,880,932, 1175,0,880,0],
-    bass: [147,220,147,220, 117,175,117,175, 131,196,131,196, 110,165,110,165, 147,220,147,294, 117,175,147,220, 165,220,165,247, 147,147,220,0],
-    drum: [1,2,3,2, 1,2,3,1, 1,2,3,2, 1,1,3,3, 1,2,3,2, 1,2,3,1, 1,3,1,3, 3,2,3,0],
-    wave: "square", gain: 0.052
-  },
-  // Stage 5: Final Boss Battle! (E minor, 180 BPM)
-  {
-    bpm: 180,
-    lead: [659,784,988,1319, 1245,1175,988,784, 659,740,880,1175, 1047,988,880,740, 659,988,1319,1568, 1480,1319,1175,988, 1047,988,880,784, 1319,0,988,0],
-    bass: [165,165,330,165, 147,147,294,147, 131,131,262,131, 123,123,247,123, 165,165,330,165, 196,196,294,196, 131,131,247,247, 165,165,165,0],
-    drum: [1,2,3,1, 1,2,3,2, 1,1,3,1, 1,2,3,3, 1,2,3,1, 1,1,3,2, 1,3,1,3, 3,3,1,3],
-    wave: "square", gain: 0.052
-  }
-];
-
-let bgmAudioCtx = null;
-function ensureAudio() {
-  if (bgmAudioCtx) return bgmAudioCtx;
-  const AC = window.AudioContext || window.webkitAudioContext;
-  if (!AC) return null;
-  try {
-    bgmAudioCtx = new AC();
-    return bgmAudioCtx;
-  } catch (e) {
-    return null;
-  }
-}
-let bgmTimer = null;
-let bgmStep = 0;
+/* ===== 8-BIT CHIPTUNE STAGE BGM ENGINE (BAKED MP3 LOOPS, iOS/WEB UNIVERSAL) ===== */
+const BGM_FILES = ["bgm_1.mp3", "bgm_2.mp3", "bgm_3.mp3", "bgm_4.mp3", "bgm_5.mp3"];
+let bgmAudioEl = null;
 let bgmStageIdx = -1;
-let noiseBuf = null;
 
-function getBgmNoise(ctx) {
-  if (noiseBuf) return noiseBuf;
-  const len = Math.floor(ctx.sampleRate * 0.12);
-  noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
-  const data = noiseBuf.getChannelData(0);
-  for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
-  return noiseBuf;
-}
-
-function bgmTone(ctx, freq, dur, wave, vol) {
-  if (!freq) return;
-  const now = ctx.currentTime;
-  const o = ctx.createOscillator();
-  const g = ctx.createGain();
-  o.type = wave;
-  o.frequency.setValueAtTime(freq, now);
-  g.gain.setValueAtTime(0.0001, now);
-  g.gain.linearRampToValueAtTime(vol, now + 0.008);
-  g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-  o.connect(g);
-  g.connect(ctx.destination);
-  o.start(now);
-  o.stop(now + dur + 0.02);
-}
-
-function bgmDrum(ctx, kind) {
-  if (!kind) return;
-  const now = ctx.currentTime;
-  if (kind === 1) {
-    // 8-bit kick
-    const o = ctx.createOscillator();
-    const g = ctx.createGain();
-    o.type = "triangle";
-    o.frequency.setValueAtTime(140, now);
-    o.frequency.exponentialRampToValueAtTime(38, now + 0.09);
-    g.gain.setValueAtTime(0.14, now);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
-    o.connect(g); g.connect(ctx.destination);
-    o.start(now); o.stop(now + 0.12);
-  } else {
-    // 8-bit hi-hat (2) or snare (3)
-    const src = ctx.createBufferSource();
-    src.buffer = getBgmNoise(ctx);
-    const flt = ctx.createBiquadFilter();
-    flt.type = kind === 3 ? "bandpass" : "highpass";
-    flt.frequency.value = kind === 3 ? 1800 : 5200;
-    const g = ctx.createGain();
-    const dur = kind === 3 ? 0.09 : 0.035;
-    g.gain.setValueAtTime(kind === 3 ? 0.07 : 0.028, now);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-    src.connect(flt); flt.connect(g); g.connect(ctx.destination);
-    src.start(now); src.stop(now + dur + 0.01);
+function getBgmAudio() {
+  if (!bgmAudioEl) {
+    bgmAudioEl = new Audio();
+    bgmAudioEl.loop = true;
+    bgmAudioEl.preload = "auto";
+    bgmAudioEl.playsInline = true;
+    bgmAudioEl.volume = 0.42;
   }
+  return bgmAudioEl;
 }
 
 function stopStageBgm() {
-  if (bgmTimer) {
-    clearInterval(bgmTimer);
-    bgmTimer = null;
-  }
+  if (!bgmAudioEl) return;
+  try {
+    bgmAudioEl.pause();
+  } catch (e) {}
 }
 
 function startStageBgm(idx) {
-  stopStageBgm();
-  bgmStageIdx = Math.max(0, Math.min(BGM_TRACKS.length - 1, idx));
-  if (!soundOn) return;
-  const ctx = ensureAudio();
-  if (!ctx) return;
-  if (ctx.state === "suspended") ctx.resume().catch(() => {});
-  const tr = BGM_TRACKS[bgmStageIdx];
-  const stepMs = (60 / tr.bpm / 2) * 1000; // 8th-note driving pulse
-  bgmStep = 0;
-  const tick = () => {
-    if (!soundOn) { stopStageBgm(); return; }
-    const i = bgmStep % tr.lead.length;
-    const dur = (stepMs / 1000) * 0.88;
-    try {
-      bgmTone(ctx, tr.lead[i], dur, tr.wave, tr.gain);
-      bgmTone(ctx, tr.bass[i], dur * 0.95, "triangle", 0.075);
-      bgmDrum(ctx, tr.drum[i]);
-    } catch (e) {}
-    bgmStep++;
-  };
-  tick();
-  bgmTimer = setInterval(tick, stepMs);
+  bgmStageIdx = Math.max(0, Math.min(BGM_FILES.length - 1, idx));
+  if (!soundOn) { stopStageBgm(); return; }
+  const a = getBgmAudio();
+  const target = BGM_FILES[bgmStageIdx];
+  try {
+    if (a.getAttribute("data-src") !== target) {
+      a.setAttribute("data-src", target);
+      a.src = target;
+      a.currentTime = 0;
+    }
+    const p = a.play();
+    if (p && typeof p.catch === "function") p.catch(() => {});
+  } catch (e) {}
 }
 
 document.addEventListener("visibilitychange", () => {
