@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>체스 게임 (1P vs AI)</title>
+<title>체스 게임 (1P / 2P)</title>
 <style>
   :root {
     --bg: #F6F3EC;
@@ -572,7 +572,7 @@
   <div class="topbar">
     <div class="title-wrap">
       <h1 class="title">♟️ 체스 게임</h1>
-      <span class="subtitle">1P vs 컴퓨터</span>
+      <span class="subtitle" id="mode-subtitle">1P vs 컴퓨터</span>
     </div>
     <div class="topbar-right">
       <button type="button" class="sound-btn" id="btn-sound" aria-label="효과음 켜기/끄기">🔊</button>
@@ -611,18 +611,26 @@
 
     <div class="panel">
       <div class="card">
-        <div class="label-sm">컴퓨터 난이도</div>
-        <div class="seg-row" id="diff-row">
-          <button class="seg-btn" data-diff="0">왕초보</button>
-          <button class="seg-btn" data-diff="1">입문</button>
-          <button class="seg-btn active" data-diff="2">중급</button>
-          <button class="seg-btn" data-diff="3">고수</button>
+        <div class="label-sm">게임 모드</div>
+        <div class="seg-row two" id="mode-row">
+          <button class="seg-btn active" data-mode="1p">1P (vs 컴퓨터)</button>
+          <button class="seg-btn" data-mode="2p">2P (둘이서)</button>
         </div>
 
-        <div class="label-sm">내 말 선택 (선택 시 새 게임)</div>
-        <div class="seg-row two" id="color-row">
-          <button class="seg-btn active" data-color="w">백 (선공)</button>
-          <button class="seg-btn" data-color="b">흑 (후공)</button>
+        <div id="ai-options">
+          <div class="label-sm">컴퓨터 난이도</div>
+          <div class="seg-row" id="diff-row">
+            <button class="seg-btn" data-diff="0">왕초보</button>
+            <button class="seg-btn" data-diff="1">입문</button>
+            <button class="seg-btn active" data-diff="2">중급</button>
+            <button class="seg-btn" data-diff="3">고수</button>
+          </div>
+
+          <div class="label-sm">내 말 선택 (선택 시 새 게임)</div>
+          <div class="seg-row two" id="color-row">
+            <button class="seg-btn active" data-color="w">백 (선공)</button>
+            <button class="seg-btn" data-color="b">흑 (후공)</button>
+          </div>
         </div>
       </div>
 
@@ -800,7 +808,8 @@
   }
 
   let stats = loadJson(KEY_STATS, { w: 0, d: 0, l: 0 });
-  let prefs = loadJson(KEY_PREFS, { diff: 2, playerColor: 'w', flipped: false });
+  let prefs = loadJson(KEY_PREFS, { mode: '1p', diff: 2, playerColor: 'w', flipped: false });
+  if (!prefs.mode) prefs.mode = '1p';
 
   // === Chess Engine State ===
   function initialBoard() {
@@ -1140,6 +1149,11 @@
       gameOver = true;
       if (inCheck) {
         const winner = enemy(state.turn);
+        if (prefs.mode === '2p') {
+          const wLabel = winner === 'w' ? '백(1P)' : '흑(2P)';
+          gameResultText = `체크메이트! ${wLabel} 승리 🎉`;
+          return { over: true, outcome: 'w', text: gameResultText, desc: `${wLabel}의 멋진 승리예요! 새 게임으로 다시 붙어 보세요.` };
+        }
         const playerWon = winner === prefs.playerColor;
         gameResultText = playerWon ? '체크메이트! 승리했어요 🎉' : '체크메이트! 컴퓨터가 이겼어요';
         return { over: true, outcome: playerWon ? 'w' : 'l', text: gameResultText, desc: playerWon ? '멋진 승부였어요!' : '다음 판에 다시 도전해 보세요.' };
@@ -1504,7 +1518,7 @@
 
     const status = checkGameStatus();
     const inCheck = !status.over && isInCheck(state.board, state.turn);
-    if (status.over && recordStats) {
+    if (status.over && recordStats && prefs.mode === '1p') {
       if (status.outcome === 'w') stats.w++;
       else if (status.outcome === 'l') stats.l++;
       else stats.d++;
@@ -1535,7 +1549,7 @@
     animateMoveSequence(m, movingPiece, isCapture, isCastle, () => {
       if (status.over) {
         setTimeout(() => showGameOver(status.text, status.desc), 160);
-      } else if (state.turn !== prefs.playerColor) {
+      } else if (prefs.mode === '1p' && state.turn !== prefs.playerColor) {
         scheduleAiMove();
       }
     });
@@ -1564,7 +1578,7 @@
   function undoMove() {
     if (aiThinking || state.history.length === 0) return;
     // Undo back to player's turn (usually 2 plies if AI already replied)
-    const steps = (state.turn === prefs.playerColor && state.history.length >= 2) ? 2 : 1;
+    const steps = (prefs.mode === '1p' && state.turn === prefs.playerColor && state.history.length >= 2) ? 2 : 1;
     for (let i = 0; i < steps; i++) {
       if (state.history.length === 0) break;
       const curKey = posKey(state);
@@ -1604,7 +1618,7 @@
     document.getElementById('promo-overlay').classList.remove('show');
     saveCurrentGame();
     render();
-    if (prefs.playerColor === 'b') {
+    if (prefs.mode === '1p' && prefs.playerColor === 'b') {
       scheduleAiMove();
     }
   }
@@ -1656,8 +1670,18 @@
       return;
     }
     const inCheck = isInCheck(state.board, state.turn);
-    const isMyTurn = state.turn === prefs.playerColor;
     const colorName = state.turn === 'w' ? '백' : '흑';
+    if (prefs.mode === '2p') {
+      const pTag = state.turn === 'w' ? '1P' : '2P';
+      if (inCheck) {
+        banner.classList.add('check');
+        text.textContent = `체크! ${colorName}(${pTag}) 왕을 지켜 주세요`;
+      } else {
+        text.textContent = `${colorName}(${pTag}) 차례예요`;
+      }
+      return;
+    }
+    const isMyTurn = state.turn === prefs.playerColor;
     if (inCheck) {
       banner.classList.add('check');
       text.textContent = isMyTurn ? `체크! (${colorName}) 왕을 지켜 주세요` : `체크! 컴퓨터(${colorName}) 차례`;
@@ -1694,23 +1718,46 @@
   function render() {
     document.getElementById('stats-pill').textContent = `${stats.w}승 ${stats.d}무 ${stats.l}패`;
 
-    // Difficulty & color active buttons
-    document.querySelectorAll('#diff-row .seg-btn').forEach(btn => {
+    // Mode, difficulty & color active buttons
+    const is2P = prefs.mode === '2p';
+    document.querySelectorAll('#mode-row .seg-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.mode === prefs.mode);
+    });
+    document.getElementById('ai-options').style.display = is2P ? 'none' : 'block';
+    document.getElementById('mode-subtitle').textContent = is2P ? '2P 둘이서' : '1P vs 컴퓨터';
+    document.querySelectorAll('#mode-row .seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const nextMode = btn.dataset.mode;
+      if (nextMode === prefs.mode) return;
+      prefs.mode = nextMode;
+      prefs.flipped = false;
+      saveJson(KEY_PREFS, prefs);
+      startNewGame();
+    });
+  });
+
+  document.querySelectorAll('#diff-row .seg-btn').forEach(btn => {
       btn.classList.toggle('active', Number(btn.dataset.diff) === prefs.diff);
     });
     document.querySelectorAll('#color-row .seg-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.color === prefs.playerColor);
     });
 
-    // Player bars (orientation follows flipped OR playerColor)
-    const bottomColor = prefs.flipped ? (prefs.playerColor === 'w' ? 'b' : 'w') : prefs.playerColor;
+    // Player bars (orientation follows flipped OR playerColor/white)
+    const baseBottom = is2P ? 'w' : prefs.playerColor;
+    const bottomColor = prefs.flipped ? enemy(baseBottom) : baseBottom;
     const topColor = enemy(bottomColor);
     const diffLabel = prefs.diff === 0 ? '왕초보' : (prefs.diff === 1 ? '입문' : (prefs.diff === 2 ? '중급' : '고수'));
-    const isTopPlayer = topColor === prefs.playerColor;
     document.getElementById('dot-top').className = `piece-dot ${topColor}`;
     document.getElementById('dot-bottom').className = `piece-dot ${bottomColor}`;
-    document.getElementById('name-top').textContent = isTopPlayer ? `나 (1P · ${topColor==='w'?'백':'흑'})` : `컴퓨터 (${diffLabel} · ${topColor==='w'?'백':'흑'})`;
-    document.getElementById('name-bottom').textContent = isTopPlayer ? `컴퓨터 (${diffLabel} · ${bottomColor==='w'?'백':'흑'})` : `나 (1P · ${bottomColor==='w'?'백':'흑'})`;
+    if (is2P) {
+      document.getElementById('name-top').textContent = topColor === 'w' ? '1P (백)' : '2P (흑)';
+      document.getElementById('name-bottom').textContent = bottomColor === 'w' ? '1P (백)' : '2P (흑)';
+    } else {
+      const isTopPlayer = topColor === prefs.playerColor;
+      document.getElementById('name-top').textContent = isTopPlayer ? `나 (1P · ${topColor==='w'?'백':'흑'})` : `컴퓨터 (${diffLabel} · ${topColor==='w'?'백':'흑'})`;
+      document.getElementById('name-bottom').textContent = isTopPlayer ? `컴퓨터 (${diffLabel} · ${bottomColor==='w'?'백':'흑'})` : `나 (1P · ${bottomColor==='w'?'백':'흑'})`;
+    }
 
     document.getElementById('bar-top').classList.toggle('active', !gameOver && state.turn === topColor);
     document.getElementById('bar-bottom').classList.toggle('active', !gameOver && state.turn === bottomColor);
@@ -1800,7 +1847,7 @@
     }
 
     document.getElementById('btn-undo').disabled = aiThinking || state.history.length === 0;
-    document.getElementById('btn-hint').disabled = aiThinking || gameOver || state.turn !== prefs.playerColor;
+    document.getElementById('btn-hint').disabled = aiThinking || gameOver || (prefs.mode === '1p' && state.turn !== prefs.playerColor);
 
     renderStatus();
   }
@@ -1808,7 +1855,7 @@
   function onSquareTap(r, c) {
     unlockAudio();
     if (gameOver || aiThinking || pendingPromo || activeAnimCount > 0) return;
-    if (state.turn !== prefs.playerColor) return;
+    if (prefs.mode === '1p' && state.turn !== prefs.playerColor) return;
 
     const p = state.board[r][c];
     // Move to target square if valid
@@ -1825,7 +1872,8 @@
     }
 
     // Select own piece
-    if (p && p[0] === prefs.playerColor) {
+    const activeColor = prefs.mode === '2p' ? state.turn : prefs.playerColor;
+    if (p && p[0] === activeColor) {
       if (selected && selected.r === r && selected.c === c) {
         selected = null;
         legalForSelected = [];
@@ -1878,7 +1926,7 @@
   document.getElementById('btn-undo').addEventListener('click', undoMove);
 
   document.getElementById('btn-hint').addEventListener('click', () => {
-    if (aiThinking || gameOver || state.turn !== prefs.playerColor) return;
+    if (aiThinking || gameOver || (prefs.mode === '1p' && state.turn !== prefs.playerColor)) return;
     hintMove = pickBestMove(state, Math.max(2, prefs.diff));
     render();
   });
@@ -1908,7 +1956,7 @@
   updateSoundBtn();
   loadCurrentGame();
   render();
-  if (!gameOver && state.turn !== prefs.playerColor) {
+  if (!gameOver && prefs.mode === '1p' && state.turn !== prefs.playerColor) {
     scheduleAiMove();
   }
 })();
