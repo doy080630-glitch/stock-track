@@ -324,7 +324,7 @@
 
   .seg-row {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 6px;
   }
   .seg-row.two {
@@ -539,6 +539,7 @@
       <div class="card">
         <div class="label-sm">컴퓨터 난이도</div>
         <div class="seg-row" id="diff-row">
+          <button class="seg-btn" data-diff="0">왕초보</button>
           <button class="seg-btn" data-diff="1">입문</button>
           <button class="seg-btn active" data-diff="2">중급</button>
           <button class="seg-btn" data-diff="3">고수</button>
@@ -1182,6 +1183,20 @@
   function pickBestMove(s, diff) {
     const moves = legalMoves(s, s.turn);
     if (moves.length === 0) return null;
+    // 왕초보: 대부분 무작위 합법 수를 두고, 가끔만 기물 점수만 가볍게 봄
+    if (diff === 0) {
+      if (Math.random() < 0.72) {
+        return moves[Math.floor(Math.random() * moves.length)];
+      }
+      const maximizing = s.turn === 'w';
+      const scored0 = moves.map(m => {
+        const next = applyMoveRaw(s, m);
+        const score = evaluate(next) + (Math.random() - 0.5) * 420;
+        return { m, score };
+      });
+      scored0.sort((a, b) => maximizing ? (b.score - a.score) : (a.score - b.score));
+      return scored0[0].m;
+    }
     moves.sort((a, b) => scoreMoveOrder(b) - scoreMoveOrder(a));
     const maximizing = s.turn === 'w';
     const depth = diff === 1 ? 1 : (diff === 2 ? 2 : 3);
@@ -1433,7 +1448,7 @@
     // Player bars (orientation follows flipped OR playerColor)
     const bottomColor = prefs.flipped ? (prefs.playerColor === 'w' ? 'b' : 'w') : prefs.playerColor;
     const topColor = enemy(bottomColor);
-    const diffLabel = prefs.diff === 1 ? '입문' : (prefs.diff === 2 ? '중급' : '고수');
+    const diffLabel = prefs.diff === 0 ? '왕초보' : (prefs.diff === 1 ? '입문' : (prefs.diff === 2 ? '중급' : '고수'));
     const isTopPlayer = topColor === prefs.playerColor;
     document.getElementById('dot-top').className = `piece-dot ${topColor}`;
     document.getElementById('dot-bottom').className = `piece-dot ${bottomColor}`;
