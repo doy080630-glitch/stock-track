@@ -370,6 +370,44 @@
     background: var(--accent-soft);
     color: var(--accent);
   }
+  .turn-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .timer-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 52px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer-badge.warn {
+    background: #FEF3C7;
+    border-color: #F59E0B;
+    color: #92400E;
+  }
+  .timer-badge.urgent {
+    background: #FEE2E2;
+    border-color: #EF4444;
+    color: #B91C1C;
+    animation: timerPulse 0.6s ease-in-out infinite alternate;
+  }
+  .timer-badge.off {
+    opacity: 0.45;
+  }
+  @keyframes timerPulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.06); }
+  }
 
   .panel {
     display: flex;
@@ -605,7 +643,10 @@
 
       <div class="status-banner" id="status-banner">
         <span id="status-text">내 차례예요 (백)</span>
-        <span id="turn-badge">1수</span>
+        <div class="turn-meta">
+          <span class="timer-badge" id="timer-badge">30초</span>
+          <span id="turn-badge">1수</span>
+        </div>
       </div>
     </div>
 
@@ -847,6 +888,84 @@
   let pendingPromo = null; // { from, to, color }
   let aiThinking = false;
   let gameOver = false;
+  const TURN_LIMIT_SEC = 30;
+  let turnTimeLeft = TURN_LIMIT_SEC;
+  let turnTimerId = null;
+  let timeoutFlashText = '';
+  let timeoutFlashTimer = null;
+
+  function stopTurnTimer() {
+    if (turnTimerId !== null) {
+      clearInterval(turnTimerId);
+      turnTimerId = null;
+    }
+  }
+
+  function updateTimerBadge() {
+    const el = document.getElementById('timer-badge');
+    if (!el) return;
+    el.className = 'timer-badge';
+    if (gameOver || aiThinking) {
+      el.textContent = gameOver ? '종료' : 'AI';
+      el.classList.add('off');
+      return;
+    }
+    if (prefs.mode === '1p' && state.turn !== prefs.playerColor) {
+      el.textContent = 'AI';
+      el.classList.add('off');
+      return;
+    }
+    el.textContent = `${turnTimeLeft}초`;
+    if (turnTimeLeft <= 5) el.classList.add('urgent');
+    else if (turnTimeLeft <= 10) el.classList.add('warn');
+  }
+
+  function flashTimeoutNotice(msg) {
+    timeoutFlashText = msg;
+    if (timeoutFlashTimer) clearTimeout(timeoutFlashTimer);
+    renderStatus();
+    timeoutFlashTimer = setTimeout(() => {
+      timeoutFlashText = '';
+      renderStatus();
+    }, 1800);
+  }
+
+  function triggerRandomTimeoutMove() {
+    stopTurnTimer();
+    if (gameOver || aiThinking || activeAnimCount > 0) return;
+    if (prefs.mode === '1p' && state.turn !== prefs.playerColor) return;
+    if (pendingPromo) {
+      pendingPromo = null;
+      document.getElementById('promo-overlay').classList.remove('show');
+    }
+    const all = legalMoves(state, state.turn);
+    if (!all || all.length === 0) return;
+    const m = all[Math.floor(Math.random() * all.length)];
+    const colorName = state.turn === 'w' ? '백' : '흑';
+    flashTimeoutNotice(`시간 초과! ${colorName} 랜덤 이동`);
+    commitMove(m, true);
+  }
+
+  function startTurnTimer(reset = true) {
+    stopTurnTimer();
+    if (reset) turnTimeLeft = TURN_LIMIT_SEC;
+    updateTimerBadge();
+    if (gameOver || aiThinking) return;
+    if (prefs.mode === '1p' && state.turn !== prefs.playerColor) return;
+    turnTimerId = setInterval(() => {
+      if (gameOver || aiThinking) {
+        stopTurnTimer();
+        updateTimerBadge();
+        return;
+      }
+      if (activeAnimCount > 0) return;
+      turnTimeLeft = Math.max(0, turnTimeLeft - 1);
+      updateTimerBadge();
+      if (turnTimeLeft <= 0) {
+        triggerRandomTimeoutMove();
+      }
+    }, 1000);
+  }
   let gameResultText = '';
 
   function cloneStateShallow(s) {
@@ -1500,6 +1619,7 @@
 
     const snap = cloneStateShallow(state);
     state.history.push(snap);
+    stopTurnTimer();
 
     const next = applyMoveRaw(state, m);
     state.board = next.board;
@@ -1548,15 +1668,20 @@
 
     animateMoveSequence(m, movingPiece, isCapture, isCastle, () => {
       if (status.over) {
+        stopTurnTimer();
+        updateTimerBadge();
         setTimeout(() => showGameOver(status.text, status.desc), 160);
       } else if (prefs.mode === '1p' && state.turn !== prefs.playerColor) {
         scheduleAiMove();
+      } else {
+        startTurnTimer(true);
       }
     });
   }
 
   function scheduleAiMove() {
     if (gameOver || aiThinking) return;
+    stopTurnTimer();
     aiThinking = true;
     renderStatus();
     setTimeout(() => {
@@ -1601,9 +1726,13 @@
     document.getElementById('over-overlay').classList.remove('show');
     saveCurrentGame();
     render();
+    startTurnTimer(true);
   }
 
   function startNewGame() {
+    stopTurnTimer();
+    timeoutFlashText = '';
+    if (timeoutFlashTimer) { clearTimeout(timeoutFlashTimer); timeoutFlashTimer = null; }
     aiThinking = false;
     gameOver = false;
     gameResultText = '';
@@ -1620,6 +1749,8 @@
     render();
     if (prefs.mode === '1p' && prefs.playerColor === 'b') {
       scheduleAiMove();
+    } else {
+      startTurnTimer(true);
     }
   }
 
@@ -1658,10 +1789,16 @@
     const badge = document.getElementById('turn-badge');
     banner.className = 'status-banner';
     badge.textContent = `${state.fullmove}수`;
+    updateTimerBadge();
 
     if (gameOver) {
       banner.classList.add('over');
       text.textContent = gameResultText || '대국 종료';
+      return;
+    }
+    if (timeoutFlashText) {
+      banner.classList.add('check');
+      text.textContent = timeoutFlashText;
       return;
     }
     if (aiThinking) {
@@ -1725,18 +1862,8 @@
     });
     document.getElementById('ai-options').style.display = is2P ? 'none' : 'block';
     document.getElementById('mode-subtitle').textContent = is2P ? '2P 둘이서' : '1P vs 컴퓨터';
-    document.querySelectorAll('#mode-row .seg-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const nextMode = btn.dataset.mode;
-      if (nextMode === prefs.mode) return;
-      prefs.mode = nextMode;
-      prefs.flipped = false;
-      saveJson(KEY_PREFS, prefs);
-      startNewGame();
-    });
-  });
 
-  document.querySelectorAll('#diff-row .seg-btn').forEach(btn => {
+    document.querySelectorAll('#diff-row .seg-btn').forEach(btn => {
       btn.classList.toggle('active', Number(btn.dataset.diff) === prefs.diff);
     });
     document.querySelectorAll('#color-row .seg-btn').forEach(btn => {
@@ -1890,6 +2017,17 @@
   }
 
   // === Bind Controls ===
+  document.querySelectorAll('#mode-row .seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const nextMode = btn.dataset.mode;
+      if (nextMode === prefs.mode) return;
+      prefs.mode = nextMode;
+      prefs.flipped = false;
+      saveJson(KEY_PREFS, prefs);
+      startNewGame();
+    });
+  });
+
   document.querySelectorAll('#diff-row .seg-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       prefs.diff = Number(btn.dataset.diff);
@@ -1958,6 +2096,8 @@
   render();
   if (!gameOver && prefs.mode === '1p' && state.turn !== prefs.playerColor) {
     scheduleAiMove();
+  } else if (!gameOver) {
+    startTurnTimer(true);
   }
 })();
 </script>
