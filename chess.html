@@ -606,6 +606,14 @@
     gap: 8px;
     margin: 0 0 16px;
   }
+  .start-seg.four {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .start-seg.four .start-seg-btn {
+    font-size: 12px;
+    padding: 0 2px;
+  }
   .start-seg-btn {
     min-height: 44px;
     border-radius: 12px;
@@ -814,6 +822,15 @@
     <div class="start-seg" id="start-mode-seg">
       <button type="button" class="start-seg-btn active" data-start-mode="1p">1P vs AI</button>
       <button type="button" class="start-seg-btn" data-start-mode="2p">2P vs 2P</button>
+    </div>
+    <div id="start-diff-wrap">
+      <div class="start-field-label">AI 난이도</div>
+      <div class="start-seg four" id="start-diff-seg">
+        <button type="button" class="start-seg-btn" data-start-diff="0">왕초보</button>
+        <button type="button" class="start-seg-btn" data-start-diff="1">입문</button>
+        <button type="button" class="start-seg-btn active" data-start-diff="2">중급</button>
+        <button type="button" class="start-seg-btn" data-start-diff="3">고수</button>
+      </div>
     </div>
     <div class="start-field-label">선공 (먼저 두는 쪽)</div>
     <div class="start-seg" id="start-turn-seg">
@@ -2241,7 +2258,24 @@
     document.querySelectorAll('#start-mode-seg .start-seg-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.startMode === prefs.mode);
     });
+    const wrap = document.getElementById('start-diff-wrap');
+    if (wrap) wrap.style.display = (prefs.mode === '1p') ? 'block' : 'none';
   }
+
+  function updateStartDiffUi() {
+    document.querySelectorAll('#start-diff-seg .start-seg-btn').forEach(btn => {
+      btn.classList.toggle('active', Number(btn.dataset.startDiff) === prefs.diff);
+    });
+  }
+
+  document.querySelectorAll('#start-diff-seg .start-seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      prefs.diff = Number(btn.dataset.startDiff);
+      saveJson(KEY_PREFS, prefs);
+      updateStartDiffUi();
+      render();
+    });
+  });
 
   document.querySelectorAll('#start-mode-seg .start-seg-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -2301,6 +2335,7 @@
   updateSoundBtn();
   updateTimeToggleUi();
   updateStartModeUi();
+  updateStartDiffUi();
   updateStartTurnUi();
   loadCurrentGame();
   render();
