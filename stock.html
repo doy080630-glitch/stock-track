@@ -83,7 +83,8 @@ body {
 .search-drop {
   position: absolute; top: 48px; left: 0; right: 0; z-index: 40;
   background: var(--card); border-radius: 16px; box-shadow: var(--shadow);
-  overflow: hidden; display: none;
+  overflow-y: auto; max-height: min(60vh, 420px); display: none;
+  -webkit-overflow-scrolling: touch;
 }
 .search-drop.open { display: block; }
 .s-item {
@@ -99,6 +100,8 @@ body {
   scrollbar-width: none; min-width: 0;
 }
 .watch-strip::-webkit-scrollbar { display: none; }
+.watch-strip.expanded { flex-wrap: wrap; overflow-x: visible; }
+.w-chip.w-more { background: var(--fill); color: var(--quiet); font-weight: 700; }
 .w-chip {
   flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
   height: 36px; padding: 0 12px; border-radius: 999px;
@@ -296,7 +299,7 @@ canvas.chart-cv { width: 100%; display: block; border-radius: 12px; background: 
   <div class="header">
     <div class="title-grp">
       <h1>주식 매매 타이밍</h1>
-      <div class="sub">웹 버전 · 국장/미장 12종 · 매크로 방어 · 공포탐욕 · 4관점 스코어카드</div>
+      <div class="sub">웹 버전 · 국장/미장 <span id="sub-count">71</span>종 · 매크로 방어 · 공포탐욕 · 4관점 스코어카드</div>
     </div>
   </div>
 
@@ -410,6 +413,7 @@ canvas.chart-cv { width: 100%; display: block; border-radius: 12px; background: 
     stock: null,
     autoSec: 0,
     autoTimer: null,
+    watchExpanded: false,
   };
 
   function esc(s) {
@@ -457,17 +461,35 @@ canvas.chart-cv { width: 100%; display: block; border-radius: 12px; background: 
     try { localStorage.setItem(LS_WATCH, JSON.stringify(state.watchlist)); } catch (e) {}
   }
 
+  const WATCH_PEEK = 12;
   function renderWatchlist() {
     const strip = document.getElementById("watch-strip");
-    strip.innerHTML = state.watchlist.map(it => {
+    const all = state.watchlist;
+    const expandable = all.length > WATCH_PEEK;
+    const expanded = expandable && state.watchExpanded;
+    let shown = all;
+    if (expandable && !expanded) {
+      shown = all.slice(0, WATCH_PEEK);
+      if (state.symbol && !shown.some(x => x.symbol === state.symbol)) {
+        const cur = all.find(x => x.symbol === state.symbol);
+        if (cur) shown = shown.slice(0, WATCH_PEEK - 1).concat([cur]);
+      }
+    }
+    strip.classList.toggle("expanded", expanded);
+    strip.innerHTML = shown.map(it => {
       const act = it.symbol === state.symbol ? "active" : "";
       return `<button class="w-chip ${act}" data-sym="${esc(it.symbol)}">
         <span>${esc(it.name)}</span>
         <span class="w-x" data-del="${esc(it.symbol)}" title="삭제">×</span>
       </button>`;
-    }).join("");
+    }).join("") + (expandable ? `<button class="w-chip w-more" id="btn-watch-more">${expanded ? "접기 ▴" : `전체 ${all.length}종목 ▾`}</button>` : "");
     strip.querySelectorAll(".w-chip").forEach(btn => {
       btn.addEventListener("click", ev => {
+        if (btn.id === "btn-watch-more") {
+          state.watchExpanded = !state.watchExpanded;
+          renderWatchlist();
+          return;
+        }
         const del = ev.target && ev.target.getAttribute("data-del");
         if (del) {
           ev.stopPropagation();
@@ -510,6 +532,9 @@ canvas.chart-cv { width: 100%; display: block; border-radius: 12px; background: 
     try {
       const r = await fetch(`stock-data/snapshot.json${force ? "?t=" + Date.now() : ""}`);
       SNAP = await r.json();
+      const subCnt = document.getElementById("sub-count");
+      const snapCount = (SNAP.watchlist && SNAP.watchlist.length) || Object.keys(SNAP.stocks || {}).length;
+      if (subCnt && snapCount) subCnt.textContent = snapCount;
       if (SNAP.macro) state.macro = SNAP.macro;
       if (SNAP.watchlist && !state.watchlist.length) state.watchlist = SNAP.watchlist;
       if (SNAP.stocks && SNAP.stocks[state.symbol]) state.stock = SNAP.stocks[state.symbol];
@@ -545,7 +570,8 @@ canvas.chart-cv { width: 100%; display: block; border-radius: 12px; background: 
       state.stock = SNAP.stocks[state.symbol];
       renderAll();
     } else {
-      showErr("웹 정적 버전에서는 기본 제공 12개 종목(삼성전자·SK하이닉스·KODEX 코스닥150·NAVER·현대차·GOOGL·NVDA·AAPL·MSFT·TSLA·AMZN·QQQ)을 바로 볼 수 있어요.");
+      const totalCnt = (SNAP && SNAP.watchlist ? SNAP.watchlist.length : 0);
+      showErr(`웹 정적 버전에서는 기본 제공 ${totalCnt}개 종목만 바로 볼 수 있어요. 검색창에서 종목을 골라 주세요.`);
     }
   }
   async function fetchMacro(force = false) { await loadSnapshot(force); }
@@ -1095,7 +1121,7 @@ canvas.chart-cv { width: 100%; display: block; border-radius: 12px; background: 
         } else {
           sDrop.innerHTML = items.map(it => `<div class="s-item" data-sym="${esc(it.symbol)}" data-name="${esc(it.name)}" data-mkt="${esc(it.market)}">
             <div><span class="s-name">${esc(it.name)}</span> <span class="s-meta">${esc(it.symbol)}</span></div>
-            <span class="s-meta">${esc(it.exchange)}</span>
+            <span class="s-meta">${esc(it.exchange || (it.market === "KR" ? "국장" : "미장"))}</span>
           </div>`).join("");
           sDrop.querySelectorAll(".s-item").forEach(el => {
             el.addEventListener("click", () => {

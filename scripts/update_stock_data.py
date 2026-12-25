@@ -10,6 +10,7 @@ KST = timezone(timedelta(hours=9))
 UA_CHROME = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 
 WATCHLIST = [
+    # 1) 기존 12종목 (원본 유지)
     {"symbol": "005930.KS", "name": "삼성전자", "market": "KR"},
     {"symbol": "000660.KS", "name": "SK하이닉스", "market": "KR"},
     {"symbol": "229200.KS", "name": "KODEX 코스닥150", "market": "KR"},
@@ -22,14 +23,84 @@ WATCHLIST = [
     {"symbol": "TSLA", "name": "테슬라", "market": "US"},
     {"symbol": "AMZN", "name": "아마존", "market": "US"},
     {"symbol": "QQQ", "name": "나스닥100 QQQ", "market": "US"},
+    # 2) 토스증권 관심종목 기본 목록 (캡처 IMG_8584~8586, 중복·기존 제외)
+    {"symbol": "IREN", "name": "아이렌", "market": "US"},
+    {"symbol": "PURR", "name": "하이퍼리퀴드 스트래티지스", "market": "US"},
+    {"symbol": "CRCL", "name": "써클 인터넷 그룹", "market": "US"},
+    {"symbol": "BTCS", "name": "BTCS", "market": "US"},
+    {"symbol": "SBET", "name": "샤프링크 게이밍", "market": "US"},
+    {"symbol": "BMNR", "name": "비트마인 이머션 테크놀로지스", "market": "US"},
+    {"symbol": "ORN", "name": "오라이온 그룹 홀딩스", "market": "US"},
+    {"symbol": "CDNL", "name": "카디널 인프라스트럭처 그룹", "market": "US"},
+    {"symbol": "MSTR", "name": "스트래티지", "market": "US"},
+    {"symbol": "COIN", "name": "코인베이스", "market": "US"},
+    {"symbol": "SECZ", "name": "시큐리타이즈", "market": "US"},
+    {"symbol": "INTU", "name": "인튜이트", "market": "US"},
+    {"symbol": "AVGO", "name": "브로드컴", "market": "US"},
+    {"symbol": "CRWD", "name": "크라우드스트라이크 홀딩스", "market": "US"},
+    {"symbol": "MRVL", "name": "마벨 테크놀로지", "market": "US"},
+    {"symbol": "SPCX", "name": "스페이스X", "market": "US"},
+    {"symbol": "GOOG", "name": "알파벳 C", "market": "US"},
+    {"symbol": "MCD", "name": "맥도날드", "market": "US"},
+    {"symbol": "KO", "name": "코카콜라", "market": "US"},
+    {"symbol": "XOM", "name": "엑슨 모빌", "market": "US"},
+    {"symbol": "KMI", "name": "킨더 모건", "market": "US"},
+    {"symbol": "LNG", "name": "셰니어 에너지", "market": "US"},
+    {"symbol": "WMB", "name": "윌리엄스 컴퍼니스", "market": "US"},
+    {"symbol": "STRF", "name": "스트래티지 스트라이프 우선주(10.00%)", "market": "US"},
+    {"symbol": "STRK", "name": "스트래티지 스트라이크 우선주(8.00%)", "market": "US"},
+    {"symbol": "STRD", "name": "스트래티지 스트라이드 우선주(10.000%)", "market": "US"},
+    {"symbol": "STRC", "name": "스트래티지 스트레치 우선주(9.00%)", "market": "US"},
+    # 3) 토스증권 관심종목 ETF (캡처 IMG_8587~8589, QQQ는 기존)
+    {"symbol": "RSSX", "name": "RSSX (미국주식+금·비트코인)", "market": "US"},
+    {"symbol": "SPBC", "name": "SPBC (미국주식+비트코인)", "market": "US"},
+    {"symbol": "MSTY", "name": "MSTY (MSTR 옵션인컴)", "market": "US"},
+    {"symbol": "VOO", "name": "VOO (S&P 500)", "market": "US"},
+    {"symbol": "DIVO", "name": "DIVO (배당 인컴)", "market": "US"},
+    {"symbol": "JEPI", "name": "JEPI (S&P500 커버드콜)", "market": "US"},
+    {"symbol": "JEPQ", "name": "JEPQ (나스닥100 커버드콜)", "market": "US"},
+    {"symbol": "SCHD", "name": "SCHD (미국 배당)", "market": "US"},
+    {"symbol": "XLV", "name": "XLV (헬스케어)", "market": "US"},
+    {"symbol": "SOXX", "name": "SOXX (반도체)", "market": "US"},
+    {"symbol": "LVHI", "name": "LVHI (해외 저변동 배당)", "market": "US"},
+    {"symbol": "SPYD", "name": "SPYD (S&P500 고배당)", "market": "US"},
+    {"symbol": "ARKK", "name": "ARKK (혁신 기술)", "market": "US"},
+    {"symbol": "XEMD", "name": "XEMD (신흥국 단기채)", "market": "US"},
+    {"symbol": "MLPX", "name": "MLPX (에너지 인프라)", "market": "US"},
+    {"symbol": "HDEF", "name": "HDEF (선진국 배당)", "market": "US"},
+    {"symbol": "IPAC", "name": "IPAC (아시아·태평양)", "market": "US"},
+    {"symbol": "FNDC", "name": "FNDC (해외 소형주)", "market": "US"},
+    {"symbol": "RDIV", "name": "RDIV (S&P 고배당)", "market": "US"},
+    {"symbol": "AVDV", "name": "AVDV (해외 소형 가치)", "market": "US"},
+    {"symbol": "DVY", "name": "DVY (미국 고배당)", "market": "US"},
+    {"symbol": "GPIQ", "name": "GPIQ (나스닥100 커버드콜)", "market": "US"},
+    {"symbol": "GPTY", "name": "GPTY (AI·테크 옵션인컴)", "market": "US"},
+    {"symbol": "292560.KS", "name": "TIGER 일본엔선물", "market": "KR"},
+    {"symbol": "TQQQ", "name": "TQQQ (나스닥100 3X)", "market": "US"},
+    {"symbol": "SPXL", "name": "SPXL (S&P500 3X)", "market": "US"},
+    # 4) 사용자 텍스트 지정 ETF 6개
+    {"symbol": "BITO", "name": "BITO (비트코인)", "market": "US"},
+    {"symbol": "QLD", "name": "QLD (나스닥100 2X)", "market": "US"},
+    {"symbol": "HCMT", "name": "HCMT (미국주식 전술)", "market": "US"},
+    {"symbol": "OILK", "name": "OILK (원유)", "market": "US"},
+    {"symbol": "EGGS", "name": "EGGS (토탈리턴 가드)", "market": "US"},
+    {"symbol": "IGLD", "name": "IGLD (금 타깃 인컴)", "market": "US"},
 ]
 
 KR_NAMES = {x["symbol"]: x["name"] for x in WATCHLIST}
 
-def http_json(url, headers=None, timeout=8):
-    req = urllib.request.Request(url, headers=headers or {"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(r.read().decode("utf-8", errors="ignore"))
+def http_json(url, headers=None, timeout=8, retries=3):
+    last = None
+    for attempt in range(retries + 1):
+        try:
+            req = urllib.request.Request(url, headers=headers or {"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.loads(r.read().decode("utf-8", errors="ignore"))
+        except Exception as e:
+            last = e
+            if attempt < retries:
+                time.sleep(1.5 * (attempt + 1))
+    raise last
 
 def yahoo_chart(symbol, range_="2y", interval="1d"):
     enc = urllib.parse.quote(symbol, safe="")
@@ -147,6 +218,64 @@ def idx_fng(key, label, bars, vol_bars=None):
     vs = [h["s"] for h in hist]
     return {"key":key,"label":label,"score":cs,"rating":fng_lbl(cs),"prev":at(n-2)[0],"week":at(max(0,n-6))[0],"month":at(max(0,n-22))[0],"year":at(max(0,n-252))[0],"axes":ax,"history":hist,"min":min(vs),"avg":round(sum(vs)/len(vs),1),"max":max(vs),"as_of":bars[-1]["t"],"note":f"{label} 일봉 6축 산출 · 각 요소 0(공포)~100(탐욕)"}
 
+def build_stock(item, macro, env, esc, rec):
+    """한 종목의 지표·판단을 계산한다. 데이터가 부족하거나 조회에 실패하면 (None, 사유)를 돌려준다."""
+    sym = item["symbol"]
+    try:
+            bars, meta = parse_bars(yahoo_chart(sym, "2y", "1d"))
+            if len(bars) < 30:
+                return None, f"거래일 데이터 부족({len(bars)}일 < 30일)"
+            cl = [b["c"] for b in bars]; vs = [b["v"] for b in bars]
+            m5, m20, m60, m100 = sma(cl,5), sma(cl,20), sma(cl,60), sma(cl,100)
+            _, bbu, bbl, pb = bb(cl,20,2.0); rs = rsi(cl,14); st = stoch(bars,14,3); cc = cci(bars,20); at = atr(bars,14)
+            n = len(bars); i = n-1; cur = cl[i]; prev = cl[i-1]; chg = cur-prev; cp = chg/prev*100
+            kr = sym.endswith((".KS",".KQ")); cur_m = "KRW" if kr else "USD"
+            cm100 = m100[i] or m60[i] or m20[i] or cur; below = cur < cm100
+            bt = {"pctb":5 if kr else 2,"stoch":18 if kr else 15,"cci":-120 if kr else -130,"rsi":30 if kr else 28,"label":"패닉 4/4"} if below else {"pctb":15 if kr else 12,"stoch":24 if kr else 22,"cci":-95 if kr else -100,"rsi":38 if kr else 36,"label":"눌림 4/4"}
+            st_t = {"pctb":95 if kr else 96,"stoch":85 if kr else 88,"cci":130 if kr else 140,"rsi":72 if kr else 75}
+            def ev(k):
+                _pb, _st, _cc, _rs = pb[k] or 50, st[k] or 50, cc[k] or 0, rs[k] or 50
+                return _pb, _st, _cc, _rs, [_pb<=bt["pctb"],_st<=bt["stoch"],_cc<=bt["cci"],_rs<=bt["rsi"]], [_pb>=st_t["pctb"],_st>=st_t["stoch"],_cc>=st_t["cci"],_rs>=st_t["rsi"]]
+            _pb,_st,_cc,_rs,bh,sh = ev(i); bc_,sc_ = sum(bh),sum(sh)
+            sigs=[]; lb=ls=-99
+            for k in range(max(25,n-200), n):
+                _,_,_,_,b_,s_ = ev(k)
+                w = bars[k-19:k+1]; lo_,hi_ = min(x["l"] for x in w), max(x["h"] for x in w)
+                pos = (bars[k]["c"]-lo_)/(hi_-lo_) if (hi_-lo_)>1e-12 else 0.5
+                if sum(b_)==4 and pos<=0.18 and k-lb>=20: lb=k; sigs.append({"idx":k,"t":bars[k]["t"],"type":"BUY","price":round(bars[k]["c"],2),"tag":"매수(패닉)" if bars[k]["c"]<cm100 else "매수(눌림)"})
+                elif sum(s_)>=3 and pos>=0.82 and k-ls>=10: ls=k; sigs.append({"idx":k,"t":bars[k]["t"],"type":"SELL","price":round(bars[k]["c"],2),"tag":"매도(과열)"})
+            ca = at[i] or cur*0.025; w20h = max(b["h"] for b in bars[-20:]); w20l = min(b["l"] for b in bars[-20:])
+            w60 = sum(cl[-60:])/min(60,n)
+            buy1 = min(bbl[i] or cur*0.92, cur*0.97); buy2 = min(w20l*0.96, buy1*0.90); stop = buy2 - 0.5*ca
+            tp1 = max((bbu[i] or cur*1.08)*0.98, w20h*0.98, cur*1.04); tp2 = max(w20h*1.02, tp1*1.04)
+            rr_e = (tp1-buy1)/max(0.01, buy1-stop); rr_n = (tp1-cur)/max(0.01, cur-stop)
+            tr = round(clamp(50+(14 if (m20[i] and cur>m20[i]) else -10)+(12 if (m60[i] and cur>m60[i]) else -8)+(14 if not below else -12)))
+            rv = round(clamp(50+(50-_rs)*0.9+(50-_pb)*0.35+bc_*6-sc_*7))
+            pa = round(clamp(50+(10 if cur>=w60 else -10)))
+            ms = round(clamp(env-esc*4+rec*4))
+            tot = round(clamp(tr*0.25+rv*0.30+pa*0.20+ms*0.25))
+            act = "분할 매수 검토" if bc_==4 else ("분할 매도 경계" if sc_>=3 else ("관망 · 현금 사수" if esc>=2 and below else ("우호 · 눌림 대기" if tot>=65 else "관망 · 타점 대기")))
+            tone = "buy" if bc_==4 or tot>=65 else ("sell" if sc_>=3 else "hold")
+            ll = lambda x: "매수" if x>=62 else ("회피" if x<=38 else "대기")
+            lenses = [{"name":"추세 추종","score":tr,"state":ll(tr)},{"name":"평균 회귀·역발상","score":rv,"state":ll(rv)},{"name":"수급·가격행동","score":pa,"state":ll(pa)},{"name":"매크로·리스크","score":ms,"state":ll(ms)}]
+            sts = [x["state"] for x in lenses]; dom = max(("대기","매수","회피"), key=lambda x: sts.count(x))
+            ap = round(sts.count(dom)/4*100)
+            tail = 180; off = max(0, n-tail)
+            cb = [{"t":bars[k]["t"],"o":round(bars[k]["o"],2),"h":round(bars[k]["h"],2),"l":round(bars[k]["l"],2),"c":round(bars[k]["c"],2),"ma5":round(m5[k],2) if m5[k] else None,"ma20":round(m20[k],2) if m20[k] else None,"ma60":round(m60[k],2) if m60[k] else None,"ma100":round(m100[k],2) if m100[k] else None,"bbu":round(bbu[k],2) if bbu[k] else None,"bbl":round(bbl[k],2) if bbl[k] else None,"rsi":round(rs[k],1) if rs[k] else None} for k in range(off,n)]
+            csigs = [{"idx":s["idx"]-off,"t":s["t"],"type":s["type"],"price":s["price"],"tag":s["tag"]} for s in sigs if s["idx"]>=off]
+            return {
+                "symbol":sym,"name":item["name"],"market":item["market"],"exchange":meta.get("fullExchangeName") or ("KRX" if kr else "US"),"currency":cur_m,"interval":"1d",
+                "quote":{"price":round(cur,2),"prev":round(prev,2),"chg":round(chg,2),"chg_pct":round(cp,2),"open":round(bars[i]["o"],2),"high":round(bars[i]["h"],2),"low":round(bars[i]["l"],2),"volume":round(vs[i]),"as_of":bars[i]["t"]},
+                "verdict":{"action":act,"tone":tone,"score":tot,"sub":f"탈출 {esc}단계 · {'물타기 금지' if esc>=2 else '분할 대응'}","score_sub":"매수 우위" if tot>=62 else ("방어 우위" if tot<=38 else "매수·매도 팽팽"),"buy_cnt":bc_,"sell_cnt":sc_,"weight":"≤15%" if esc>=2 else ("≤30%" if below else "≤50%"),"atr_pct":round(ca/cur*100,1),"banner_title":f"탈출 {esc}단계 · 100일선 {'하회' if below else '상회'}","banner_body":f"100일선({fmt_p(cm100,cur_m)}) 대비 {round((cur/cm100-1)*100,1)}% · 현재 매수 조건 {bc_}/4"},
+                "levels":{"buy1":round(buy1,2),"buy1_pct":round((buy1/cur-1)*100,1),"buy2":round(buy2,2),"tp1":round(tp1,2),"tp1_pct":round((tp1/buy1-1)*100,1),"tp2":round(tp2,2),"tp2_now_pct":round((tp2/cur-1)*100,1),"stop":round(stop,2),"stop_pct":round((stop/cur-1)*100,1),"rr_entry":round(rr_e,1),"rr_now":round(rr_n,1)},
+                "conditions":{"mode":"하락 추세 — 패닉 매수만" if below else "상승 추세 — 눌림 분할","buy":[{"label":f"볼린저 %B ≤ {bt['pctb']}","val":round(_pb,1),"ok":bool(bh[0])},{"label":f"스토캐스틱 ≤ {bt['stoch']}","val":round(_st,1),"ok":bool(bh[1])},{"label":f"CCI ≤ {bt['cci']}","val":round(_cc,1),"ok":bool(bh[2])},{"label":f"RSI ≤ {bt['rsi']}","val":round(_rs,1),"ok":bool(bh[3])}],"sell":[{"label":f"볼린저 %B ≥ {st_t['pctb']}","val":round(_pb,1),"ok":bool(sh[0])},{"label":f"스토캐스틱 ≥ {st_t['stoch']}","val":round(_st,1),"ok":bool(sh[1])},{"label":f"CCI ≥ +{st_t['cci']}","val":round(_cc,1),"ok":bool(sh[2])},{"label":f"RSI ≥ {st_t['rsi']}","val":round(_rs,1),"ok":bool(sh[3])}],"note":f"4개 동시 충족 시 매수 · 매도는 3개 이상 · 100일선 {fmt_p(cm100,cur_m)}"},
+                "scorecard":{"dominant":f"{dom} ({'관망' if dom=='대기' else dom})","agree_pct":ap,"summary":f"4개 관점 중 {dom} {sts.count(dom)}개 · {macro['defense']['badge']}","lenses":lenses,"checks":[{"ok":True,"title":"60봉 평균 단가 기준","desc":f"평균 단가 {fmt_p(w60,cur_m)} 대비 {'위' if cur>=w60 else '아래'}"},{"ok":not below,"title":"100일선 추세","desc":f"100일선 {fmt_p(cm100,cur_m)} {'상회' if not below else '하회 — 보수적 접근'}"}],"profiles":{"trend":{"name":"추세추종형","fit":tr,"cond":f"100일선({fmt_p(cm100,cur_m)}) 회복 돌파 시","entry":f"{fmt_p(tp2,cur_m)} 부근 안착 확인","stop":f"{fmt_p(m20[i] or buy1,cur_m)} 이탈","target":"추세 홀딩"},"reverse":{"name":"역발상 분할형","fit":rv,"cond":f"{bt['label']} 4조건 동시 충족","entry":f"1차 {fmt_p(buy1,cur_m)} / 2차 {fmt_p(buy2,cur_m)}","stop":f"{fmt_p(stop,cur_m)} 종가 이탈","target":f"{fmt_p(tp1,cur_m)} 분할 익절"},"defense":{"name":"보수적 방어형","fit":round(clamp(40+esc*18)),"cond":"VIX 22+ · DXY 106+ · 20주선 이탈","entry":f"현금 50%+, {fmt_p(buy1,cur_m)} 이하 소액","stop":f"{fmt_p(stop,cur_m)}","target":f"{fmt_p(tp1,cur_m)} 청산"}}},
+                "chart":{"bars":cb,"signals":csigs,"source":"Yahoo Finance 일봉 · GitHub Pages 정적 스냅샷"},
+                "recent_signals":list(reversed(csigs[-8:])),
+            }, None
+    except Exception as e:
+        return None, f"{type(e).__name__}: {e}"
+
 def build():
     # Macro
     syms = {"KS11":"^KS11","KQ11":"^KQ11","IXIC":"^IXIC","GSPC":"^GSPC","DJI":"^DJI","QQQ":"QQQ","VIX":"^VIX","VXN":"^VXN","DXY":"DX-Y.NYB","TNX":"^TNX","BTC":"BTC-USD","FX":"USDKRW=X"}
@@ -218,69 +347,32 @@ def build():
         "updated_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M KST"),
     }
 
-    # Stocks
+
+    # Stocks (병렬 조회)
     stocks = {}
-    for item in WATCHLIST:
-        sym = item["symbol"]
-        try:
-            bars, meta = parse_bars(yahoo_chart(sym, "2y", "1d"))
-            if len(bars) < 30: continue
-            cl = [b["c"] for b in bars]; vs = [b["v"] for b in bars]
-            m5, m20, m60, m100 = sma(cl,5), sma(cl,20), sma(cl,60), sma(cl,100)
-            _, bbu, bbl, pb = bb(cl,20,2.0); rs = rsi(cl,14); st = stoch(bars,14,3); cc = cci(bars,20); at = atr(bars,14)
-            n = len(bars); i = n-1; cur = cl[i]; prev = cl[i-1]; chg = cur-prev; cp = chg/prev*100
-            kr = sym.endswith((".KS",".KQ")); cur_m = "KRW" if kr else "USD"
-            cm100 = m100[i] or m60[i] or m20[i] or cur; below = cur < cm100
-            bt = {"pctb":5 if kr else 2,"stoch":18 if kr else 15,"cci":-120 if kr else -130,"rsi":30 if kr else 28,"label":"패닉 4/4"} if below else {"pctb":15 if kr else 12,"stoch":24 if kr else 22,"cci":-95 if kr else -100,"rsi":38 if kr else 36,"label":"눌림 4/4"}
-            st_t = {"pctb":95 if kr else 96,"stoch":85 if kr else 88,"cci":130 if kr else 140,"rsi":72 if kr else 75}
-            def ev(k):
-                _pb, _st, _cc, _rs = pb[k] or 50, st[k] or 50, cc[k] or 0, rs[k] or 50
-                return _pb, _st, _cc, _rs, [_pb<=bt["pctb"],_st<=bt["stoch"],_cc<=bt["cci"],_rs<=bt["rsi"]], [_pb>=st_t["pctb"],_st>=st_t["stoch"],_cc>=st_t["cci"],_rs>=st_t["rsi"]]
-            _pb,_st,_cc,_rs,bh,sh = ev(i); bc_,sc_ = sum(bh),sum(sh)
-            sigs=[]; lb=ls=-99
-            for k in range(max(25,n-200), n):
-                _,_,_,_,b_,s_ = ev(k)
-                w = bars[k-19:k+1]; lo_,hi_ = min(x["l"] for x in w), max(x["h"] for x in w)
-                pos = (bars[k]["c"]-lo_)/(hi_-lo_) if (hi_-lo_)>1e-12 else 0.5
-                if sum(b_)==4 and pos<=0.18 and k-lb>=20: lb=k; sigs.append({"idx":k,"t":bars[k]["t"],"type":"BUY","price":round(bars[k]["c"],2),"tag":"매수(패닉)" if bars[k]["c"]<cm100 else "매수(눌림)"})
-                elif sum(s_)>=3 and pos>=0.82 and k-ls>=10: ls=k; sigs.append({"idx":k,"t":bars[k]["t"],"type":"SELL","price":round(bars[k]["c"],2),"tag":"매도(과열)"})
-            ca = at[i] or cur*0.025; w20h = max(b["h"] for b in bars[-20:]); w20l = min(b["l"] for b in bars[-20:])
-            w60 = sum(cl[-60:])/min(60,n)
-            buy1 = min(bbl[i] or cur*0.92, cur*0.97); buy2 = min(w20l*0.96, buy1*0.90); stop = buy2 - 0.5*ca
-            tp1 = max((bbu[i] or cur*1.08)*0.98, w20h*0.98, cur*1.04); tp2 = max(w20h*1.02, tp1*1.04)
-            rr_e = (tp1-buy1)/max(0.01, buy1-stop); rr_n = (tp1-cur)/max(0.01, cur-stop)
-            tr = round(clamp(50+(14 if (m20[i] and cur>m20[i]) else -10)+(12 if (m60[i] and cur>m60[i]) else -8)+(14 if not below else -12)))
-            rv = round(clamp(50+(50-_rs)*0.9+(50-_pb)*0.35+bc_*6-sc_*7))
-            pa = round(clamp(50+(10 if cur>=w60 else -10)))
-            ms = round(clamp(env-esc*4+rec*4))
-            tot = round(clamp(tr*0.25+rv*0.30+pa*0.20+ms*0.25))
-            act = "분할 매수 검토" if bc_==4 else ("분할 매도 경계" if sc_>=3 else ("관망 · 현금 사수" if esc>=2 and below else ("우호 · 눌림 대기" if tot>=65 else "관망 · 타점 대기")))
-            tone = "buy" if bc_==4 or tot>=65 else ("sell" if sc_>=3 else "hold")
-            ll = lambda x: "매수" if x>=62 else ("회피" if x<=38 else "대기")
-            lenses = [{"name":"추세 추종","score":tr,"state":ll(tr)},{"name":"평균 회귀·역발상","score":rv,"state":ll(rv)},{"name":"수급·가격행동","score":pa,"state":ll(pa)},{"name":"매크로·리스크","score":ms,"state":ll(ms)}]
-            sts = [x["state"] for x in lenses]; dom = max(("대기","매수","회피"), key=lambda x: sts.count(x))
-            ap = round(sts.count(dom)/4*100)
-            tail = 180; off = max(0, n-tail)
-            cb = [{"t":bars[k]["t"],"o":round(bars[k]["o"],2),"h":round(bars[k]["h"],2),"l":round(bars[k]["l"],2),"c":round(bars[k]["c"],2),"ma5":round(m5[k],2) if m5[k] else None,"ma20":round(m20[k],2) if m20[k] else None,"ma60":round(m60[k],2) if m60[k] else None,"ma100":round(m100[k],2) if m100[k] else None,"bbu":round(bbu[k],2) if bbu[k] else None,"bbl":round(bbl[k],2) if bbl[k] else None,"rsi":round(rs[k],1) if rs[k] else None} for k in range(off,n)]
-            csigs = [{"idx":s["idx"]-off,"t":s["t"],"type":s["type"],"price":s["price"],"tag":s["tag"]} for s in sigs if s["idx"]>=off]
-            stocks[sym] = {
-                "symbol":sym,"name":item["name"],"market":item["market"],"exchange":meta.get("fullExchangeName") or ("KRX" if kr else "US"),"currency":cur_m,"interval":"1d",
-                "quote":{"price":round(cur,2),"prev":round(prev,2),"chg":round(chg,2),"chg_pct":round(cp,2),"open":round(bars[i]["o"],2),"high":round(bars[i]["h"],2),"low":round(bars[i]["l"],2),"volume":round(vs[i]),"as_of":bars[i]["t"]},
-                "verdict":{"action":act,"tone":tone,"score":tot,"sub":f"탈출 {esc}단계 · {'물타기 금지' if esc>=2 else '분할 대응'}","score_sub":"매수 우위" if tot>=62 else ("방어 우위" if tot<=38 else "매수·매도 팽팽"),"buy_cnt":bc_,"sell_cnt":sc_,"weight":"≤15%" if esc>=2 else ("≤30%" if below else "≤50%"),"atr_pct":round(ca/cur*100,1),"banner_title":f"탈출 {esc}단계 · 100일선 {'하회' if below else '상회'}","banner_body":f"100일선({fmt_p(cm100,cur_m)}) 대비 {round((cur/cm100-1)*100,1)}% · 현재 매수 조건 {bc_}/4"},
-                "levels":{"buy1":round(buy1,2),"buy1_pct":round((buy1/cur-1)*100,1),"buy2":round(buy2,2),"tp1":round(tp1,2),"tp1_pct":round((tp1/buy1-1)*100,1),"tp2":round(tp2,2),"tp2_now_pct":round((tp2/cur-1)*100,1),"stop":round(stop,2),"stop_pct":round((stop/cur-1)*100,1),"rr_entry":round(rr_e,1),"rr_now":round(rr_n,1)},
-                "conditions":{"mode":"하락 추세 — 패닉 매수만" if below else "상승 추세 — 눌림 분할","buy":[{"label":f"볼린저 %B ≤ {bt['pctb']}","val":round(_pb,1),"ok":bool(bh[0])},{"label":f"스토캐스틱 ≤ {bt['stoch']}","val":round(_st,1),"ok":bool(bh[1])},{"label":f"CCI ≤ {bt['cci']}","val":round(_cc,1),"ok":bool(bh[2])},{"label":f"RSI ≤ {bt['rsi']}","val":round(_rs,1),"ok":bool(bh[3])}],"sell":[{"label":f"볼린저 %B ≥ {st_t['pctb']}","val":round(_pb,1),"ok":bool(sh[0])},{"label":f"스토캐스틱 ≥ {st_t['stoch']}","val":round(_st,1),"ok":bool(sh[1])},{"label":f"CCI ≥ +{st_t['cci']}","val":round(_cc,1),"ok":bool(sh[2])},{"label":f"RSI ≥ {st_t['rsi']}","val":round(_rs,1),"ok":bool(sh[3])}],"note":f"4개 동시 충족 시 매수 · 매도는 3개 이상 · 100일선 {fmt_p(cm100,cur_m)}"},
-                "scorecard":{"dominant":f"{dom} ({'관망' if dom=='대기' else dom})","agree_pct":ap,"summary":f"4개 관점 중 {dom} {sts.count(dom)}개 · {macro['defense']['badge']}","lenses":lenses,"checks":[{"ok":True,"title":"60봉 평균 단가 기준","desc":f"평균 단가 {fmt_p(w60,cur_m)} 대비 {'위' if cur>=w60 else '아래'}"},{"ok":not below,"title":"100일선 추세","desc":f"100일선 {fmt_p(cm100,cur_m)} {'상회' if not below else '하회 — 보수적 접근'}"}],"profiles":{"trend":{"name":"추세추종형","fit":tr,"cond":f"100일선({fmt_p(cm100,cur_m)}) 회복 돌파 시","entry":f"{fmt_p(tp2,cur_m)} 부근 안착 확인","stop":f"{fmt_p(m20[i] or buy1,cur_m)} 이탈","target":"추세 홀딩"},"reverse":{"name":"역발상 분할형","fit":rv,"cond":f"{bt['label']} 4조건 동시 충족","entry":f"1차 {fmt_p(buy1,cur_m)} / 2차 {fmt_p(buy2,cur_m)}","stop":f"{fmt_p(stop,cur_m)} 종가 이탈","target":f"{fmt_p(tp1,cur_m)} 분할 익절"},"defense":{"name":"보수적 방어형","fit":round(clamp(40+esc*18)),"cond":"VIX 22+ · DXY 106+ · 20주선 이탈","entry":f"현금 50%+, {fmt_p(buy1,cur_m)} 이하 소액","stop":f"{fmt_p(stop,cur_m)}","target":f"{fmt_p(tp1,cur_m)} 청산"}}},
-                "chart":{"bars":cb,"signals":csigs,"source":"Yahoo Finance 일봉 · GitHub Pages 정적 스냅샷"},
-                "recent_signals":list(reversed(csigs[-8:])),
-            }
-        except Exception as e:
-            print(f"[WARN] {sym}: {e}")
+    failed = []
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        futs = {ex.submit(build_stock, item, macro, env, esc, rec): item for item in WATCHLIST}
+        for f in as_completed(futs):
+            item = futs[f]
+            try:
+                sd, reason = f.result()
+            except Exception as e:
+                sd, reason = None, f"{type(e).__name__}: {e}"
+            if sd is None:
+                failed.append((item["symbol"], item["name"], reason))
+                print(f"[WARN] {item['symbol']} {item['name']}: {reason}")
+            else:
+                stocks[item["symbol"]] = sd
+    stocks = {it["symbol"]: stocks[it["symbol"]] for it in WATCHLIST if it["symbol"] in stocks}
+    if failed:
+        print(f"[WARN] 제외 {len(failed)}종목: " + " / ".join(f"{s} {n} — {r}" for s, n, r in failed))
 
     out_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "stock-data", "snapshot.json")
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump({"watchlist": WATCHLIST, "macro": macro, "stocks": stocks}, f, ensure_ascii=False, separators=(",", ":"))
-    print(f"Saved {out_path} ({len(stocks)} stocks, {os.path.getsize(out_path):,} bytes)")
+    print(f"Saved {out_path} ({len(stocks)}/{len(WATCHLIST)} stocks, {os.path.getsize(out_path):,} bytes)")
 
 if __name__ == "__main__":
     build()
