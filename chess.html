@@ -600,6 +600,35 @@
     font-size: 15px;
     font-weight: 800;
   }
+  .start-seg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 0 0 16px;
+  }
+  .start-seg-btn {
+    min-height: 44px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .start-seg-btn.active {
+    border-color: var(--accent, #2563EB);
+    background: var(--accent, #2563EB);
+    color: #FFFFFF;
+  }
+  .start-field-label {
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin: 0 0 6px;
+  }
 
   .modal {
     background: var(--surface);
@@ -781,6 +810,11 @@
         <span class="switch-thumb"></span>
       </button>
     </div>
+    <div class="start-field-label">선공 (먼저 두는 쪽)</div>
+    <div class="start-seg" id="start-turn-seg">
+      <button type="button" class="start-seg-btn active" data-first="w">♔ 백 먼저</button>
+      <button type="button" class="start-seg-btn" data-first="b">♚ 흑 먼저</button>
+    </div>
     <button type="button" class="btn primary btn-start-full" id="btn-start-game">시작</button>
   </div>
 </div>
@@ -929,8 +963,9 @@
   }
 
   let stats = loadJson(KEY_STATS, { w: 0, d: 0, l: 0 });
-  let prefs = loadJson(KEY_PREFS, { mode: '1p', diff: 2, playerColor: 'w', flipped: false, timeLimit: true });
+  let prefs = loadJson(KEY_PREFS, { mode: '1p', diff: 2, playerColor: 'w', flipped: false, timeLimit: true, firstTurn: 'w' });
   if (typeof prefs.timeLimit !== 'boolean') prefs.timeLimit = true;
+  if (prefs.firstTurn !== 'w' && prefs.firstTurn !== 'b') prefs.firstTurn = 'w';
   if (!prefs.mode) prefs.mode = '1p';
 
   // === Chess Engine State ===
@@ -1847,13 +1882,14 @@
     hintMove = null;
     pendingPromo = null;
     state = makeInitialState();
+    state.turn = prefs.firstTurn;
     recordPos(state);
     document.getElementById('confirm-new').style.display = 'none';
     document.getElementById('over-overlay').classList.remove('show');
     document.getElementById('promo-overlay').classList.remove('show');
     saveCurrentGame();
     render();
-    if (prefs.mode === '1p' && prefs.playerColor === 'b') {
+    if (prefs.mode === '1p' && state.turn !== prefs.playerColor) {
       scheduleAiMove();
     } else {
       startTurnTimer(true);
@@ -2196,6 +2232,20 @@
     if (soundOn) playSfx('move');
   });
 
+  function updateStartTurnUi() {
+    document.querySelectorAll('#start-turn-seg .start-seg-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.first === prefs.firstTurn);
+    });
+  }
+
+  document.querySelectorAll('#start-turn-seg .start-seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      prefs.firstTurn = btn.dataset.first;
+      saveJson(KEY_PREFS, prefs);
+      updateStartTurnUi();
+    });
+  });
+
   document.getElementById('btn-time-toggle').addEventListener('click', () => {
     prefs.timeLimit = !prefs.timeLimit;
     saveJson(KEY_PREFS, prefs);
@@ -2207,6 +2257,17 @@
     unlockAudio();
     gameStarted = true;
     document.getElementById('start-overlay').classList.remove('show');
+    // Apply chosen first turn (start fresh if no moves played yet)
+    if (state.moves.length === 0) {
+      state.turn = prefs.firstTurn;
+      if (prefs.mode === '1p') {
+        prefs.playerColor = prefs.firstTurn;
+        prefs.flipped = (prefs.firstTurn === 'b');
+        saveJson(KEY_PREFS, prefs);
+      }
+      saveCurrentGame();
+      render();
+    }
     if (!gameOver && prefs.mode === '1p' && state.turn !== prefs.playerColor) {
       scheduleAiMove();
     } else if (!gameOver) {
@@ -2219,6 +2280,7 @@
   // === Init ===
   updateSoundBtn();
   updateTimeToggleUi();
+  updateStartTurnUi();
   loadCurrentGame();
   render();
   updateTimerBadge();
