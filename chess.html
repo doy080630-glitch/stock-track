@@ -2308,8 +2308,8 @@
 
   function updateStartTurnUi() {
     const is1p = (prefs.mode === '1p');
-    const wLabel = is1p ? '♔ 1P(white) vs AI(black)' : '♔ 1P(white) vs 2P(black)';
-    const bLabel = is1p ? '♚ 1P(black) vs AI(white)' : '♚ 1P(black) vs 2P(white)';
+    const wLabel = '♔ white(1P)';
+    const bLabel = is1p ? '♚ black(AI)' : '♚ black(2P)';
     document.querySelectorAll('#start-turn-seg .start-seg-btn').forEach(btn => {
       const f = btn.dataset.first;
       btn.textContent = (f === 'w') ? wLabel : bLabel;
@@ -2340,8 +2340,8 @@
     if (state.moves.length === 0) {
       state.turn = prefs.firstTurn;
       if (prefs.mode === '1p') {
-        prefs.playerColor = prefs.firstTurn;
-        prefs.flipped = (prefs.firstTurn === 'b');
+        prefs.playerColor = 'w';
+        prefs.flipped = false;
         saveJson(KEY_PREFS, prefs);
       }
       saveCurrentGame();
