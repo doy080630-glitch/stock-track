@@ -459,6 +459,16 @@
   .seg-btn:active {
     transform: scale(0.97);
   }
+  .seg-btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+  .seg-btn:disabled:active {
+    transform: none;
+  }
+  #game-menu-card.menu-locked .label-sm {
+    opacity: 0.6;
+  }
 
   .actions-grid {
     display: grid;
@@ -765,7 +775,7 @@
     </div>
 
     <div class="panel">
-      <div class="card">
+      <div class="card" id="game-menu-card">
         <div class="label-sm">게임 모드</div>
         <div class="seg-row two" id="mode-row">
           <button class="seg-btn active" data-mode="1p">1P (vs 컴퓨터)</button>
@@ -2044,19 +2054,25 @@
   function render() {
     document.getElementById('stats-pill').textContent = `${stats.w}승 ${stats.d}무 ${stats.l}패`;
 
-    // Mode, difficulty & color active buttons
+    // Mode, difficulty & color active buttons (locked while game is in progress)
     const is2P = prefs.mode === '2p';
+    const isPlaying = gameStarted && !gameOver;
+    const menuCard = document.getElementById('game-menu-card');
+    if (menuCard) menuCard.classList.toggle('menu-locked', isPlaying);
     document.querySelectorAll('#mode-row .seg-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.mode === prefs.mode);
+      btn.disabled = isPlaying;
     });
     document.getElementById('ai-options').style.display = is2P ? 'none' : 'block';
     document.getElementById('mode-subtitle').textContent = is2P ? '2P 둘이서' : '1P vs 컴퓨터';
 
     document.querySelectorAll('#diff-row .seg-btn').forEach(btn => {
       btn.classList.toggle('active', Number(btn.dataset.diff) === prefs.diff);
+      btn.disabled = isPlaying;
     });
     document.querySelectorAll('#color-row .seg-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.color === prefs.playerColor);
+      btn.disabled = isPlaying;
     });
 
     // Player bars (orientation follows flipped OR playerColor/white)
@@ -2208,6 +2224,7 @@
   // === Bind Controls ===
   document.querySelectorAll('#mode-row .seg-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      if (gameStarted && !gameOver) return;
       const nextMode = btn.dataset.mode;
       if (nextMode === prefs.mode) return;
       prefs.mode = nextMode;
@@ -2219,6 +2236,7 @@
 
   document.querySelectorAll('#diff-row .seg-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      if (gameStarted && !gameOver) return;
       prefs.diff = Number(btn.dataset.diff);
       saveJson(KEY_PREFS, prefs);
       render();
@@ -2227,6 +2245,7 @@
 
   document.querySelectorAll('#color-row .seg-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      if (gameStarted && !gameOver) return;
       const nextColor = btn.dataset.color;
       if (nextColor === prefs.playerColor) return;
       prefs.playerColor = nextColor;
@@ -2355,6 +2374,8 @@
         saveJson(KEY_PREFS, prefs);
       }
       saveCurrentGame();
+      render();
+    } else {
       render();
     }
     if (!gameOver && prefs.mode === '1p' && state.turn !== prefs.playerColor) {
