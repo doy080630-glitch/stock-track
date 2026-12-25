@@ -1907,7 +1907,7 @@
     startTurnTimer(true);
   }
 
-  function startNewGame() {
+  function startNewGame(openPopup = false) {
     stopTurnTimer();
     timeoutFlashText = '';
     if (timeoutFlashTimer) { clearTimeout(timeoutFlashTimer); timeoutFlashTimer = null; }
@@ -1926,6 +1926,16 @@
     document.getElementById('promo-overlay').classList.remove('show');
     saveCurrentGame();
     render();
+    if (openPopup) {
+      gameStarted = false;
+      updateTimeToggleUi();
+      updateStartModeUi();
+      updateStartDiffUi();
+      updateStartTurnUi();
+      updateTimerBadge();
+      document.getElementById('start-overlay').classList.add('show');
+      return;
+    }
     if (prefs.mode === '1p' && state.turn !== prefs.playerColor) {
       scheduleAiMove();
     } else {
@@ -2228,7 +2238,7 @@
 
   document.getElementById('btn-new').addEventListener('click', () => {
     if (state.moves.length === 0 || gameOver) {
-      startNewGame();
+      startNewGame(true);
     } else {
       document.getElementById('confirm-new').style.display = 'block';
     }
@@ -2237,7 +2247,7 @@
     document.getElementById('confirm-new').style.display = 'none';
   });
   document.getElementById('btn-new-ok').addEventListener('click', () => {
-    startNewGame();
+    startNewGame(true);
   });
 
   document.getElementById('btn-undo').addEventListener('click', undoMove);
@@ -2258,7 +2268,7 @@
     document.getElementById('over-overlay').classList.remove('show');
   });
   document.getElementById('btn-over-new').addEventListener('click', () => {
-    startNewGame();
+    startNewGame(true);
   });
 
   document.getElementById('btn-sound').addEventListener('click', () => {
