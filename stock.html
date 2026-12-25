@@ -154,13 +154,14 @@ body {
 .w-chip.active .w-x { opacity: .8; }
 
 .tabs {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
   background: var(--card); padding: 4px; border-radius: 14px; margin-bottom: 12px;
   position: sticky; top: 8px; z-index: 20; box-shadow: 0 2px 12px rgba(0,0,0,.04);
 }
 .tab-btn {
-  height: 40px; border: 0; border-radius: 10px; background: transparent;
-  color: var(--quiet); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+  height: 40px; border: 0; border-radius: 10px; background: transparent; padding: 0 2px;
+  color: var(--quiet); font: inherit; font-size: clamp(11px, 2.95vw, 13px); font-weight: 700; cursor: pointer;
+  white-space: nowrap; letter-spacing: -0.02em;
   transition: transform .12s ease-out, background .15s ease-out;
 }
 .tab-btn:active { transform: scale(.96); }
@@ -326,6 +327,57 @@ canvas.chart-cv { width: 100%; display: block; border-radius: 12px; background: 
 .auto-btn.active { background: var(--warn-bg); color: var(--warn); }
 .ts-lbl { font-size: 11px; color: var(--quiet); white-space: nowrap; }
 
+/* --- 나만의 전략 --- */
+.strat-sec-lbl { font-size: 12px; color: var(--quiet); font-weight: 700; margin-bottom: 6px; }
+.field-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+.field-lbl { font-size: 12px; color: var(--quiet); font-weight: 700; }
+.inp {
+  height: 36px; border: 0; border-radius: 10px; background: var(--fill); color: var(--text);
+  font: inherit; font-size: 13px; font-weight: 700; padding: 0 9px; width: 78px; min-width: 0;
+}
+input.inp[type="number"] { text-align: right; }
+.inp.wide { width: 170px; flex: 1 1 150px; max-width: 100%; }
+.inp:focus { outline: 2px solid var(--key); outline-offset: -2px; }
+select.inp { width: auto; padding-right: 4px; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  min-height: 34px; padding: 0 11px; border-radius: 999px; border: 0;
+  background: var(--fill); color: var(--text); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px; max-width: 100%;
+}
+.chip.active { background: var(--key); color: var(--on-key); }
+.chip .chip-x {
+  display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px;
+  border-radius: 50%; background: rgba(127,127,127,.18); font-size: 13px; line-height: 1; opacity: .75;
+}
+.cond-row {
+  display: flex; align-items: flex-start; gap: 8px; padding: 9px 10px;
+  border-radius: 10px; background: var(--fill); margin-top: 6px; font-size: 13px;
+}
+.cond-row.off { opacity: .5; }
+.cond-row input[type="checkbox"] { width: 18px; height: 18px; margin: 1px 0 0; flex: 0 0 auto; accent-color: var(--key); }
+.cond-row .cond-body { flex: 1 1 auto; min-width: 0; }
+.cond-row .cond-title { font-weight: 700; }
+.cond-tag.na { opacity: .65; }
+.badge-cat { font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 6px; background: var(--fill); color: var(--quiet); white-space: nowrap; flex: 0 0 auto; }
+.badge-cat.core { background: var(--down-bg); color: var(--down); }
+.badge-cat.crypto { background: var(--warn-bg); color: var(--warn); }
+.badge-cat.etf { background: var(--buy-bg); color: var(--buy); }
+.scan-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 8px; align-items: center;
+  padding: 10px 4px; border-bottom: 1px solid var(--line); cursor: pointer;
+}
+.scan-row:last-child { border-bottom: 0; }
+.scan-row:active { background: var(--fill); }
+.scan-name { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 5px; min-width: 0; }
+.scan-name .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.scan-sub { font-size: 12px; color: var(--quiet); margin-top: 2px; overflow-wrap: anywhere; }
+.scan-sub b { font-weight: 800; }
+.scan-met { text-align: right; }
+.scan-met .pill { font-size: 12px; }
+#strat-detail { display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 72px; }
+.bt-note { font-size: 11px; color: var(--faint); margin-top: 8px; line-height: 1.45; }
+
 .loading { text-align: center; padding: 28px 16px; color: var(--quiet); font-size: 13px; }
 .disclaimer { text-align: center; font-size: 11px; color: var(--faint); margin: 12px 0 8px; }
 .err-box { padding: 12px; border-radius: 12px; background: var(--sell-bg); color: var(--sell); font-size: 13px; margin-bottom: 10px; display: none; }
@@ -360,6 +412,7 @@ canvas.chart-cv { width: 100%; display: block; border-radius: 12px; background: 
     <button class="tab-btn" data-tab="chart">차트</button>
     <button class="tab-btn" data-tab="macro">매크로·심리</button>
     <button class="tab-btn" data-tab="score">스코어</button>
+    <button class="tab-btn" data-tab="strategy">나만의 전략</button>
   </div>
 
   <div id="err-box" class="err-box"></div>
@@ -392,6 +445,7 @@ canvas.chart-cv { width: 100%; display: block; border-radius: 12px; background: 
         <button class="seg-btn active" data-ov="sig">신호</button>
         <button class="seg-btn active" data-ov="lvl">기준선</button>
         <button class="seg-btn" data-ov="log">로그</button>
+        <button class="seg-btn" data-ov="strat">전략선</button>
       </div>
       <canvas id="price-cv" class="chart-cv" height="280"></canvas>
       <div style="height:8px"></div>
@@ -410,6 +464,7 @@ canvas.chart-cv { width: 100%; display: block; border-radius: 12px; background: 
         <span><i style="background:#06B6D4"></i>MA20</span>
         <span><i style="background:#8B5CF6"></i>MA60</span>
         <span><i style="background:#94A3B8"></i>MA100</span>
+        <span id="strat-leg" style="display:none"></span>
         <span class="up">■ 상승</span>
         <span class="down">■ 하락</span>
       </div>
@@ -426,6 +481,9 @@ canvas.chart-cv { width: 100%; display: block; border-radius: 12px; background: 
   <section id="panel-score" class="panel">
     <div class="loading">스코어카드를 계산하는 중…</div>
   </section>
+
+  <!-- TAB 5: 나만의 전략 -->
+  <section id="panel-strategy" class="panel"></section>
 
   <div class="disclaimer">※ 본 앱의 지표·신호는 공개 시세 기반의 투자 참고용 정보이며 투자 권유가 아닙니다.</div>
 </div>
@@ -450,7 +508,7 @@ canvas.chart-cv { width: 100%; display: block; border-radius: 12px; background: 
     interval: "1d",
     rangeBars: 120,
     panOffset: 0,
-    overlays: { ma: true, bb: true, sig: true, lvl: true, log: false },
+    overlays: { ma: true, bb: true, sig: true, lvl: true, log: false, strat: false },
     fngTab: "NASDAQ",
     profileTab: "defense",
     macro: null,
@@ -458,6 +516,12 @@ canvas.chart-cv { width: 100%; display: block; border-radius: 12px; background: 
     autoSec: 0,
     autoTimer: null,
     watchExpanded: false,
+    stratCfg: null,
+    savedStrats: [],
+    stratName: "",
+    scan: { rows: null, filter: "all", sortKey: "met", sortDir: "desc", loading: false, error: "", scannedAt: null, tookMs: 0 },
+    stratOverlay: null,
+    stratOverlayLoading: "",
   };
 
   function esc(s) {
@@ -626,7 +690,10 @@ canvas.chart-cv { width: 100%; display: block; border-radius: 12px; background: 
   async function loadSnapshot(force = false) {
     showErr("");
     try {
-      const r = await fetch(`stock-data/snapshot.json${force ? "?t=" + Date.now() : ""}`);
+      const q = force ? "?t=" + Date.now() : "";
+      let r = await fetch(`stock-data/index.json${q}`);
+      if (!r.ok) r = await fetch(`stock-data/snapshot.json${q}`);
+      if (!r.ok) throw new Error("HTTP " + r.status);
       SNAP = await r.json();
       const subCnt = document.getElementById("sub-count");
       const snapCount = (SNAP.watchlist && SNAP.watchlist.length) || Object.keys(SNAP.stocks || {}).length;
@@ -879,6 +946,41 @@ canvas.chart-cv { width: 100%; display: block; border-radius: 12px; background: 
         ctx.stroke();
       });
       ctx.setLineDash([]);
+    }
+
+    // Strategy custom MA overlay (5년치 데이터에서 계산한 라인을 날짜로 맞춰 그림)
+    if (state.overlays.strat) {
+      const ov = state.stratOverlay;
+      const leg = document.getElementById("strat-leg");
+      if (ov && ov.symbol === s.symbol && ov.key === stratTechKey()) {
+        const cf = state.stratCfg;
+        const drawStratLine = (map, col, dash, lw) => {
+          ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.setLineDash(dash);
+          ctx.beginPath(); let st = false;
+          view.forEach((b, idx) => {
+            const v = map[b.t];
+            if (v == null) { st = false; return; }
+            const y = yOf(v);
+            if (y < padT - 2 || y > ph - padB + 2) { st = false; return; }
+            const x = xOf(idx);
+            if (!st) { ctx.moveTo(x, y); st = true; } else ctx.lineTo(x, y);
+          });
+          ctx.stroke(); ctx.setLineDash([]);
+        };
+        drawStratLine(ov.mapL, "#F97316", [], 1.3);
+        drawStratLine(ov.mapS, "#84CC16", [], 1.3);
+        drawStratLine(ov.mapMa, "#EC4899", [5, 3], 2);
+        if (leg) {
+          leg.style.display = "inline";
+          leg.innerHTML = `<i style="background:#EC4899"></i>${esc(cf.maType)}${cf.maN} <i style="background:#84CC16"></i>${cf.crossShort} <i style="background:#F97316"></i>${cf.crossLong}`;
+        }
+      } else {
+        if (leg) { leg.style.display = "inline"; leg.textContent = "전략선 불러오는 중…"; }
+        ensureStratOverlay(s.symbol);
+      }
+    } else {
+      const leg = document.getElementById("strat-leg");
+      if (leg) leg.style.display = "none";
     }
 
     // Reference lines
@@ -1147,6 +1249,7 @@ canvas.chart-cv { width: 100%; display: block; border-radius: 12px; background: 
     renderMacro();
     renderScore();
     if (document.getElementById("panel-chart").classList.contains("active")) drawCharts();
+    if (document.getElementById("panel-strategy").classList.contains("active")) renderStrategyDetail();
   }
 
   // -------- Events -------- //
@@ -1159,6 +1262,7 @@ canvas.chart-cv { width: 100%; display: block; border-radius: 12px; background: 
       document.getElementById("panel-" + id).classList.add("active");
       if (id === "chart") setTimeout(drawCharts, 20);
       if (id === "macro") setTimeout(renderMacro, 20);
+      if (id === "strategy") setTimeout(openStrategyTab, 20);
     });
   });
 
@@ -1275,7 +1379,755 @@ canvas.chart-cv { width: 100%; display: block; border-radius: 12px; background: 
     if (!document.hidden && state.stock) fetchStock();
   });
 
+  // ================= 나만의 전략 (이평선 커스텀 · 이격도 · 크로스 · 거시 조건 · 5년 백테스트 · 71종목 스캐너) ================= //
+  const LS_STRAT = "stock_custom_strategies_v1";
+  const LS_STRAT_CUR = "stock_strategy_current_v1";
+  const CAT_KR = { core: "핵심", crypto: "크립토", etf: "ETF" };
+  const CATS = ["core", "crypto", "etf"];
+  const catPromises = {};
+  function loadCategory(cat) {
+    if (!catPromises[cat]) {
+      catPromises[cat] = fetch(`stock-data/cat-${cat}.json`)
+        .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .catch(e => { delete catPromises[cat]; throw e; });
+    }
+    return catPromises[cat];
+  }
+  const CFG_DEFAULT = {
+    maType: "SMA", maN: 896,
+    useDisp: true, dispOp: "<=", dispVal: -10,
+    useGolden: false, useAlign: false, crossShort: 20, crossLong: 60, crossWindow: 20,
+    useVix: false, vixOp: ">=", vixVal: 20,
+    useDxy: false, dxyOp: ">=", dxyVal: 106,
+    useTnx: false, tnxOp: ">=", tnxVal: 4.5,
+    useFng: false, fngSrc: "NASDAQ", fngOp: "<=", fngVal: 25,
+    hold: 60,
+  };
+  function mkCfg(o) { return Object.assign({}, CFG_DEFAULT, o || {}); }
+  const STRAT_PRESETS = [
+    { name: "896일선 장기 저평가", cfg: mkCfg({ maN: 896, useDisp: true, dispOp: "<=", dispVal: -10, hold: 60 }) },
+    { name: "20/60 골든크로스 추세", cfg: mkCfg({ maN: 20, useDisp: true, dispOp: "<=", dispVal: 15, useGolden: true, crossShort: 20, crossLong: 60, crossWindow: 20, useAlign: true, hold: 60 }) },
+    { name: "공포장 눌림 매수 (VIX/FnG)", cfg: mkCfg({ maN: 200, useDisp: true, dispOp: "<=", dispVal: -5, useVix: true, vixOp: ">=", vixVal: 20, useFng: true, fngSrc: "NASDAQ", fngOp: "<=", fngVal: 25, hold: 60 }) },
+    { name: "단기 과매도 반등 (20일선 -10%)", cfg: mkCfg({ maN: 20, useDisp: true, dispOp: "<=", dispVal: -10, hold: 20 }) },
+  ];
+  function cloneCfg(c) { return JSON.parse(JSON.stringify(mkCfg(c))); }
+  function loadStratCfgLS() {
+    try {
+      const raw = localStorage.getItem(LS_STRAT_CUR);
+      if (raw) { const o = JSON.parse(raw); if (o && typeof o === "object") return mkCfg(o); }
+    } catch (e) {}
+    return null;
+  }
+  function loadSavedLS() {
+    try {
+      const raw = localStorage.getItem(LS_STRAT);
+      if (raw) {
+        const a = JSON.parse(raw);
+        if (Array.isArray(a)) return a.filter(x => x && typeof x.name === "string" && x.cfg).map(x => ({ name: x.name, cfg: mkCfg(x.cfg) }));
+      }
+    } catch (e) {}
+    return [];
+  }
+  function saveStratCur() { try { localStorage.setItem(LS_STRAT_CUR, JSON.stringify(state.stratCfg)); } catch (e) {} }
+  function saveSavedLS() { try { localStorage.setItem(LS_STRAT, JSON.stringify(state.savedStrats)); } catch (e) {} }
+  function clampInt(v, lo, hi, dft) { const n = parseInt(v, 10); return isFinite(n) ? Math.max(lo, Math.min(hi, n)) : dft; }
+  function clampNum(v, dft) { const n = parseFloat(v); return isFinite(n) ? n : dft; }
+  function stratTechKey() { const c = state.stratCfg || CFG_DEFAULT; return [c.maType, c.maN, c.crossShort, c.crossLong].join("|"); }
+
+  async function getSymbolBars(sym) {
+    let cat = null;
+    const wl = (SNAP && SNAP.watchlist) || [];
+    const it = wl.find(x => x.symbol === sym);
+    if (it && it.category) cat = it.category;
+    if (!cat && SNAP && SNAP.stocks && SNAP.stocks[sym] && SNAP.stocks[sym].category) cat = SNAP.stocks[sym].category;
+    if (!cat) {
+      for (const c of CATS) {
+        try { const j = await loadCategory(c); if (j.stocks && j.stocks[sym]) { cat = c; break; } } catch (e) {}
+      }
+    }
+    if (!cat) return null;
+    const j = await loadCategory(cat);
+    return (j.stocks && j.stocks[sym]) || null;
+  }
+
+  // rows: [[t, o, h, l, c, v], ...]
+  function maSeries(cl, type, n) {
+    const len = cl.length, out = new Array(len).fill(null);
+    if (!(n >= 1) || len < n) return out;
+    let s = 0;
+    for (let i = 0; i < n; i++) s += cl[i];
+    out[n - 1] = s / n;
+    if (type === "EMA") {
+      const k = 2 / (n + 1);
+      for (let i = n; i < len; i++) out[i] = cl[i] * k + out[i - 1] * (1 - k);
+    } else {
+      for (let i = n; i < len; i++) { s += cl[i] - cl[i - n]; out[i] = s / n; }
+    }
+    return out;
+  }
+  function findLastCross(shortS, longS) {
+    const len = shortS.length;
+    for (let i = len - 1; i >= 1; i--) {
+      const s = shortS[i], l = longS[i], sp = shortS[i - 1], lp = longS[i - 1];
+      if (s == null || l == null || sp == null || lp == null) continue;
+      if (s > l && sp <= lp) return { type: "golden", idx: i, daysAgo: len - 1 - i };
+      if (s < l && sp >= lp) return { type: "dead", idx: i, daysAgo: len - 1 - i };
+    }
+    return null;
+  }
+  function evalTech(rows, cfg) {
+    const n = rows.length;
+    const cl = new Array(n);
+    for (let i = 0; i < n; i++) cl[i] = rows[i][4];
+    const ma = maSeries(cl, cfg.maType, cfg.maN);
+    const last = n ? ma[n - 1] : null;
+    const out = {
+      n, cl, ma, lastDate: n ? rows[n - 1][0] : null, price: n ? cl[n - 1] : null,
+      maLast: last, disp: null, insufficient: last == null, need: cfg.maN,
+      crossReady: false, cross: null, align: null, spread: null,
+    };
+    if (last != null && last > 0) out.disp = (cl[n - 1] / last - 1) * 100;
+    const sS = maSeries(cl, cfg.maType, cfg.crossShort);
+    const lS = maSeries(cl, cfg.maType, cfg.crossLong);
+    const sLast = n ? sS[n - 1] : null, lLast = n ? lS[n - 1] : null;
+    out.crossReady = sLast != null && lLast != null;
+    if (out.crossReady) {
+      out.align = sLast > lLast ? "gold" : "dead";
+      out.spread = lLast > 0 ? (sLast / lLast - 1) * 100 : null;
+    }
+    out.cross = findLastCross(sS, lS);
+    if (out.cross) {
+      const i = out.cross.idx;
+      out.crossDate = rows[i][0];
+      out.crossPrevSpread = (sS[i - 1] != null && lS[i - 1] > 0) ? (sS[i - 1] / lS[i - 1] - 1) * 100 : null;
+      out.crossNowSpread = (sS[i] != null && lS[i] > 0) ? (sS[i] / lS[i] - 1) * 100 : null;
+    }
+    return out;
+  }
+  function macroVals(macro) {
+    const d = (macro && macro.defense) || {};
+    const f = (macro && macro.fng) || {};
+    const cnn = (macro && macro.cnn_fng) || {};
+    return {
+      vix: d.vix ? d.vix.val : null,
+      dxy: d.dxy ? d.dxy.val : null,
+      tnx: d.tnx ? d.tnx.val : null,
+      fngNASDAQ: f.NASDAQ ? f.NASDAQ.score : null,
+      fngCRYPTO: f.CRYPTO ? f.CRYPTO.score : null,
+      fngCNN: cnn.score != null ? cnn.score : null,
+    };
+  }
+  function cmpOk(val, op, ref) { if (val == null || !isFinite(val)) return false; return op === "<=" ? val <= ref : val >= ref; }
+  function opSym(op) { return op === "<=" ? "≤" : "≥"; }
+  function buildConditions(tech, cfg, macro) {
+    const mc = macroVals(macro);
+    const list = [];
+    const fmtPct1 = v => (v == null ? "-" : `${v >= 0 ? "+" : ""}${v.toFixed(1)}%`);
+    if (cfg.useDisp) {
+      list.push({
+        key: "disp",
+        label: `${cfg.maN}일선 이격도 ${opSym(cfg.dispOp)} ${cfg.dispVal}%`,
+        ok: tech.disp != null && cmpOk(tech.disp, cfg.dispOp, cfg.dispVal),
+        val: tech.insufficient ? `데이터 부족 (${tech.n}일치)` : fmtPct1(tech.disp),
+        na: tech.insufficient,
+      });
+    }
+    if (cfg.useGolden) {
+      list.push({
+        key: "golden",
+        label: `골든크로스 최근 ${cfg.crossWindow}일 내 (${cfg.crossShort}/${cfg.crossLong})`,
+        ok: !!(tech.cross && tech.cross.type === "golden" && tech.cross.daysAgo <= cfg.crossWindow),
+        val: !tech.crossReady ? "데이터 부족" : (tech.cross ? `${tech.cross.type === "golden" ? "골든" : "데드"}크로스 ${tech.cross.daysAgo}일 전` : "크로스 없음"),
+        na: !tech.crossReady,
+      });
+    }
+    if (cfg.useAlign) {
+      const ok = tech.crossReady && tech.align === "gold";
+      list.push({
+        key: "align",
+        label: `정배열 (${cfg.crossShort}일선 > ${cfg.crossLong}일선)`,
+        ok,
+        val: tech.crossReady ? (ok ? "정배열" : "역배열") : "데이터 부족",
+        na: !tech.crossReady,
+      });
+    }
+    if (cfg.useVix) list.push({ key: "vix", label: `VIX ${opSym(cfg.vixOp)} ${cfg.vixVal}`, ok: cmpOk(mc.vix, cfg.vixOp, cfg.vixVal), val: mc.vix == null ? "-" : String(mc.vix), na: mc.vix == null });
+    if (cfg.useDxy) list.push({ key: "dxy", label: `달러인덱스(DXY) ${opSym(cfg.dxyOp)} ${cfg.dxyVal}`, ok: cmpOk(mc.dxy, cfg.dxyOp, cfg.dxyVal), val: mc.dxy == null ? "-" : String(mc.dxy), na: mc.dxy == null });
+    if (cfg.useTnx) list.push({ key: "tnx", label: `미 10년물 ${opSym(cfg.tnxOp)} ${cfg.tnxVal}%`, ok: cmpOk(mc.tnx, cfg.tnxOp, cfg.tnxVal), val: mc.tnx == null ? "-" : mc.tnx + "%", na: mc.tnx == null });
+    if (cfg.useFng) {
+      const srcLabel = cfg.fngSrc === "CRYPTO" ? "암호화폐" : (cfg.fngSrc === "CNN" ? "미국 CNN" : "나스닥");
+      const v = cfg.fngSrc === "CRYPTO" ? mc.fngCRYPTO : (cfg.fngSrc === "CNN" ? mc.fngCNN : mc.fngNASDAQ);
+      list.push({ key: "fng", label: `${srcLabel} 공포탐욕 ${opSym(cfg.fngOp)} ${cfg.fngVal}`, ok: cmpOk(v, cfg.fngOp, cfg.fngVal), val: v == null ? "-" : String(v), na: v == null });
+    }
+    return list;
+  }
+  function runBacktest(rows, cfg) {
+    const n = rows.length;
+    const cl = new Array(n);
+    for (let i = 0; i < n; i++) cl[i] = rows[i][4];
+    const useGoldenOrAlign = cfg.useGolden || cfg.useAlign;
+    if (!cfg.useDisp && !useGoldenOrAlign) return { error: "기술적 조건(이격도·골든크로스·정배열)을 하나 이상 켜야 백테스트할 수 있어요. 거시 조건은 오늘 값 판정에만 쓰여요." };
+    if (cfg.useDisp && n < cfg.maN) return { error: `데이터 부족 — 이 종목은 ${n}거래일치라 ${cfg.maN}일선 백테스트가 안 돼요.` };
+    if (useGoldenOrAlign && n < Math.max(cfg.crossShort, cfg.crossLong)) return { error: `데이터 부족 — 이 종목은 ${n}거래일치라 ${Math.max(cfg.crossShort, cfg.crossLong)}일선 크로스 백테스트가 안 돼요.` };
+    const ma = cfg.useDisp ? maSeries(cl, cfg.maType, cfg.maN) : null;
+    const sS = useGoldenOrAlign ? maSeries(cl, cfg.maType, cfg.crossShort) : null;
+    const lS = useGoldenOrAlign ? maSeries(cl, cfg.maType, cfg.crossLong) : null;
+    const startI = Math.max(1, cfg.useDisp ? cfg.maN : 1, useGoldenOrAlign ? Math.max(cfg.crossShort, cfg.crossLong) : 1);
+    const condAt = (i) => {
+      if (i < 1) return false;
+      let ok = true;
+      if (cfg.useDisp) {
+        const m = ma[i];
+        if (m == null || m <= 0) return false;
+        const d = (cl[i] / m - 1) * 100;
+        ok = ok && (cfg.dispOp === "<=" ? d <= cfg.dispVal : d >= cfg.dispVal);
+      }
+      if (cfg.useGolden) {
+        const s = sS[i], l = lS[i], sp = sS[i - 1], lp = lS[i - 1];
+        ok = ok && (s != null && l != null && sp != null && lp != null && s > l && sp <= lp);
+      }
+      if (cfg.useAlign) {
+        const s = sS[i], l = lS[i];
+        ok = ok && (s != null && l != null && s > l);
+      }
+      return ok;
+    };
+    const hold = cfg.hold;
+    const trades = [];
+    for (let i = startI; i + hold <= n - 1; i++) {
+      if (condAt(i) && !condAt(i - 1)) {
+        const entry = cl[i], exit = cl[i + hold];
+        let mn = entry;
+        for (let k = i + 1; k <= i + hold; k++) if (cl[k] < mn) mn = cl[k];
+        trades.push({ i, t: rows[i][0], ret: (exit / entry - 1) * 100, mdd: (mn / entry - 1) * 100 });
+        i += hold - 1;
+      }
+    }
+    if (!trades.length) return { trades: 0, hold, periodStart: rows[startI] ? rows[startI][0] : rows[0][0], periodEnd: rows[n - 1][0] };
+    const rets = trades.map(t => t.ret);
+    const avg = rets.reduce((a, b) => a + b, 0) / trades.length;
+    const wins = rets.filter(r => r > 0).length;
+    const avgMdd = trades.reduce((a, t) => a + t.mdd, 0) / trades.length;
+    let eq = 1, peak = 1, mddEq = 0;
+    for (const r of rets) { eq *= 1 + r / 100; if (eq > peak) peak = eq; const dd = eq / peak - 1; if (dd < mddEq) mddEq = dd; }
+    return {
+      trades: trades.length, hold, avg, win: wins / trades.length * 100, wins,
+      best: Math.max(...rets), worst: Math.min(...rets), avgMdd, mddEq: mddEq * 100,
+      from: trades[0].t, to: trades[trades.length - 1].t,
+      periodStart: rows[startI] ? rows[startI][0] : rows[0][0], periodEnd: rows[n - 1][0],
+    };
+  }
+
+  // -------- Render: 전략 상세 (현재 종목) --------
+  let stratDetailToken = 0;
+  async function renderStrategyDetail() {
+    const box = document.getElementById("strat-detail");
+    if (!box) return;
+    const token = ++stratDetailToken;
+    const s = state.stock;
+    if (!s) { box.innerHTML = `<div class="card"><div class="loading">종목 데이터를 불러오는 중…</div></div>`; return; }
+    box.innerHTML = `<div class="card"><div class="loading">${esc(s.name)} 5년 일봉으로 계산하는 중…</div></div>`;
+    let rows = null, err = "";
+    try { rows = await getSymbolBars(s.symbol); } catch (e) { err = "카테고리 데이터를 불러오지 못했습니다."; }
+    if (token !== stratDetailToken) return;
+    if (!rows || !rows.length) { box.innerHTML = `<div class="card"><div class="card-meta">${esc(err || "일봉 데이터가 없습니다.")}</div></div>`; return; }
+    const cfg = state.stratCfg;
+    const tech = evalTech(rows, cfg);
+    const conds = buildConditions(tech, cfg, state.macro);
+    const met = conds.filter(c => c.ok).length;
+    const bt = runBacktest(rows, cfg);
+    const cur = s.currency || "USD";
+    const dispTxt = tech.disp == null ? "데이터 부족" : `${tech.disp >= 0 ? "+" : ""}${tech.disp.toFixed(1)}%`;
+    const dispCls = tech.disp == null ? "" : (tech.disp >= 0 ? "up" : "down");
+    const crossTxt = !tech.crossReady ? "데이터 부족" : (tech.cross ? `${tech.cross.type === "golden" ? "골든" : "데드"}크로스 · ${tech.cross.daysAgo}일 전` : "최근 5년 크로스 없음");
+    const crossCls = !tech.cross ? "" : (tech.cross.type === "golden" ? "buy-c" : "sell-c");
+    const alignTxt = !tech.crossReady ? "" : (tech.align === "gold" ? `정배열 (${cfg.crossShort}일선 > ${cfg.crossLong}일선)` : `역배열 (${cfg.crossShort}일선 < ${cfg.crossLong}일선)`);
+    const fmtPct2 = v => (v == null ? "-" : `${v >= 0 ? "+" : ""}${v.toFixed(2)}%`);
+    const condTags = conds.length
+      ? conds.map(x => `<span class="cond-tag ${x.ok ? "ok-buy" : ""} ${x.na ? "na" : ""}">${x.ok ? "✓" : "✗"} ${esc(x.label)} · ${esc(String(x.val))}</span>`).join("")
+      : `<div class="card-meta">켜져 있는 조건이 없어요. 위 설정에서 조건을 하나 이상 켜 주세요.</div>`;
+    let btHtml;
+    if (bt.error) btHtml = `<div class="card-meta">${esc(bt.error)}</div>`;
+    else if (!bt.trades) btHtml = `<div class="card-meta">이 조건으로 최근 5년간 진입 신호가 없었어요. (${esc(bt.periodStart || "")} ~ ${esc(bt.periodEnd || "")})</div>`;
+    else btHtml = `
+      <div class="grid-4">
+        <div class="kpi"><div class="k-lbl">신호 횟수</div><div class="k-val">${bt.trades}회</div><div class="k-sub">${esc(bt.from)} ~ ${esc(bt.to)}</div></div>
+        <div class="kpi"><div class="k-lbl">평균 수익률 (${bt.hold}일 보유)</div><div class="k-val ${bt.avg >= 0 ? "up" : "down"}">${bt.avg >= 0 ? "+" : ""}${bt.avg.toFixed(1)}%</div><div class="k-sub">최고 ${fmtPct2(bt.best)} · 최저 ${fmtPct2(bt.worst)}</div></div>
+        <div class="kpi"><div class="k-lbl">승률</div><div class="k-val">${bt.win.toFixed(0)}%</div><div class="k-sub">${bt.wins}승 ${bt.trades - bt.wins}패</div></div>
+        <div class="kpi"><div class="k-lbl">최대 낙폭 (MDD)</div><div class="k-val sell-c">${bt.mddEq.toFixed(1)}%</div><div class="k-sub">평균 거래 낙폭 ${bt.avgMdd.toFixed(1)}%</div></div>
+      </div>`;
+    const catKey = s.category || ((SNAP.stocks[s.symbol] || {}).category) || "core";
+    box.innerHTML = `
+      <div class="card">
+        <div class="card-hd"><h2 class="card-title">${esc(s.name)} 전략 판정</h2><span class="card-meta">${esc(s.symbol)} · ${CAT_KR[catKey] || ""} · 5년 ${tech.n}거래일 · 최신 ${esc(tech.lastDate || "")}</span></div>
+        <div class="grid-2">
+          <div class="kpi">
+            <div class="k-lbl">종가 ÷ ${cfg.maType}(${cfg.maN}일) 이격도</div>
+            <div class="k-val ${dispCls}">${dispTxt}</div>
+            <div class="k-sub">${tech.insufficient ? `데이터 부족 (${tech.n}일치 / ${cfg.maN}일 필요)` : `종가 ${fmtPrice(tech.price, cur)} · ${cfg.maN}일선 ${fmtPrice(tech.maLast, cur)}`}</div>
+          </div>
+          <div class="kpi">
+            <div class="k-lbl">크로스 상태 (${cfg.crossShort}/${cfg.crossLong} · ${cfg.maType})</div>
+            <div class="k-val ${crossCls}" style="font-size:15px">${crossTxt}</div>
+            <div class="k-sub">${tech.cross ? `${esc(tech.crossDate || "")} · ` : ""}${alignTxt}</div>
+          </div>
+        </div>
+        ${tech.cross && tech.crossReady ? `<div class="ext-bar"><span>단기/장기 이격 (직전 → 직후 → 현재)</span><strong>${fmtPct2(tech.crossPrevSpread)} → ${fmtPct2(tech.crossNowSpread)} → ${fmtPct2(tech.spread)}</strong></div>` : ""}
+        <div class="pill-row" style="margin-top:10px">
+          <span class="pill ${conds.length && met === conds.length ? "buy" : (met ? "warn" : "")}">조건 충족 ${met}/${conds.length}</span>
+          ${tech.insufficient ? `<span class="pill">${cfg.maN}일선 데이터 부족</span>` : ""}
+        </div>
+        <div class="cond-list">${condTags}</div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd"><h2 class="card-title">5년 백테스트</h2><span class="card-meta">최근 ${tech.n}거래일 · 보유 ${cfg.hold}일 · 기술적 조건 기준</span></div>
+        ${btHtml}
+        <div class="bt-note">※ 과거 시뮬레이션 참고용(수수료·세금 제외). 신호 다음날이 아니라 신호 당일 종가에 진입하고 정확히 ${cfg.hold}거래일 뒤 종가에 청산했다고 가정했어요. 거시 조건(VIX·DXY·금리·공포탐욕)은 과거 값이 없어 오늘 판정에만 쓰였어요.</div>
+      </div>
+    `;
+  }
+
+  // -------- Render: 전략 편집기 + 스캐너 --------
+  function opOptsHtml(cur) {
+    return `<option value="<=" ${cur === "<=" ? "selected" : ""}>≤ 이하</option><option value=">=" ${cur === ">=" ? "selected" : ""}>≥ 이상</option>`;
+  }
+  function renderStrategyPanel() {
+    const el = document.getElementById("panel-strategy");
+    if (!el) return;
+    const cfg = state.stratCfg;
+    const savedHtml = state.savedStrats.length
+      ? state.savedStrats.map((x, i) => `<span class="chip" data-sload="${i}" style="cursor:pointer">${esc(x.name)}<span class="chip-x" data-sdel="${i}" title="삭제" aria-label="삭제">×</span></span>`).join("")
+      : `<span class="card-meta">저장한 전략이 없어요. 이름을 넣고 저장을 눌러 보세요.</span>`;
+    el.innerHTML = `
+      <div class="card">
+        <div class="card-hd"><h2 class="card-title">나만의 전략</h2><span class="card-meta">5년 일봉 · 1~896일선</span></div>
+        <div class="strat-sec-lbl">기본 프리셋</div>
+        <div class="chip-row" id="strat-presets">
+          ${STRAT_PRESETS.map((p, i) => `<button class="chip" data-preset="${i}">${esc(p.name)}</button>`).join("")}
+        </div>
+        <div class="strat-sec-lbl" style="margin-top:12px">내 전략 저장</div>
+        <div class="field-row" style="margin-top:0">
+          <input id="strat-name" class="inp wide" type="text" maxlength="40" placeholder="전략 이름 입력 후 저장" value="${esc(state.stratName || "")}">
+          <button class="chip" id="btn-strat-save">저장</button>
+        </div>
+        <div class="chip-row" id="strat-saved-row" style="margin-top:8px">${savedHtml}</div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd"><h2 class="card-title">전략 설정</h2><span class="card-meta">바꾸면 바로 다시 계산돼요</span></div>
+
+        <div class="field-row" style="margin-top:0">
+          <span class="field-lbl">이평선 종류</span>
+          <button class="seg-btn ${cfg.maType === "SMA" ? "active" : ""}" data-matype="SMA">SMA (단순)</button>
+          <button class="seg-btn ${cfg.maType === "EMA" ? "active" : ""}" data-matype="EMA">EMA (지수)</button>
+        </div>
+        <div class="field-row">
+          <label class="field-lbl" for="inp-man">기준 이평선 N</label>
+          <input id="inp-man" class="inp" type="number" min="1" max="896" step="1" inputmode="numeric" value="${cfg.maN}">
+          <span class="field-lbl">일 (1~896)</span>
+        </div>
+        <div class="field-row">
+          <label class="field-lbl" for="inp-cs">크로스 단기선</label>
+          <input id="inp-cs" class="inp" type="number" min="1" max="896" step="1" inputmode="numeric" value="${cfg.crossShort}">
+          <label class="field-lbl" for="inp-cl">장기선</label>
+          <input id="inp-cl" class="inp" type="number" min="1" max="896" step="1" inputmode="numeric" value="${cfg.crossLong}">
+          <span class="field-lbl">일</span>
+        </div>
+        <div class="field-row">
+          <label class="field-lbl" for="inp-cw">골든크로스 최근</label>
+          <input id="inp-cw" class="inp" type="number" min="1" max="250" step="1" inputmode="numeric" value="${cfg.crossWindow}">
+          <span class="field-lbl">일 내 발생</span>
+        </div>
+
+        <div class="cond-row ${cfg.useDisp ? "" : "off"}" style="margin-top:12px">
+          <input type="checkbox" id="ck-disp" ${cfg.useDisp ? "checked" : ""}>
+          <div class="cond-body">
+            <label class="cond-title" for="ck-disp">이격도 조건</label>
+            <div class="field-row" style="margin-top:4px">
+              <span class="field-lbl">종가 ÷ ${cfg.maType}(${cfg.maN}일)</span>
+              <select id="sel-dispop" class="inp">${opOptsHtml(cfg.dispOp)}</select>
+              <input id="inp-dispval" class="inp" type="number" step="0.1" value="${cfg.dispVal}">
+              <span class="field-lbl">%</span>
+            </div>
+          </div>
+        </div>
+        <div class="cond-row ${cfg.useGolden ? "" : "off"}">
+          <input type="checkbox" id="ck-golden" ${cfg.useGolden ? "checked" : ""}>
+          <div class="cond-body"><label class="cond-title" for="ck-golden">골든크로스 최근 ${cfg.crossWindow}일 내 발생</label><div class="card-meta">${cfg.crossShort}일선이 ${cfg.crossLong}일선을 위로 돌파한 지 ${cfg.crossWindow}일 이내</div></div>
+        </div>
+        <div class="cond-row ${cfg.useAlign ? "" : "off"}">
+          <input type="checkbox" id="ck-align" ${cfg.useAlign ? "checked" : ""}>
+          <div class="cond-body"><label class="cond-title" for="ck-align">정배열 (${cfg.crossShort}일선 > ${cfg.crossLong}일선)</label></div>
+        </div>
+        <div class="cond-row ${cfg.useVix ? "" : "off"}">
+          <input type="checkbox" id="ck-vix" ${cfg.useVix ? "checked" : ""}>
+          <div class="cond-body"><label class="cond-title" for="ck-vix">VIX (공포지수)</label>
+            <div class="field-row" style="margin-top:4px">
+              <select id="sel-vixop" class="inp">${opOptsHtml(cfg.vixOp)}</select>
+              <input id="inp-vixval" class="inp" type="number" step="0.1" value="${cfg.vixVal}">
+            </div>
+          </div>
+        </div>
+        <div class="cond-row ${cfg.useDxy ? "" : "off"}">
+          <input type="checkbox" id="ck-dxy" ${cfg.useDxy ? "checked" : ""}>
+          <div class="cond-body"><label class="cond-title" for="ck-dxy">달러인덱스 (DXY)</label>
+            <div class="field-row" style="margin-top:4px">
+              <select id="sel-dxyop" class="inp">${opOptsHtml(cfg.dxyOp)}</select>
+              <input id="inp-dxyval" class="inp" type="number" step="0.1" value="${cfg.dxyVal}">
+            </div>
+          </div>
+        </div>
+        <div class="cond-row ${cfg.useTnx ? "" : "off"}">
+          <input type="checkbox" id="ck-tnx" ${cfg.useTnx ? "checked" : ""}>
+          <div class="cond-body"><label class="cond-title" for="ck-tnx">미 10년물 금리</label>
+            <div class="field-row" style="margin-top:4px">
+              <select id="sel-tnxop" class="inp">${opOptsHtml(cfg.tnxOp)}</select>
+              <input id="inp-tnxval" class="inp" type="number" step="0.01" value="${cfg.tnxVal}">
+              <span class="field-lbl">%</span>
+            </div>
+          </div>
+        </div>
+        <div class="cond-row ${cfg.useFng ? "" : "off"}">
+          <input type="checkbox" id="ck-fng" ${cfg.useFng ? "checked" : ""}>
+          <div class="cond-body"><label class="cond-title" for="ck-fng">공포탐욕 지수</label>
+            <div class="field-row" style="margin-top:4px">
+              <select id="sel-fngsrc" class="inp">
+                <option value="NASDAQ" ${cfg.fngSrc === "NASDAQ" ? "selected" : ""}>나스닥 FnG</option>
+                <option value="CRYPTO" ${cfg.fngSrc === "CRYPTO" ? "selected" : ""}>암호화폐 FnG</option>
+                <option value="CNN" ${cfg.fngSrc === "CNN" ? "selected" : ""}>미국 CNN FnG</option>
+              </select>
+              <select id="sel-fngop" class="inp">${opOptsHtml(cfg.fngOp)}</select>
+              <input id="inp-fngval" class="inp" type="number" step="1" value="${cfg.fngVal}">
+            </div>
+          </div>
+        </div>
+
+        <div class="field-row" style="margin-top:12px">
+          <span class="field-lbl">백테스트 보유 기간</span>
+          ${[20, 60, 120].map(h => `<button class="seg-btn ${cfg.hold === h ? "active" : ""}" data-hold="${h}">${h}일</button>`).join("")}
+          <span class="card-meta">차트 탭의 '전략선' 버튼을 켜면 현재 전략 이평선이 차트에 겹쳐 그려져요</span>
+        </div>
+      </div>
+
+      <div id="strat-detail"></div>
+
+      <div class="card" id="strat-scanner">
+        <div class="card-hd"><h2 class="card-title">71종목 전체 스캐너</h2><button class="chip" id="btn-scan">↻ 다시 스캔</button></div>
+        <div class="chip-row" id="scan-filter">
+          ${[["all", "전체"], ["core", "핵심"], ["crypto", "크립토"], ["etf", "ETF"], ["fav", "즐겨찾기"]].map(([k, l]) => `<button class="chip ${state.scan.filter === k ? "active" : ""}" data-sf="${k}">${l}</button>`).join("")}
+        </div>
+        <div class="field-row" style="margin-top:8px">
+          <span class="field-lbl">정렬</span>
+          <select id="scan-sort" class="inp">
+            <option value="met" ${state.scan.sortKey === "met" ? "selected" : ""}>조건 충족 수</option>
+            <option value="disp" ${state.scan.sortKey === "disp" ? "selected" : ""}>이격도(%)</option>
+            <option value="cross" ${state.scan.sortKey === "cross" ? "selected" : ""}>크로스 최근 발생</option>
+            <option value="name" ${state.scan.sortKey === "name" ? "selected" : ""}>종목명</option>
+          </select>
+          <button class="chip" id="btn-scan-dir">${state.scan.sortDir === "asc" ? "↑ 오름차순" : "↓ 내림차순"}</button>
+        </div>
+        <div id="scan-summary" class="card-meta" style="margin-top:8px"></div>
+        <div id="scan-results"></div>
+      </div>
+    `;
+    attachStrategyListeners(el);
+    renderScanner();
+  }
+  function applyCfgChange(rerenderPanel) {
+    saveStratCur();
+    state.stratOverlay = null;
+    if (rerenderPanel) renderStrategyPanel();
+    renderStrategyDetail();
+    if (state.scan.rows) runScan(false);
+    else renderScanner();
+    if (document.getElementById("panel-chart").classList.contains("active")) drawCharts();
+  }
+  function attachStrategyListeners(el) {
+    const cfg = state.stratCfg;
+    el.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => {
+      const p = STRAT_PRESETS[+b.getAttribute("data-preset")];
+      if (!p) return;
+      state.stratCfg = cloneCfg(p.cfg);
+      state.stratName = p.name;
+      applyCfgChange(true);
+    }));
+    el.querySelectorAll("[data-matype]").forEach(b => b.addEventListener("click", () => {
+      state.stratCfg.maType = b.getAttribute("data-matype");
+      applyCfgChange(true);
+    }));
+    el.querySelectorAll("[data-hold]").forEach(b => b.addEventListener("click", () => {
+      state.stratCfg.hold = +b.getAttribute("data-hold");
+      el.querySelectorAll("[data-hold]").forEach(x => x.classList.toggle("active", x === b));
+      applyCfgChange(false);
+    }));
+    const nameInp = el.querySelector("#strat-name");
+    if (nameInp) nameInp.addEventListener("input", () => { state.stratName = nameInp.value; });
+    el.querySelector("#btn-strat-save").addEventListener("click", () => {
+      const nm = (state.stratName || "").trim() || `내 전략 ${state.savedStrats.length + 1}`;
+      const i = state.savedStrats.findIndex(x => x.name === nm);
+      const item = { name: nm, cfg: cloneCfg(state.stratCfg) };
+      if (i >= 0) state.savedStrats[i] = item; else state.savedStrats.push(item);
+      state.stratName = nm;
+      saveSavedLS();
+      renderStrategyPanel();
+      renderStrategyDetail();
+    });
+    el.querySelectorAll("[data-sload]").forEach(c => c.addEventListener("click", ev => {
+      if (ev.target.closest("[data-sdel]")) return;
+      const i = +c.getAttribute("data-sload");
+      const item = state.savedStrats[i];
+      if (!item) return;
+      state.stratCfg = cloneCfg(item.cfg);
+      state.stratName = item.name;
+      applyCfgChange(true);
+    }));
+    el.querySelectorAll("[data-sdel]").forEach(x => x.addEventListener("click", ev => {
+      ev.stopPropagation();
+      const i = +x.getAttribute("data-sdel");
+      state.savedStrats.splice(i, 1);
+      saveSavedLS();
+      renderStrategyPanel();
+      renderStrategyDetail();
+    }));
+
+    const numBind = (sel, key, lo, hi, isInt) => {
+      const inp = el.querySelector(sel);
+      if (!inp) return;
+      inp.addEventListener("change", () => {
+        const v = isInt ? clampInt(inp.value, lo, hi, cfg[key]) : clampNum(inp.value, cfg[key]);
+        state.stratCfg[key] = v;
+        inp.value = v;
+        applyCfgChange(true);
+      });
+    };
+    numBind("#inp-man", "maN", 1, 896, true);
+    numBind("#inp-cs", "crossShort", 1, 896, true);
+    numBind("#inp-cl", "crossLong", 1, 896, true);
+    numBind("#inp-cw", "crossWindow", 1, 250, true);
+    numBind("#inp-dispval", "dispVal", -100, 1000, false);
+    numBind("#inp-vixval", "vixVal", 0, 1000, false);
+    numBind("#inp-dxyval", "dxyVal", 0, 1000, false);
+    numBind("#inp-tnxval", "tnxVal", 0, 100, false);
+    numBind("#inp-fngval", "fngVal", 0, 100, false);
+
+    const selBind = (sel, key) => {
+      const s = el.querySelector(sel);
+      if (s) s.addEventListener("change", () => { state.stratCfg[key] = s.value; applyCfgChange(false); });
+    };
+    selBind("#sel-dispop", "dispOp");
+    selBind("#sel-vixop", "vixOp");
+    selBind("#sel-dxyop", "dxyOp");
+    selBind("#sel-tnxop", "tnxOp");
+    selBind("#sel-fngsrc", "fngSrc");
+    selBind("#sel-fngop", "fngOp");
+
+    const ckBind = (sel, key) => {
+      const c = el.querySelector(sel);
+      if (!c) return;
+      c.addEventListener("change", () => {
+        state.stratCfg[key] = c.checked;
+        const row = c.closest(".cond-row");
+        if (row) row.classList.toggle("off", !c.checked);
+        applyCfgChange(false);
+      });
+    };
+    ckBind("#ck-disp", "useDisp");
+    ckBind("#ck-golden", "useGolden");
+    ckBind("#ck-align", "useAlign");
+    ckBind("#ck-vix", "useVix");
+    ckBind("#ck-dxy", "useDxy");
+    ckBind("#ck-tnx", "useTnx");
+    ckBind("#ck-fng", "useFng");
+
+    el.querySelector("#btn-scan").addEventListener("click", () => runScan(true));
+    el.querySelectorAll("[data-sf]").forEach(b => b.addEventListener("click", () => {
+      state.scan.filter = b.getAttribute("data-sf");
+      el.querySelectorAll("[data-sf]").forEach(x => x.classList.toggle("active", x === b));
+      renderScanner();
+    }));
+    el.querySelector("#scan-sort").addEventListener("change", ev => {
+      const k = ev.target.value;
+      state.scan.sortKey = k;
+      state.scan.sortDir = (k === "met") ? "desc" : "asc";
+      const db = el.querySelector("#btn-scan-dir");
+      if (db) db.textContent = state.scan.sortDir === "asc" ? "↑ 오름차순" : "↓ 내림차순";
+      renderScanner();
+    });
+    el.querySelector("#btn-scan-dir").addEventListener("click", () => {
+      state.scan.sortDir = state.scan.sortDir === "asc" ? "desc" : "asc";
+      const db = el.querySelector("#btn-scan-dir");
+      if (db) db.textContent = state.scan.sortDir === "asc" ? "↑ 오름차순" : "↓ 내림차순";
+      renderScanner();
+    });
+  }
+  function sortedScanRows() {
+    const sc = state.scan;
+    let rows = (sc.rows || []).slice();
+    if (sc.filter === "fav") {
+      const favs = new Set(state.favorites.map(x => x.symbol));
+      rows = rows.filter(r => favs.has(r.symbol));
+    } else if (sc.filter !== "all") rows = rows.filter(r => r.category === sc.filter);
+    const dir = sc.sortDir === "asc" ? 1 : -1;
+    const isNa = v => v == null || !isFinite(v);
+    rows.sort((a, b) => {
+      if (sc.sortKey === "disp") {
+        if (isNa(a.disp) && isNa(b.disp)) return 0;
+        if (isNa(a.disp)) return 1;
+        if (isNa(b.disp)) return -1;
+        return (a.disp - b.disp) * dir || a.name.localeCompare(b.name, "ko");
+      }
+      if (sc.sortKey === "met") {
+        const r = (a.met - b.met) * dir;
+        if (r !== 0) return r;
+        if (isNa(a.disp) && isNa(b.disp)) return 0;
+        if (isNa(a.disp)) return 1;
+        if (isNa(b.disp)) return -1;
+        return a.disp - b.disp;
+      }
+      if (sc.sortKey === "cross") {
+        const da = a.cross ? a.cross.daysAgo : 99999, db = b.cross ? b.cross.daysAgo : 99999;
+        if ((da === 99999) !== (db === 99999)) return da === 99999 ? 1 : -1;
+        const r = (da - db) * dir;
+        if (r !== 0) return r;
+        return (a.disp == null ? 0 : a.disp) - (b.disp == null ? 0 : b.disp);
+      }
+      if (sc.sortKey === "name") return a.name.localeCompare(b.name, "ko") * dir;
+      return 0;
+    });
+    return rows;
+  }
+  function renderScanner() {
+    const box = document.getElementById("scan-results");
+    const sum = document.getElementById("scan-summary");
+    if (!box) return;
+    const sc = state.scan;
+    if (sc.loading && !sc.rows) {
+      if (sum) sum.textContent = "";
+      box.innerHTML = `<div class="loading">cat-core · cat-crypto · cat-etf 3개 파일을 불러와 71종목을 계산하는 중…</div>`;
+      return;
+    }
+    if (sc.error) { if (sum) sum.textContent = ""; box.innerHTML = `<div class="card-meta sell-c" style="margin-top:8px">${esc(sc.error)}</div>`; return; }
+    if (!sc.rows) {
+      if (sum) sum.textContent = "";
+      box.innerHTML = `<div class="card-meta" style="margin-top:8px">스캔을 누르면 71종목 전체를 현재 전략 조건으로 판정해요.</div>`;
+      return;
+    }
+    const rows = sortedScanRows();
+    const full = sc.rows.filter(r => r.total > 0 && r.met === r.total).length;
+    const avg = sc.rows.length ? sc.rows.reduce((a, r) => a + (r.total ? r.met / r.total : 0), 0) / sc.rows.length * 100 : 0;
+    if (sum) sum.textContent = `${sc.rows.length}종목 계산 · 조건 전부 충족 ${full}종목 · 평균 충족률 ${avg.toFixed(0)}%${sc.tookMs ? ` · ${sc.tookMs}ms` : ""}${sc.loading ? " · 다시 계산 중…" : ""}`;
+    if (!rows.length) { box.innerHTML = `<div class="card-meta" style="margin-top:8px">이 필터에 해당하는 종목이 없어요.</div>`; return; }
+    box.innerHTML = rows.map(r => {
+      const cls = CAT_KR[r.category] ? r.category : "core";
+      const disp = r.disp;
+      const dispTxt = disp == null ? `데이터 부족 (${r.have}일치)` : `${disp >= 0 ? "+" : ""}${disp.toFixed(1)}%`;
+      const dispCls = disp == null ? "card-meta" : (disp >= 0 ? "up" : "down");
+      const crossTxt = !r.crossReady ? "크로스 데이터 부족" : (r.cross ? `${r.cross.type === "golden" ? "골든" : "데드"}크로스 ${r.cross.daysAgo}일 전` : "크로스 없음");
+      const crossCls = !r.cross ? "card-meta" : (r.cross.type === "golden" ? "buy-c" : "sell-c");
+      const metCls = r.total > 0 && r.met === r.total ? "buy" : (r.met > 0 ? "warn" : "");
+      return `<div class="scan-row" data-sym="${esc(r.symbol)}">
+        <div style="min-width:0">
+          <div class="scan-name"><span class="nm">${esc(r.name)}</span><span class="badge-cat ${cls}">${CAT_KR[cls]}</span></div>
+          <div class="scan-sub">${esc(r.symbol)} · ${fmtPrice(r.price, r.currency)} · 이격도 <b class="${dispCls}">${dispTxt}</b> · <span class="${crossCls}">${crossTxt}</span></div>
+        </div>
+        <div class="scan-met"><span class="pill ${metCls}">충족 ${r.met}/${r.total}</span></div>
+      </div>`;
+    }).join("");
+    box.querySelectorAll(".scan-row").forEach(row => row.addEventListener("click", () => {
+      const sym = row.getAttribute("data-sym");
+      if (!sym) return;
+      if (!state.watchlist.some(x => x.symbol === sym)) {
+        const it = ((SNAP && SNAP.watchlist) || []).find(x => x.symbol === sym);
+        if (it) { state.watchlist.push(it); saveWatchlist(); }
+      }
+      selectSymbol(sym);
+      const d = document.getElementById("strat-detail");
+      if (d) setTimeout(() => d.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+    }));
+  }
+  let scanToken = 0;
+  async function runScan(force) {
+    const sc = state.scan;
+    if (sc.loading) return;
+    sc.loading = true; sc.error = "";
+    renderScanner();
+    const token = ++scanToken;
+    const t0 = performance.now();
+    try {
+      if (force) for (const c of CATS) delete catPromises[c];
+      const files = await Promise.all(CATS.map(loadCategory));
+      if (token !== scanToken) return;
+      const byCat = { core: files[0], crypto: files[1], etf: files[2] };
+      const cfg = state.stratCfg;
+      const wl = (SNAP && SNAP.watchlist) || state.watchlist || [];
+      const out = [];
+      for (const it of wl) {
+        let cat = it.category;
+        if (!cat) cat = byCat.core.stocks[it.symbol] ? "core" : (byCat.crypto.stocks[it.symbol] ? "crypto" : (byCat.etf.stocks[it.symbol] ? "etf" : null));
+        if (!cat || !byCat[cat] || !byCat[cat].stocks[it.symbol]) continue;
+        const bars = byCat[cat].stocks[it.symbol];
+        const tech = evalTech(bars, cfg);
+        const conds = buildConditions(tech, cfg, state.macro);
+        out.push({
+          symbol: it.symbol, name: it.name, category: cat,
+          price: tech.price, currency: ((SNAP.stocks && SNAP.stocks[it.symbol]) || {}).currency || (it.market === "KR" ? "KRW" : "USD"),
+          disp: tech.disp, insufficient: tech.insufficient, have: tech.n,
+          cross: tech.cross || null, crossReady: !!tech.crossReady, align: tech.align,
+          met: conds.filter(c => c.ok).length, total: conds.length,
+        });
+      }
+      sc.rows = out;
+      sc.scannedAt = Date.now();
+      sc.tookMs = Math.round(performance.now() - t0);
+      sc.loading = false;
+      renderScanner();
+    } catch (e) {
+      if (token !== scanToken) return;
+      sc.loading = false; sc.rows = null;
+      sc.error = "스캔 데이터를 불러오지 못했어요. 다시 스캔을 눌러 주세요.";
+      renderScanner();
+    }
+  }
+  function openStrategyTab() {
+    renderStrategyPanel();
+    renderStrategyDetail();
+    if (!state.scan.rows && !state.scan.loading) runScan(false);
+    else renderScanner();
+  }
+  async function ensureStratOverlay(sym) {
+    const key = sym + "|" + stratTechKey();
+    if (state.stratOverlayLoading === key) return;
+    state.stratOverlayLoading = key;
+    try {
+      const rows = await getSymbolBars(sym);
+      if (rows && rows.length) {
+        const cfg = state.stratCfg;
+        const cl = rows.map(r => r[4]);
+        const ma = maSeries(cl, cfg.maType, cfg.maN);
+        const sS = maSeries(cl, cfg.maType, cfg.crossShort);
+        const lS = maSeries(cl, cfg.maType, cfg.crossLong);
+        const mapMa = {}, mapS = {}, mapL = {};
+        for (let i = 0; i < rows.length; i++) {
+          const t = rows[i][0];
+          if (ma[i] != null) mapMa[t] = ma[i];
+          if (sS[i] != null) mapS[t] = sS[i];
+          if (lS[i] != null) mapL[t] = lS[i];
+        }
+        state.stratOverlay = { symbol: sym, key: stratTechKey(), mapMa, mapS, mapL };
+      } else {
+        state.stratOverlay = { symbol: sym, key: stratTechKey(), mapMa: {}, mapS: {}, mapL: {} };
+      }
+    } catch (e) {
+      state.stratOverlay = { symbol: sym, key: stratTechKey(), mapMa: {}, mapS: {}, mapL: {} };
+    }
+    state.stratOverlayLoading = "";
+    if (document.getElementById("panel-chart").classList.contains("active")) drawCharts();
+  }
+
   // Bootstrap from static GitHub Pages snapshot
+  state.stratCfg = loadStratCfgLS() || cloneCfg(STRAT_PRESETS[0].cfg);
+  state.savedStrats = loadSavedLS();
   renderFavorites();
   loadSnapshot(false);
 })();

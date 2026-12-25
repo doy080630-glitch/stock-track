@@ -11,80 +11,80 @@ UA_CHROME = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 
 
 WATCHLIST = [
     # 1) 기존 12종목 (원본 유지)
-    {"symbol": "005930.KS", "name": "삼성전자", "market": "KR"},
-    {"symbol": "000660.KS", "name": "SK하이닉스", "market": "KR"},
-    {"symbol": "229200.KS", "name": "KODEX 코스닥150", "market": "KR"},
-    {"symbol": "035420.KS", "name": "NAVER", "market": "KR"},
-    {"symbol": "005380.KS", "name": "현대차", "market": "KR"},
-    {"symbol": "GOOGL", "name": "알파벳 A", "market": "US"},
-    {"symbol": "NVDA", "name": "엔비디아", "market": "US"},
-    {"symbol": "AAPL", "name": "애플", "market": "US"},
-    {"symbol": "MSFT", "name": "마이크로소프트", "market": "US"},
-    {"symbol": "TSLA", "name": "테슬라", "market": "US"},
-    {"symbol": "AMZN", "name": "아마존", "market": "US"},
-    {"symbol": "QQQ", "name": "나스닥100 QQQ", "market": "US"},
+    {"symbol": "005930.KS", "name": "삼성전자", "market": "KR", "category": "core"},
+    {"symbol": "000660.KS", "name": "SK하이닉스", "market": "KR", "category": "core"},
+    {"symbol": "229200.KS", "name": "KODEX 코스닥150", "market": "KR", "category": "core"},
+    {"symbol": "035420.KS", "name": "NAVER", "market": "KR", "category": "core"},
+    {"symbol": "005380.KS", "name": "현대차", "market": "KR", "category": "core"},
+    {"symbol": "GOOGL", "name": "알파벳 A", "market": "US", "category": "core"},
+    {"symbol": "NVDA", "name": "엔비디아", "market": "US", "category": "core"},
+    {"symbol": "AAPL", "name": "애플", "market": "US", "category": "core"},
+    {"symbol": "MSFT", "name": "마이크로소프트", "market": "US", "category": "core"},
+    {"symbol": "TSLA", "name": "테슬라", "market": "US", "category": "core"},
+    {"symbol": "AMZN", "name": "아마존", "market": "US", "category": "core"},
+    {"symbol": "QQQ", "name": "나스닥100 QQQ", "market": "US", "category": "etf"},
     # 2) 토스증권 관심종목 기본 목록 (캡처 IMG_8584~8586, 중복·기존 제외)
-    {"symbol": "IREN", "name": "아이렌", "market": "US"},
-    {"symbol": "PURR", "name": "하이퍼리퀴드 스트래티지스", "market": "US"},
-    {"symbol": "CRCL", "name": "써클 인터넷 그룹", "market": "US"},
-    {"symbol": "BTCS", "name": "BTCS", "market": "US"},
-    {"symbol": "SBET", "name": "샤프링크 게이밍", "market": "US"},
-    {"symbol": "BMNR", "name": "비트마인 이머션 테크놀로지스", "market": "US"},
-    {"symbol": "ORN", "name": "오라이온 그룹 홀딩스", "market": "US"},
-    {"symbol": "CDNL", "name": "카디널 인프라스트럭처 그룹", "market": "US"},
-    {"symbol": "MSTR", "name": "스트래티지", "market": "US"},
-    {"symbol": "COIN", "name": "코인베이스", "market": "US"},
-    {"symbol": "SECZ", "name": "시큐리타이즈", "market": "US"},
-    {"symbol": "INTU", "name": "인튜이트", "market": "US"},
-    {"symbol": "AVGO", "name": "브로드컴", "market": "US"},
-    {"symbol": "CRWD", "name": "크라우드스트라이크 홀딩스", "market": "US"},
-    {"symbol": "MRVL", "name": "마벨 테크놀로지", "market": "US"},
-    {"symbol": "SPCX", "name": "스페이스X", "market": "US"},
-    {"symbol": "GOOG", "name": "알파벳 C", "market": "US"},
-    {"symbol": "MCD", "name": "맥도날드", "market": "US"},
-    {"symbol": "KO", "name": "코카콜라", "market": "US"},
-    {"symbol": "XOM", "name": "엑슨 모빌", "market": "US"},
-    {"symbol": "KMI", "name": "킨더 모건", "market": "US"},
-    {"symbol": "LNG", "name": "셰니어 에너지", "market": "US"},
-    {"symbol": "WMB", "name": "윌리엄스 컴퍼니스", "market": "US"},
-    {"symbol": "STRF", "name": "스트래티지 스트라이프 우선주(10.00%)", "market": "US"},
-    {"symbol": "STRK", "name": "스트래티지 스트라이크 우선주(8.00%)", "market": "US"},
-    {"symbol": "STRD", "name": "스트래티지 스트라이드 우선주(10.000%)", "market": "US"},
-    {"symbol": "STRC", "name": "스트래티지 스트레치 우선주(9.00%)", "market": "US"},
+    {"symbol": "IREN", "name": "아이렌", "market": "US", "category": "crypto"},
+    {"symbol": "PURR", "name": "하이퍼리퀴드 스트래티지스", "market": "US", "category": "crypto"},
+    {"symbol": "CRCL", "name": "써클 인터넷 그룹", "market": "US", "category": "crypto"},
+    {"symbol": "BTCS", "name": "BTCS", "market": "US", "category": "crypto"},
+    {"symbol": "SBET", "name": "샤프링크 게이밍", "market": "US", "category": "crypto"},
+    {"symbol": "BMNR", "name": "비트마인 이머션 테크놀로지스", "market": "US", "category": "crypto"},
+    {"symbol": "ORN", "name": "오라이온 그룹 홀딩스", "market": "US", "category": "core"},
+    {"symbol": "CDNL", "name": "카디널 인프라스트럭처 그룹", "market": "US", "category": "core"},
+    {"symbol": "MSTR", "name": "스트래티지", "market": "US", "category": "crypto"},
+    {"symbol": "COIN", "name": "코인베이스", "market": "US", "category": "crypto"},
+    {"symbol": "SECZ", "name": "시큐리타이즈", "market": "US", "category": "crypto"},
+    {"symbol": "INTU", "name": "인튜이트", "market": "US", "category": "core"},
+    {"symbol": "AVGO", "name": "브로드컴", "market": "US", "category": "core"},
+    {"symbol": "CRWD", "name": "크라우드스트라이크 홀딩스", "market": "US", "category": "core"},
+    {"symbol": "MRVL", "name": "마벨 테크놀로지", "market": "US", "category": "core"},
+    {"symbol": "SPCX", "name": "스페이스X", "market": "US", "category": "core"},
+    {"symbol": "GOOG", "name": "알파벳 C", "market": "US", "category": "core"},
+    {"symbol": "MCD", "name": "맥도날드", "market": "US", "category": "core"},
+    {"symbol": "KO", "name": "코카콜라", "market": "US", "category": "core"},
+    {"symbol": "XOM", "name": "엑슨 모빌", "market": "US", "category": "core"},
+    {"symbol": "KMI", "name": "킨더 모건", "market": "US", "category": "core"},
+    {"symbol": "LNG", "name": "셰니어 에너지", "market": "US", "category": "core"},
+    {"symbol": "WMB", "name": "윌리엄스 컴퍼니스", "market": "US", "category": "core"},
+    {"symbol": "STRF", "name": "스트래티지 스트라이프 우선주(10.00%)", "market": "US", "category": "crypto"},
+    {"symbol": "STRK", "name": "스트래티지 스트라이크 우선주(8.00%)", "market": "US", "category": "crypto"},
+    {"symbol": "STRD", "name": "스트래티지 스트라이드 우선주(10.000%)", "market": "US", "category": "crypto"},
+    {"symbol": "STRC", "name": "스트래티지 스트레치 우선주(9.00%)", "market": "US", "category": "crypto"},
     # 3) 토스증권 관심종목 ETF (캡처 IMG_8587~8589, QQQ는 기존)
-    {"symbol": "RSSX", "name": "RSSX (미국주식+금·비트코인)", "market": "US"},
-    {"symbol": "SPBC", "name": "SPBC (미국주식+비트코인)", "market": "US"},
-    {"symbol": "MSTY", "name": "MSTY (MSTR 옵션인컴)", "market": "US"},
-    {"symbol": "VOO", "name": "VOO (S&P 500)", "market": "US"},
-    {"symbol": "DIVO", "name": "DIVO (배당 인컴)", "market": "US"},
-    {"symbol": "JEPI", "name": "JEPI (S&P500 커버드콜)", "market": "US"},
-    {"symbol": "JEPQ", "name": "JEPQ (나스닥100 커버드콜)", "market": "US"},
-    {"symbol": "SCHD", "name": "SCHD (미국 배당)", "market": "US"},
-    {"symbol": "XLV", "name": "XLV (헬스케어)", "market": "US"},
-    {"symbol": "SOXX", "name": "SOXX (반도체)", "market": "US"},
-    {"symbol": "LVHI", "name": "LVHI (해외 저변동 배당)", "market": "US"},
-    {"symbol": "SPYD", "name": "SPYD (S&P500 고배당)", "market": "US"},
-    {"symbol": "ARKK", "name": "ARKK (혁신 기술)", "market": "US"},
-    {"symbol": "XEMD", "name": "XEMD (신흥국 단기채)", "market": "US"},
-    {"symbol": "MLPX", "name": "MLPX (에너지 인프라)", "market": "US"},
-    {"symbol": "HDEF", "name": "HDEF (선진국 배당)", "market": "US"},
-    {"symbol": "IPAC", "name": "IPAC (아시아·태평양)", "market": "US"},
-    {"symbol": "FNDC", "name": "FNDC (해외 소형주)", "market": "US"},
-    {"symbol": "RDIV", "name": "RDIV (S&P 고배당)", "market": "US"},
-    {"symbol": "AVDV", "name": "AVDV (해외 소형 가치)", "market": "US"},
-    {"symbol": "DVY", "name": "DVY (미국 고배당)", "market": "US"},
-    {"symbol": "GPIQ", "name": "GPIQ (나스닥100 커버드콜)", "market": "US"},
-    {"symbol": "GPTY", "name": "GPTY (AI·테크 옵션인컴)", "market": "US"},
-    {"symbol": "292560.KS", "name": "TIGER 일본엔선물", "market": "KR"},
-    {"symbol": "TQQQ", "name": "TQQQ (나스닥100 3X)", "market": "US"},
-    {"symbol": "SPXL", "name": "SPXL (S&P500 3X)", "market": "US"},
+    {"symbol": "RSSX", "name": "RSSX (미국주식+금·비트코인)", "market": "US", "category": "etf"},
+    {"symbol": "SPBC", "name": "SPBC (미국주식+비트코인)", "market": "US", "category": "etf"},
+    {"symbol": "MSTY", "name": "MSTY (MSTR 옵션인컴)", "market": "US", "category": "crypto"},
+    {"symbol": "VOO", "name": "VOO (S&P 500)", "market": "US", "category": "etf"},
+    {"symbol": "DIVO", "name": "DIVO (배당 인컴)", "market": "US", "category": "etf"},
+    {"symbol": "JEPI", "name": "JEPI (S&P500 커버드콜)", "market": "US", "category": "etf"},
+    {"symbol": "JEPQ", "name": "JEPQ (나스닥100 커버드콜)", "market": "US", "category": "etf"},
+    {"symbol": "SCHD", "name": "SCHD (미국 배당)", "market": "US", "category": "etf"},
+    {"symbol": "XLV", "name": "XLV (헬스케어)", "market": "US", "category": "etf"},
+    {"symbol": "SOXX", "name": "SOXX (반도체)", "market": "US", "category": "etf"},
+    {"symbol": "LVHI", "name": "LVHI (해외 저변동 배당)", "market": "US", "category": "etf"},
+    {"symbol": "SPYD", "name": "SPYD (S&P500 고배당)", "market": "US", "category": "etf"},
+    {"symbol": "ARKK", "name": "ARKK (혁신 기술)", "market": "US", "category": "etf"},
+    {"symbol": "XEMD", "name": "XEMD (신흥국 단기채)", "market": "US", "category": "etf"},
+    {"symbol": "MLPX", "name": "MLPX (에너지 인프라)", "market": "US", "category": "etf"},
+    {"symbol": "HDEF", "name": "HDEF (선진국 배당)", "market": "US", "category": "etf"},
+    {"symbol": "IPAC", "name": "IPAC (아시아·태평양)", "market": "US", "category": "etf"},
+    {"symbol": "FNDC", "name": "FNDC (해외 소형주)", "market": "US", "category": "etf"},
+    {"symbol": "RDIV", "name": "RDIV (S&P 고배당)", "market": "US", "category": "etf"},
+    {"symbol": "AVDV", "name": "AVDV (해외 소형 가치)", "market": "US", "category": "etf"},
+    {"symbol": "DVY", "name": "DVY (미국 고배당)", "market": "US", "category": "etf"},
+    {"symbol": "GPIQ", "name": "GPIQ (나스닥100 커버드콜)", "market": "US", "category": "etf"},
+    {"symbol": "GPTY", "name": "GPTY (AI·테크 옵션인컴)", "market": "US", "category": "etf"},
+    {"symbol": "292560.KS", "name": "TIGER 일본엔선물", "market": "KR", "category": "core"},
+    {"symbol": "TQQQ", "name": "TQQQ (나스닥100 3X)", "market": "US", "category": "etf"},
+    {"symbol": "SPXL", "name": "SPXL (S&P500 3X)", "market": "US", "category": "etf"},
     # 4) 사용자 텍스트 지정 ETF 6개
-    {"symbol": "BITO", "name": "BITO (비트코인)", "market": "US"},
-    {"symbol": "QLD", "name": "QLD (나스닥100 2X)", "market": "US"},
-    {"symbol": "HCMT", "name": "HCMT (미국주식 전술)", "market": "US"},
-    {"symbol": "OILK", "name": "OILK (원유)", "market": "US"},
-    {"symbol": "EGGS", "name": "EGGS (토탈리턴 가드)", "market": "US"},
-    {"symbol": "IGLD", "name": "IGLD (금 타깃 인컴)", "market": "US"},
+    {"symbol": "BITO", "name": "BITO (비트코인)", "market": "US", "category": "crypto"},
+    {"symbol": "QLD", "name": "QLD (나스닥100 2X)", "market": "US", "category": "etf"},
+    {"symbol": "HCMT", "name": "HCMT (미국주식 전술)", "market": "US", "category": "etf"},
+    {"symbol": "OILK", "name": "OILK (원유)", "market": "US", "category": "etf"},
+    {"symbol": "EGGS", "name": "EGGS (토탈리턴 가드)", "market": "US", "category": "etf"},
+    {"symbol": "IGLD", "name": "IGLD (금 타깃 인컴)", "market": "US", "category": "etf"},
 ]
 
 KR_NAMES = {x["symbol"]: x["name"] for x in WATCHLIST}
@@ -102,7 +102,7 @@ def http_json(url, headers=None, timeout=8, retries=3):
                 time.sleep(1.5 * (attempt + 1))
     raise last
 
-def yahoo_chart(symbol, range_="2y", interval="1d"):
+def yahoo_chart(symbol, range_="5y", interval="1d"):
     enc = urllib.parse.quote(symbol, safe="")
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{enc}?range={range_}&interval={interval}"
     raw = http_json(url)
@@ -222,7 +222,7 @@ def build_stock(item, macro, env, esc, rec):
     """한 종목의 지표·판단을 계산한다. 데이터가 부족하거나 조회에 실패하면 (None, 사유)를 돌려준다."""
     sym = item["symbol"]
     try:
-            bars, meta = parse_bars(yahoo_chart(sym, "2y", "1d"))
+            bars, meta = parse_bars(yahoo_chart(sym, "5y", "1d"))
             if len(bars) < 30:
                 return None, f"거래일 데이터 부족({len(bars)}일 < 30일)"
             cl = [b["c"] for b in bars]; vs = [b["v"] for b in bars]
@@ -263,15 +263,17 @@ def build_stock(item, macro, env, esc, rec):
             tail = 180; off = max(0, n-tail)
             cb = [{"t":bars[k]["t"],"o":round(bars[k]["o"],2),"h":round(bars[k]["h"],2),"l":round(bars[k]["l"],2),"c":round(bars[k]["c"],2),"ma5":round(m5[k],2) if m5[k] else None,"ma20":round(m20[k],2) if m20[k] else None,"ma60":round(m60[k],2) if m60[k] else None,"ma100":round(m100[k],2) if m100[k] else None,"bbu":round(bbu[k],2) if bbu[k] else None,"bbl":round(bbl[k],2) if bbl[k] else None,"rsi":round(rs[k],1) if rs[k] else None} for k in range(off,n)]
             csigs = [{"idx":s["idx"]-off,"t":s["t"],"type":s["type"],"price":s["price"],"tag":s["tag"]} for s in sigs if s["idx"]>=off]
+            compact = [[bars[k]["t"], round(bars[k]["o"],2), round(bars[k]["h"],2), round(bars[k]["l"],2), round(bars[k]["c"],2), int(round(bars[k]["v"]))] for k in range(n)]
             return {
-                "symbol":sym,"name":item["name"],"market":item["market"],"exchange":meta.get("fullExchangeName") or ("KRX" if kr else "US"),"currency":cur_m,"interval":"1d",
+                "symbol":sym,"name":item["name"],"market":item["market"],"category":item.get("category","core"),"exchange":meta.get("fullExchangeName") or ("KRX" if kr else "US"),"currency":cur_m,"interval":"1d","bars_count":n,
                 "quote":{"price":round(cur,2),"prev":round(prev,2),"chg":round(chg,2),"chg_pct":round(cp,2),"open":round(bars[i]["o"],2),"high":round(bars[i]["h"],2),"low":round(bars[i]["l"],2),"volume":round(vs[i]),"as_of":bars[i]["t"]},
                 "verdict":{"action":act,"tone":tone,"score":tot,"sub":f"탈출 {esc}단계 · {'물타기 금지' if esc>=2 else '분할 대응'}","score_sub":"매수 우위" if tot>=62 else ("방어 우위" if tot<=38 else "매수·매도 팽팽"),"buy_cnt":bc_,"sell_cnt":sc_,"weight":"≤15%" if esc>=2 else ("≤30%" if below else "≤50%"),"atr_pct":round(ca/cur*100,1),"banner_title":f"탈출 {esc}단계 · 100일선 {'하회' if below else '상회'}","banner_body":f"100일선({fmt_p(cm100,cur_m)}) 대비 {round((cur/cm100-1)*100,1)}% · 현재 매수 조건 {bc_}/4"},
                 "levels":{"buy1":round(buy1,2),"buy1_pct":round((buy1/cur-1)*100,1),"buy2":round(buy2,2),"tp1":round(tp1,2),"tp1_pct":round((tp1/buy1-1)*100,1),"tp2":round(tp2,2),"tp2_now_pct":round((tp2/cur-1)*100,1),"stop":round(stop,2),"stop_pct":round((stop/cur-1)*100,1),"rr_entry":round(rr_e,1),"rr_now":round(rr_n,1)},
                 "conditions":{"mode":"하락 추세 — 패닉 매수만" if below else "상승 추세 — 눌림 분할","buy":[{"label":f"볼린저 %B ≤ {bt['pctb']}","val":round(_pb,1),"ok":bool(bh[0])},{"label":f"스토캐스틱 ≤ {bt['stoch']}","val":round(_st,1),"ok":bool(bh[1])},{"label":f"CCI ≤ {bt['cci']}","val":round(_cc,1),"ok":bool(bh[2])},{"label":f"RSI ≤ {bt['rsi']}","val":round(_rs,1),"ok":bool(bh[3])}],"sell":[{"label":f"볼린저 %B ≥ {st_t['pctb']}","val":round(_pb,1),"ok":bool(sh[0])},{"label":f"스토캐스틱 ≥ {st_t['stoch']}","val":round(_st,1),"ok":bool(sh[1])},{"label":f"CCI ≥ +{st_t['cci']}","val":round(_cc,1),"ok":bool(sh[2])},{"label":f"RSI ≥ {st_t['rsi']}","val":round(_rs,1),"ok":bool(sh[3])}],"note":f"4개 동시 충족 시 매수 · 매도는 3개 이상 · 100일선 {fmt_p(cm100,cur_m)}"},
                 "scorecard":{"dominant":f"{dom} ({'관망' if dom=='대기' else dom})","agree_pct":ap,"summary":f"4개 관점 중 {dom} {sts.count(dom)}개 · {macro['defense']['badge']}","lenses":lenses,"checks":[{"ok":True,"title":"60봉 평균 단가 기준","desc":f"평균 단가 {fmt_p(w60,cur_m)} 대비 {'위' if cur>=w60 else '아래'}"},{"ok":not below,"title":"100일선 추세","desc":f"100일선 {fmt_p(cm100,cur_m)} {'상회' if not below else '하회 — 보수적 접근'}"}],"profiles":{"trend":{"name":"추세추종형","fit":tr,"cond":f"100일선({fmt_p(cm100,cur_m)}) 회복 돌파 시","entry":f"{fmt_p(tp2,cur_m)} 부근 안착 확인","stop":f"{fmt_p(m20[i] or buy1,cur_m)} 이탈","target":"추세 홀딩"},"reverse":{"name":"역발상 분할형","fit":rv,"cond":f"{bt['label']} 4조건 동시 충족","entry":f"1차 {fmt_p(buy1,cur_m)} / 2차 {fmt_p(buy2,cur_m)}","stop":f"{fmt_p(stop,cur_m)} 종가 이탈","target":f"{fmt_p(tp1,cur_m)} 분할 익절"},"defense":{"name":"보수적 방어형","fit":round(clamp(40+esc*18)),"cond":"VIX 22+ · DXY 106+ · 20주선 이탈","entry":f"현금 50%+, {fmt_p(buy1,cur_m)} 이하 소액","stop":f"{fmt_p(stop,cur_m)}","target":f"{fmt_p(tp1,cur_m)} 청산"}}},
-                "chart":{"bars":cb,"signals":csigs,"source":"Yahoo Finance 일봉 · GitHub Pages 정적 스냅샷"},
+                "chart":{"bars":cb,"signals":csigs,"source":"Yahoo Finance 일봉 5년 · GitHub Pages 정적 스냅샷"},
                 "recent_signals":list(reversed(csigs[-8:])),
+                "_compact":compact,
             }, None
     except Exception as e:
         return None, f"{type(e).__name__}: {e}"
@@ -350,6 +352,7 @@ def build():
 
     # Stocks (병렬 조회)
     stocks = {}
+    compact_by_sym = {}
     failed = []
     with ThreadPoolExecutor(max_workers=6) as ex:
         futs = {ex.submit(build_stock, item, macro, env, esc, rec): item for item in WATCHLIST}
@@ -363,16 +366,52 @@ def build():
                 failed.append((item["symbol"], item["name"], reason))
                 print(f"[WARN] {item['symbol']} {item['name']}: {reason}")
             else:
+                sd = dict(sd)
+                compact_by_sym[item["symbol"]] = sd.pop("_compact", [])
                 stocks[item["symbol"]] = sd
     stocks = {it["symbol"]: stocks[it["symbol"]] for it in WATCHLIST if it["symbol"] in stocks}
     if failed:
         print(f"[WARN] 제외 {len(failed)}종목: " + " / ".join(f"{s} {n} — {r}" for s, n, r in failed))
 
-    out_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "stock-data", "snapshot.json")
-    os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    with open(out_path, "w", encoding="utf-8") as f:
-        json.dump({"watchlist": WATCHLIST, "macro": macro, "stocks": stocks}, f, ensure_ascii=False, separators=(",", ":"))
-    print(f"Saved {out_path} ({len(stocks)}/{len(WATCHLIST)} stocks, {os.path.getsize(out_path):,} bytes)")
+    data_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "stock-data")
+    os.makedirs(data_dir, exist_ok=True)
+    gen = datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
+    cats = {"core": [], "crypto": [], "etf": []}
+    for it in WATCHLIST:
+        if it["symbol"] in stocks:
+            cats.setdefault(it["category"], []).append(it["symbol"])
+
+    def dump(name, obj):
+        path = os.path.join(data_dir, name)
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
+        print(f"Saved {name}: {os.path.getsize(path):,} bytes")
+        return path
+
+    payload = {
+        "watchlist": WATCHLIST,
+        "macro": macro,
+        "stocks": stocks,
+        "generated_at": gen,
+        "categories": {c: len(v) for c, v in cats.items()},
+        "bars_range": "5y",
+    }
+    dump("index.json", payload)
+    for c, syms in cats.items():
+        dump(f"cat-{c}.json", {
+            "category": c,
+            "generated_at": gen,
+            "count": len(syms),
+            "fields": ["t", "o", "h", "l", "c", "v"],
+            "stocks": {sym: compact_by_sym[sym] for sym in syms},
+        })
+    # 기존 호환용: snapshot.json 은 index.json 과 같은 스키마로 유지한다
+    dump("snapshot.json", payload)
+
+    ok896 = [s for s in stocks if stocks[s]["bars_count"] >= 896]
+    short = [(s, stocks[s]["name"], stocks[s]["bars_count"]) for s in stocks if stocks[s]["bars_count"] < 896]
+    print(f"Total {len(stocks)}/{len(WATCHLIST)} stocks · categories " + ", ".join(f"{c}={len(v)}" for c, v in cats.items()))
+    print(f"896일선 계산 가능: {len(ok896)}종목 / 데이터 부족: {len(short)}종목 -> " + (" / ".join(f"{s} {n} ({b}일)" for s, n, b in short) or "없음"))
 
 if __name__ == "__main__":
     build()
