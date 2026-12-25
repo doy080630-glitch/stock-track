@@ -631,6 +631,7 @@ select.inp { width: auto; padding-right: 4px; }
     renderFavorites();
     if (state.stock && state.stock.symbol === sym) renderOverview();
     syncSearchStars();
+    if (document.getElementById("scan-results")) renderScanner();
   }
 
   const WATCH_PEEK = 12;
