@@ -539,6 +539,68 @@
   }
   .overlay.show { display: flex; }
 
+  .start-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    margin: 4px 0 16px;
+    border-radius: 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    text-align: left;
+  }
+  .start-option-label {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .start-option-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .start-option-sub {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .switch {
+    position: relative;
+    width: 52px;
+    height: 30px;
+    border-radius: 999px;
+    border: none;
+    background: #CBD5E1;
+    padding: 0;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.18s ease;
+  }
+  .switch.on {
+    background: var(--accent, #2563EB);
+  }
+  .switch-thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+    transition: transform 0.18s ease;
+  }
+  .switch.on .switch-thumb {
+    transform: translateX(22px);
+  }
+  .btn-start-full {
+    width: 100%;
+    min-height: 46px;
+    font-size: 15px;
+    font-weight: 800;
+  }
+
   .modal {
     background: var(--surface);
     border-radius: 18px;
@@ -705,6 +767,24 @@
   </div>
 </div>
 
+<!-- Start modal -->
+<div class="overlay show" id="start-overlay">
+  <div class="modal">
+    <h3>체스 게임</h3>
+    <p>1P(4단계 AI) · 2P 둘이서 즐기는 클래식 체스</p>
+    <div class="start-option">
+      <div class="start-option-label">
+        <span class="start-option-title">시간 제한 (30초)</span>
+        <span class="start-option-sub" id="start-timer-sub">ON · 30초 내 미이동 시 랜덤</span>
+      </div>
+      <button type="button" class="switch on" id="btn-time-toggle" role="switch" aria-checked="true" aria-label="30초 시간 제한">
+        <span class="switch-thumb"></span>
+      </button>
+    </div>
+    <button type="button" class="btn primary btn-start-full" id="btn-start-game">시작</button>
+  </div>
+</div>
+
 <!-- Promotion modal -->
 <div class="overlay" id="promo-overlay">
   <div class="modal">
@@ -849,7 +929,8 @@
   }
 
   let stats = loadJson(KEY_STATS, { w: 0, d: 0, l: 0 });
-  let prefs = loadJson(KEY_PREFS, { mode: '1p', diff: 2, playerColor: 'w', flipped: false });
+  let prefs = loadJson(KEY_PREFS, { mode: '1p', diff: 2, playerColor: 'w', flipped: false, timeLimit: true });
+  if (typeof prefs.timeLimit !== 'boolean') prefs.timeLimit = true;
   if (!prefs.mode) prefs.mode = '1p';
 
   // === Chess Engine State ===
@@ -888,6 +969,7 @@
   let pendingPromo = null; // { from, to, color }
   let aiThinking = false;
   let gameOver = false;
+  let gameStarted = false;
   const TURN_LIMIT_SEC = 30;
   let turnTimeLeft = TURN_LIMIT_SEC;
   let turnTimerId = null;
@@ -901,12 +983,36 @@
     }
   }
 
+  function updateTimeToggleUi() {
+    const sw = document.getElementById('btn-time-toggle');
+    const sub = document.getElementById('start-timer-sub');
+    if (sw) {
+      sw.classList.toggle('on', prefs.timeLimit);
+      sw.setAttribute('aria-checked', String(prefs.timeLimit));
+    }
+    if (sub) {
+      sub.textContent = prefs.timeLimit
+        ? 'ON · 30초 내 미이동 시 랜덤'
+        : 'OFF · 시간 제한 없음';
+    }
+  }
+
   function updateTimerBadge() {
     const el = document.getElementById('timer-badge');
     if (!el) return;
     el.className = 'timer-badge';
+    if (!prefs.timeLimit) {
+      el.textContent = '무제한';
+      el.classList.add('off');
+      return;
+    }
     if (gameOver || aiThinking) {
       el.textContent = gameOver ? '종료' : 'AI';
+      el.classList.add('off');
+      return;
+    }
+    if (!gameStarted) {
+      el.textContent = `${TURN_LIMIT_SEC}초`;
       el.classList.add('off');
       return;
     }
@@ -932,7 +1038,7 @@
 
   function triggerRandomTimeoutMove() {
     stopTurnTimer();
-    if (gameOver || aiThinking || activeAnimCount > 0) return;
+    if (!gameStarted || !prefs.timeLimit || gameOver || aiThinking || activeAnimCount > 0) return;
     if (prefs.mode === '1p' && state.turn !== prefs.playerColor) return;
     if (pendingPromo) {
       pendingPromo = null;
@@ -950,10 +1056,10 @@
     stopTurnTimer();
     if (reset) turnTimeLeft = TURN_LIMIT_SEC;
     updateTimerBadge();
-    if (gameOver || aiThinking) return;
+    if (!gameStarted || !prefs.timeLimit || gameOver || aiThinking) return;
     if (prefs.mode === '1p' && state.turn !== prefs.playerColor) return;
     turnTimerId = setInterval(() => {
-      if (gameOver || aiThinking) {
+      if (!gameStarted || !prefs.timeLimit || gameOver || aiThinking) {
         stopTurnTimer();
         updateTimerBadge();
         return;
@@ -2090,15 +2196,32 @@
     if (soundOn) playSfx('move');
   });
 
+  document.getElementById('btn-time-toggle').addEventListener('click', () => {
+    prefs.timeLimit = !prefs.timeLimit;
+    saveJson(KEY_PREFS, prefs);
+    updateTimeToggleUi();
+    updateTimerBadge();
+  });
+
+  document.getElementById('btn-start-game').addEventListener('click', () => {
+    unlockAudio();
+    gameStarted = true;
+    document.getElementById('start-overlay').classList.remove('show');
+    if (!gameOver && prefs.mode === '1p' && state.turn !== prefs.playerColor) {
+      scheduleAiMove();
+    } else if (!gameOver) {
+      startTurnTimer(true);
+    } else {
+      updateTimerBadge();
+    }
+  });
+
   // === Init ===
   updateSoundBtn();
+  updateTimeToggleUi();
   loadCurrentGame();
   render();
-  if (!gameOver && prefs.mode === '1p' && state.turn !== prefs.playerColor) {
-    scheduleAiMove();
-  } else if (!gameOver) {
-    startTurnTimer(true);
-  }
+  updateTimerBadge();
 })();
 </script>
 </body>
