@@ -810,6 +810,11 @@
         <span class="switch-thumb"></span>
       </button>
     </div>
+    <div class="start-field-label">게임 모드</div>
+    <div class="start-seg" id="start-mode-seg">
+      <button type="button" class="start-seg-btn active" data-start-mode="1p">1P vs AI</button>
+      <button type="button" class="start-seg-btn" data-start-mode="2p">2P vs 2P</button>
+    </div>
     <div class="start-field-label">선공 (먼저 두는 쪽)</div>
     <div class="start-seg" id="start-turn-seg">
       <button type="button" class="start-seg-btn active" data-first="w">♔ 백 먼저</button>
@@ -2232,6 +2237,21 @@
     if (soundOn) playSfx('move');
   });
 
+  function updateStartModeUi() {
+    document.querySelectorAll('#start-mode-seg .start-seg-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.startMode === prefs.mode);
+    });
+  }
+
+  document.querySelectorAll('#start-mode-seg .start-seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      prefs.mode = btn.dataset.startMode;
+      saveJson(KEY_PREFS, prefs);
+      updateStartModeUi();
+      render();
+    });
+  });
+
   function updateStartTurnUi() {
     document.querySelectorAll('#start-turn-seg .start-seg-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.first === prefs.firstTurn);
@@ -2280,6 +2300,7 @@
   // === Init ===
   updateSoundBtn();
   updateTimeToggleUi();
+  updateStartModeUi();
   updateStartTurnUi();
   loadCurrentGame();
   render();
