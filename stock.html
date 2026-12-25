@@ -92,8 +92,45 @@ body {
   padding: 11px 14px; min-height: 44px; cursor: pointer;
 }
 .s-item:active { background: var(--fill); }
+.s-item { gap: 8px; }
+.s-item .s-main { flex: 1 1 auto; min-width: 0; }
 .s-item .s-name { font-size: 14px; font-weight: 600; }
 .s-item .s-meta { font-size: 12px; color: var(--quiet); }
+.s-item .s-exch { white-space: nowrap; flex: 0 0 auto; }
+.s-star {
+  flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; border: 0;
+  background: var(--fill); color: var(--faint); font-size: 16px; line-height: 1; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; padding: 0;
+  transition: transform .12s ease-out;
+}
+.s-star:active { transform: scale(.92); }
+.s-star.on { background: var(--warn-bg); color: var(--warn); }
+
+.fav-sec {
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+  padding: 10px 12px 11px; margin-bottom: 10px;
+}
+.fav-hd { display: flex; align-items: center; gap: 6px; margin-bottom: 7px; }
+.fav-title { font-size: 12px; font-weight: 800; color: var(--warn); letter-spacing: -0.01em; }
+.fav-count { font-size: 11px; font-weight: 700; color: var(--quiet); }
+.fav-empty { font-size: 12px; color: var(--quiet); line-height: 1.45; }
+.fav-strip { display: flex; flex-wrap: wrap; gap: 6px; }
+.fav-chip {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 34px; max-width: 100%;
+  padding: 0 5px 0 10px; border-radius: 999px; border: 0;
+  background: var(--warn-bg); color: var(--text);
+  font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+  transition: transform .12s ease-out;
+}
+.fav-chip:active { transform: scale(.96); }
+.fav-chip .fav-star { color: var(--warn); font-size: 12px; line-height: 1; flex: 0 0 auto; }
+.fav-chip .fav-nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fav-chip.active { box-shadow: inset 0 0 0 1.5px var(--warn); }
+.fav-chip .fav-x {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; border-radius: 50%; background: rgba(127,127,127,.16);
+  color: inherit; opacity: .7; font-size: 14px; line-height: 1;
+}
 
 .watch-strip {
   display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px;
@@ -311,6 +348,11 @@ canvas.chart-cv { width: 100%; display: block; border-radius: 12px; background: 
     <div id="search-drop" class="search-drop"></div>
   </div>
 
+  <section id="fav-sec" class="fav-sec" aria-label="즐겨찾기">
+    <div class="fav-hd"><span class="fav-title">★ 즐겨찾기</span><span id="fav-count" class="fav-count"></span></div>
+    <div id="fav-strip" class="fav-strip"></div>
+  </section>
+
   <div id="watch-strip" class="watch-strip"></div>
 
   <div class="tabs">
@@ -399,9 +441,11 @@ canvas.chart-cv { width: 100%; display: block; border-radius: 12px; background: 
 <script>
 (() => {
   const LS_WATCH = "stock_watchlist_v1";
+  const LS_FAV = "stock_favorites_v1";
   const LS_LAST = "stock_last_symbol_v1";
   const state = {
     watchlist: [],
+    favorites: loadFavorites(),
     symbol: "GOOGL",
     interval: "1d",
     rangeBars: 120,
@@ -461,6 +505,70 @@ canvas.chart-cv { width: 100%; display: block; border-radius: 12px; background: 
     try { localStorage.setItem(LS_WATCH, JSON.stringify(state.watchlist)); } catch (e) {}
   }
 
+  function loadFavorites() {
+    try {
+      const raw = localStorage.getItem(LS_FAV);
+      if (raw) {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) return arr.filter(x => x && typeof x.symbol === "string" && x.symbol);
+      }
+    } catch (e) {}
+    return [];
+  }
+  function saveFavorites() {
+    try { localStorage.setItem(LS_FAV, JSON.stringify(state.favorites)); } catch (e) {}
+  }
+  function renderFavorites() {
+    const strip = document.getElementById("fav-strip");
+    const cnt = document.getElementById("fav-count");
+    const favs = state.favorites;
+    if (cnt) cnt.textContent = favs.length ? `${favs.length}개` : "";
+    if (!strip) return;
+    if (!favs.length) {
+      strip.innerHTML = `<div class="fav-empty">종목 화면의 ★ 버튼을 누르면 여기에 모아 볼 수 있어요</div>`;
+      return;
+    }
+    strip.innerHTML = favs.map(it => `<button class="fav-chip ${it.symbol === state.symbol ? "active" : ""}" data-sym="${esc(it.symbol)}">
+      <span class="fav-star">★</span><span class="fav-nm">${esc(it.name)}</span>
+      <span class="fav-x" data-del="${esc(it.symbol)}" title="즐겨찾기 빼기" aria-label="즐겨찾기 빼기">×</span>
+    </button>`).join("");
+    strip.querySelectorAll(".fav-chip").forEach(btn => {
+      btn.addEventListener("click", ev => {
+        const del = ev.target && ev.target.getAttribute && ev.target.getAttribute("data-del");
+        if (del) { ev.stopPropagation(); toggleFavorite(del); return; }
+        const sym = btn.getAttribute("data-sym");
+        if (sym && sym !== state.symbol) selectSymbol(sym);
+      });
+    });
+  }
+  function syncSearchStars() {
+    document.querySelectorAll("#search-drop .s-star").forEach(b => {
+      const sym = b.getAttribute("data-star");
+      const on = state.favorites.some(x => x.symbol === sym);
+      b.classList.toggle("on", on);
+      b.textContent = on ? "★" : "☆";
+      b.setAttribute("aria-label", on ? "즐겨찾기 빼기" : "즐겨찾기 추가");
+    });
+  }
+  function toggleFavorite(sym, name, market) {
+    if (!sym) return;
+    const exists = state.favorites.some(x => x.symbol === sym);
+    if (exists) {
+      state.favorites = state.favorites.filter(x => x.symbol !== sym);
+    } else {
+      const meta = (SNAP && Array.isArray(SNAP.watchlist)) ? SNAP.watchlist.find(x => x.symbol === sym) : null;
+      state.favorites.push({
+        symbol: sym,
+        name: name || (meta && meta.name) || sym,
+        market: market || (meta && meta.market) || (sym.endsWith(".KS") ? "KR" : "US"),
+      });
+    }
+    saveFavorites();
+    renderFavorites();
+    if (state.stock && state.stock.symbol === sym) renderOverview();
+    syncSearchStars();
+  }
+
   const WATCH_PEEK = 12;
   function renderWatchlist() {
     const strip = document.getElementById("watch-strip");
@@ -505,24 +613,12 @@ canvas.chart-cv { width: 100%; display: block; border-radius: 12px; background: 
     });
   }
 
-  function toggleWatch(sym, name, market) {
-    const exists = state.watchlist.some(x => x.symbol === sym);
-    if (exists) {
-      if (state.watchlist.length <= 1) return;
-      state.watchlist = state.watchlist.filter(x => x.symbol !== sym);
-    } else {
-      state.watchlist.push({ symbol: sym, name: name || sym, market: market || "US" });
-    }
-    saveWatchlist();
-    renderWatchlist();
-    renderOverview();
-  }
-
   async function selectSymbol(sym) {
     state.symbol = sym;
     state.panOffset = 0;
     try { localStorage.setItem(LS_LAST, sym); } catch (e) {}
     renderWatchlist();
+    renderFavorites();
     await fetchStock();
   }
 
@@ -543,6 +639,7 @@ canvas.chart-cv { width: 100%; display: block; border-radius: 12px; background: 
         if (first) { state.symbol = first; state.stock = SNAP.stocks[first]; }
       }
       renderWatchlist();
+      renderFavorites();
       renderAll();
       if (SNAP.macro && SNAP.macro.updated_at) {
         document.getElementById("ts-lbl").textContent = SNAP.macro.updated_at.slice(5, 16);
@@ -590,7 +687,7 @@ canvas.chart-cv { width: 100%; display: block; border-radius: 12px; background: 
     const s = state.stock;
     if (!s || s.error) return;
     const v = s.verdict, q = s.quote, lv = s.levels, c = s.currency;
-    const saved = state.watchlist.some(x => x.symbol === s.symbol);
+    const saved = state.favorites.some(x => x.symbol === s.symbol);
     const escSt = (state.macro && state.macro.defense) ? state.macro.defense.escape_stage : 1;
     const recSt = (state.macro && state.macro.defense) ? state.macro.defense.recovery_stage : 1;
 
@@ -627,7 +724,7 @@ canvas.chart-cv { width: 100%; display: block; border-radius: 12px; background: 
             <div><span class="q-name">${esc(s.name)}</span><span class="q-sym">${esc(s.symbol)}</span></div>
             <div class="card-meta" style="margin-top:3px">${esc(s.exchange)} · 기준 ${esc(q.as_of)}</div>
           </div>
-          <button class="star-btn ${saved ? "saved" : ""}" id="btn-star">${saved ? "★ 관심종목" : "☆ 추가"}</button>
+          <button class="star-btn ${saved ? "saved" : ""}" id="btn-star">${saved ? "★ 즐겨찾기" : "☆ 즐겨찾기"}</button>
         </div>
         <div class="q-price-row">
           <div class="q-price ${q.chg >= 0 ? "up" : "down"}">${fmtPrice(q.price, c)}</div>
@@ -672,7 +769,7 @@ canvas.chart-cv { width: 100%; display: block; border-radius: 12px; background: 
         </div>
       </div>
     `;
-    document.getElementById("btn-star").addEventListener("click", () => toggleWatch(s.symbol, s.name, s.market));
+    document.getElementById("btn-star").addEventListener("click", () => toggleFavorite(s.symbol, s.name, s.market));
   }
 
   // -------- Render: Chart (Canvas) -------- //
@@ -1119,12 +1216,21 @@ canvas.chart-cv { width: 100%; display: block; border-radius: 12px; background: 
         if (!items.length) {
           sDrop.innerHTML = `<div class="s-item"><span class="s-meta">검색 결과 없음</span></div>`;
         } else {
-          sDrop.innerHTML = items.map(it => `<div class="s-item" data-sym="${esc(it.symbol)}" data-name="${esc(it.name)}" data-mkt="${esc(it.market)}">
-            <div><span class="s-name">${esc(it.name)}</span> <span class="s-meta">${esc(it.symbol)}</span></div>
-            <span class="s-meta">${esc(it.exchange || (it.market === "KR" ? "국장" : "미장"))}</span>
-          </div>`).join("");
+          sDrop.innerHTML = items.map(it => {
+            const fav = state.favorites.some(x => x.symbol === it.symbol);
+            return `<div class="s-item" data-sym="${esc(it.symbol)}" data-name="${esc(it.name)}" data-mkt="${esc(it.market)}">
+            <div class="s-main"><span class="s-name">${esc(it.name)}</span> <span class="s-meta">${esc(it.symbol)}</span></div>
+            <span class="s-meta s-exch">${esc(it.exchange || (it.market === "KR" ? "국장" : "미장"))}</span>
+            <button class="s-star ${fav ? "on" : ""}" data-star="${esc(it.symbol)}" aria-label="${fav ? "즐겨찾기 빼기" : "즐겨찾기 추가"}" title="즐겨찾기">${fav ? "★" : "☆"}</button>
+          </div>`;
+          }).join("");
           sDrop.querySelectorAll(".s-item").forEach(el => {
-            el.addEventListener("click", () => {
+            el.addEventListener("click", ev => {
+              if (ev.target.closest(".s-star")) {
+                ev.stopPropagation();
+                toggleFavorite(el.getAttribute("data-sym"), el.getAttribute("data-name"), el.getAttribute("data-mkt"));
+                return;
+              }
               const sym = el.getAttribute("data-sym");
               const nm = el.getAttribute("data-name");
               const mkt = el.getAttribute("data-mkt");
@@ -1170,6 +1276,7 @@ canvas.chart-cv { width: 100%; display: block; border-radius: 12px; background: 
   });
 
   // Bootstrap from static GitHub Pages snapshot
+  renderFavorites();
   loadSnapshot(false);
 })();
 </script>
